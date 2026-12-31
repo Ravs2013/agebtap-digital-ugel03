@@ -11,6 +11,7 @@ Plataforma web del Área de Gestión de la Educación Básica Alternativa y Téc
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Functions-585858?logo=firebase&logoColor=white)](https://firebase.google.com/docs)
 [![Gemini](https://img.shields.io/badge/Gemini-informes%20y%20fichas-DC0413?logo=googlegemini&logoColor=white)](#informes-de-monitoreo-asistidos-por-ia)
 [![PWA](https://img.shields.io/badge/PWA-instalable-585858)](https://developer.mozilla.org/es/docs/Web/Progressive_web_apps)
+[![AGEBATP 2.0](https://img.shields.io/badge/AGEBATP%202.0-agente%2C%20MCP%20y%20RAG-DC0413)](#arquitectura-de-agebatp-20)
 
 </div>
 
@@ -78,6 +79,166 @@ También está el [acta de la visita](docs/ejemplos/acta-de-monitoreo.pdf).
 </tr>
 </table>
 
+## Arquitectura de AGEBATP 2.0
+
+La web de este repositorio es una parte de AGEBATP 2.0. La plataforma completa suma un agente con IA, un servidor MCP, una capa semántica, búsqueda en documentos y automatizaciones.
+
+> **Estado.** La web funciona en este repositorio. El resto de la 2.0 está programado en repositorios privados y sus pruebas automáticas pasan, con los modelos de IA y los servicios externos simulados. La 2.0 completa todavía no está desplegada.
+
+```mermaid
+flowchart TB
+    subgraph canales [Canales]
+        direction LR
+        web[Web<br/>este repositorio]
+        wa[WhatsApp<br/>texto, audio, fotos y archivos]
+        ext[Claude, ChatGPT<br/>y otros clientes MCP]
+    end
+
+    subgraph acceso [Identidad y permisos]
+        direction LR
+        fauth[Firebase Authentication]
+        verif[Verificación por enlace<br/>de un solo uso]
+        oauth[OAuth 2.1<br/>y segundo factor]
+    end
+
+    subgraph inteligencia [Agente y herramientas]
+        direction LR
+        api[API]
+        guard[Guardrails<br/>Model Armor y comprobación<br/>de cifras y citas]
+        agente[Agente conversacional<br/>Gemini, memoria y<br/>pasos encadenados]
+        mcp[Servidor MCP]
+        tools[31 herramientas<br/>según el rol]
+    end
+
+    subgraph conocimiento [Conocimiento]
+        direction LR
+        sem[Capa semántica<br/>18 definiciones versionadas]
+        rag[RAG híbrido<br/>significado, palabras<br/>y códigos]
+        rank[Re-ranking<br/>Ranking API y cita<br/>de la página]
+    end
+
+    subgraph autom [Automatizaciones]
+        direction LR
+        informes[Informes de monitoreo<br/>con aprobación humana]
+        avisos[Avisos, plazos<br/>y reclamos]
+        sync[E-SINAD Sync<br/>expedientes y archivos]
+    end
+
+    subgraph datos [Datos]
+        direction LR
+        fs[(Firestore<br/>actividades, directorio<br/>y monitoreo)]
+        pg[(PostgreSQL y pgvector<br/>expedientes, definiciones,<br/>vectores y auditoría)]
+        gcs[(Cloud Storage<br/>y Google Drive)]
+    end
+
+    web --> fauth --> api
+    wa --> verif --> api
+    ext --> oauth --> mcp
+    api --> guard <--> agente --> tools
+    mcp --> tools
+    api --> informes
+    tools --> sem & rag
+    rag --> rank
+    sem --> fs & pg
+    rag --> pg
+    informes --> gcs & fs
+    avisos --> pg
+    sync --> fs & gcs
+
+    linkStyle default stroke:#8F8F8F,stroke-width:2px
+    classDef rojo fill:#DC0413,stroke:#9E0310,color:#FFFFFF
+    classDef plomo fill:#585858,stroke:#3C3C3C,color:#FFFFFF
+    classDef claro fill:#FFFFFF,stroke:#8F8F8F,color:#2B2B2B
+    class web,agente,mcp rojo
+    class guard,tools,sem,rag,rank,api plomo
+    class wa,ext,fauth,verif,oauth,informes,avisos,sync,fs,pg,gcs claro
+    style canales fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+    style acceso fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+    style inteligencia fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+    style conocimiento fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+    style autom fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+    style datos fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+```
+
+| Pieza | Qué hace |
+| :--- | :--- |
+| **Agente conversacional** | Responde y trabaja con los datos del área. Encadena consultas, recuerda la conversación y lo que cada persona le pidió recordar. Gemini razona y redacta; el código decide qué está permitido. |
+| **Servidor MCP** | Conecta Claude, ChatGPT y otros clientes con 31 herramientas, las mismas del agente. Cada persona ve solo las de su rol. |
+| **Capa semántica** | Guarda una sola definición de cada concepto, como "expediente vencido" o "cobertura de monitoreo", con su regla, fuente, versión y aprobación. La IA pide el indicador, no lo calcula. |
+| **RAG** | Busca en normas, guías, oficios, actas e informes, también escaneados. Combina la búsqueda por significado, por palabras y por número exacto, y filtra según el rol. |
+| **Re-ranking** | Compara cada fragmento con la pregunta, ordena los mejores y descarta los que no responden. La respuesta cita documento, sección y página, o dice que no hay evidencia. |
+| **WhatsApp** | El personal que verificó su identidad conversa con el mismo agente, solo para consultar. El público accede únicamente a información pública. |
+| **Automatizaciones** | Preparan los informes de monitoreo para que una persona los apruebe, avisan los cambios y los plazos, y ordenan las fichas en Drive. |
+| **E-SINAD Sync** | Lleva los expedientes procesados a la plataforma y organiza sus documentos en Drive u OneDrive. |
+
+### Guardrails del agente
+
+```mermaid
+flowchart TB
+    p([Pregunta]) --> e{{Revisión de entrada:<br/>¿intenta manipular al agente?}}
+    e -- sí --> b[Se bloquea]
+    e -- no --> g[Gemini elige herramientas<br/>solo las del rol]
+    g --> v[El código valida los datos<br/>y el permiso]
+    v --> t{{¿Qué pide?}}
+    t -- consultar --> l[Consulta y revisa<br/>el texto leído]
+    t -- cambio reversible --> h[Lo hace y lo registra<br/>en la auditoría]
+    t -- eliminar, o cambiar algo<br/>después de leer un documento --> a[[La persona aprueba<br/>con un botón]]
+    l & h & a --> c{{¿Cada cifra y cita<br/>sale de una fuente?}}
+    c -- no --> r[Corrige una vez<br/>o no la muestra]
+    c -- sí --> s[Revisión de salida<br/>sin DNI ni enlaces]
+    s --> f([Respuesta con fuentes])
+
+    linkStyle default stroke:#8F8F8F,stroke-width:2px
+    classDef rojo fill:#DC0413,stroke:#9E0310,color:#FFFFFF
+    classDef plomo fill:#585858,stroke:#3C3C3C,color:#FFFFFF
+    classDef claro fill:#FFFFFF,stroke:#8F8F8F,color:#2B2B2B
+    class e,t,c,s plomo
+    class a,b,r rojo
+    class p,g,v,l,h,f claro
+```
+
+- **Permisos fuera del modelo.** El servidor comprueba en cada llamada quién es la persona y qué puede hacer. Una instrucción escrita en el chat no cambia sus permisos.
+- **Contenido ajeno tratado como dato.** Los documentos, expedientes y archivos se revisan para detectar órdenes ocultas.
+- **Cifras con respaldo.** Una respuesta con datos que no están en las consultas no se muestra.
+- **Datos personales protegidos.** El DNI de los registros y documentos se oculta antes de llegar al modelo, y se vuelve a comprobar en la respuesta.
+- **Evaluación.** Un conjunto de conversaciones de prueba permite medir si el agente consulta, cita, reconoce lo que no sabe y rechaza pedidos indebidos.
+
+### Búsqueda en documentos
+
+```mermaid
+flowchart TB
+    subgraph carga [Carga de documentos]
+        direction LR
+        d[PDF, Word<br/>e imágenes] --> o[Texto<br/>y OCR] --> n[Ocultar<br/>DNI] --> k[Fragmentos<br/>por sección] --> x[Vectores]
+    end
+    base[(PostgreSQL y pgvector)]
+    subgraph consulta [Consulta]
+        direction LR
+        q[Pregunta] --> m[Significado,<br/>palabras<br/>y códigos] --> u[Fusión de<br/>resultados] --> j[Re-ranking] --> z[Fragmentos<br/>con cita]
+    end
+    carga --> base --> consulta
+
+    linkStyle default stroke:#8F8F8F,stroke-width:2px
+    classDef rojo fill:#DC0413,stroke:#9E0310,color:#FFFFFF
+    classDef plomo fill:#585858,stroke:#3C3C3C,color:#FFFFFF
+    classDef claro fill:#FFFFFF,stroke:#8F8F8F,color:#2B2B2B
+    class j rojo
+    class o,k,x,m,u plomo
+    class d,n,q,z,base claro
+    style carga fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+    style consulta fill:#F5F5F5,stroke:#CFCFCF,color:#2B2B2B
+```
+
+### Tecnologías de la 2.0
+
+| Área | Herramientas |
+| :--- | :--- |
+| Servicios | Python, FastAPI, SDK de MCP, Node.js |
+| Inteligencia artificial | Gemini, Model Armor, Document AI, Ranking API |
+| Datos | PostgreSQL con pgvector, Firestore, Cloud Storage |
+| Identidad | Keycloak, OAuth 2.1, Firebase Authentication |
+| Plataforma y calidad | Google Cloud Run, Terraform, Docker, GitHub Actions, pytest |
+
 ## Cómo ejecutarlo
 
 Necesita Node.js 22. No hace falta crear cuentas ni configurar servicios.
@@ -96,7 +257,7 @@ La pantalla de acceso ofrece una entrada directa para cada rol. Para ver los inf
 | `npm run build` | Versión de producción en `dist/`. |
 | `npm run preview` | Sirve `dist/` en local. |
 
-## Arquitectura
+## Arquitectura de este repositorio
 
 ```mermaid
 flowchart LR
@@ -105,6 +266,12 @@ flowchart LR
     W --> D[PDF y Excel<br/>en el navegador]
     W -. con clave .-> G[Gemini<br/>lectura de fichas y redacción]
     W -. VITE_DATOS_LOCALES=false .-> F[Firebase<br/>Authentication, Firestore, Storage y Functions]
+
+    linkStyle default stroke:#8F8F8F,stroke-width:2px
+    classDef rojo fill:#DC0413,stroke:#9E0310,color:#FFFFFF
+    classDef claro fill:#FFFFFF,stroke:#8F8F8F,color:#2B2B2B
+    class W rojo
+    class U,M,D,G,F claro
 ```
 
 - **Sin servidor para probarlo.** `src/local/firebase` implementa la parte de Firebase que usa la aplicación: documentos, consultas, transacciones y suscripciones. Vite lo coloca en lugar del SDK, así que las pantallas son las mismas en los dos modos.
