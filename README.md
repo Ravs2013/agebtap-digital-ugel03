@@ -2,7 +2,7 @@
 
 <img src="public/logo-192.png" alt="UGEL 03, AGEBATP" width="96" />
 
-# Planificador AGEBATP
+#  AGEBATP DIGITAL
 
 Plataforma web del Área de Gestión de la Educación Básica Alternativa y Técnico-Productiva (AGEBATP) de la UGEL 03: planificación mensual, monitoreo pedagógico con informes asistidos por IA, directorios institucionales y concursos escolares.
 
