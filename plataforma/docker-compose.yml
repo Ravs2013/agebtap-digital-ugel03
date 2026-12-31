@@ -1,0 +1,29 @@
+# Dependencias para desarrollar y probar. Todo escucha solo en este equipo.
+name: agebatp
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: solo-local
+      POSTGRES_DB: agebatp
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d agebatp]
+      interval: 2s
+      retries: 30
+
+  firestore:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud emulators firestore start --host-port=0.0.0.0:8580
+    ports: ["127.0.0.1:8580:8580"]
+
+  identidad:
+    build: src/identidad
+    command: start-dev --import-realm
+    environment:
+      KC_DB: dev-file
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      AGEBATP_URL_MCP: ${AGEBATP_URL_PUBLICA:-http://127.0.0.1:8080/mcp}
+    ports: ["127.0.0.1:8180:8080"]

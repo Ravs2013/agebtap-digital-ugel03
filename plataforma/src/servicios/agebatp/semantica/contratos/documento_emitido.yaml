@@ -1,0 +1,21 @@
+id: documento_emitido
+version: 1
+nombre: Documento emitido
+area: Producción
+definicion: >-
+  Informe, oficio, oficio múltiple o memorándum que una persona del área emitió según E-SINAD. Si el mismo documento
+  aparece en varias semanas se cuenta en cada una. Al consultar por fechas, cada semana cuenta en el día en que empieza.
+unidad: documentos
+sinonimos: [informes emitidos, oficios emitidos, memorándums emitidos]
+por_decidir: Confirmar si un documento que aparece en dos semanas debe contar una sola vez.
+fuente: documentos_emitidos
+calculo: conteo
+periodo: to_date(semana, 'IYYY"-W"IW')
+dimensiones:
+  especialista: {expresion: especialista}
+  semana: {expresion: semana}
+  categoria: {expresion: categoria}
+validaciones:
+  - id: expediente_vinculado
+    descripcion: El documento responde a un expediente
+    regla: numero IS NOT NULL

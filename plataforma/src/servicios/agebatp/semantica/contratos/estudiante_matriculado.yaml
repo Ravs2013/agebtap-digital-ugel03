@@ -1,0 +1,23 @@
+id: estudiante_matriculado
+version: 1
+nombre: Estudiantes matriculados
+area: Directorio
+definicion: >-
+  Suma de los estudiantes que cada institución informa en su ficha del directorio. Las que no informan quedan fuera de la
+  suma y se cuentan aparte.
+unidad: estudiantes
+sinonimos: [alumnos, matrícula, población estudiantil]
+conflicto: >-
+  Cada CETPRO también informa estudiantes por programa, y esa suma puede ser distinta de la del directorio.
+por_decidir: Confirmar si la cifra oficial es la del directorio o la del Censo Educativo.
+fuente: instituciones
+calculo: suma
+valor: alumnos
+dimensiones:
+  tipo: {expresion: tipo}
+  distrito: {expresion: distrito}
+  gestion: {expresion: gestion}
+validaciones:
+  - id: matricula_informada
+    descripcion: La institución informa sus estudiantes
+    regla: alumnos IS NOT NULL

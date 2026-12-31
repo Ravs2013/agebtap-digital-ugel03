@@ -1,0 +1,18 @@
+id: cumplimiento_de_actividades
+version: 1
+nombre: Cumplimiento de actividades
+area: Planificación
+definicion: >-
+  Porcentaje de actividades completadas entre las que ya debían terminar. Las que aún están a tiempo solo entran si ya
+  se completaron, y las canceladas no entran.
+unidad: "%"
+sinonimos: [porcentaje de avance, tasa de cumplimiento, cumplimiento del plan]
+por_decidir: Confirmar que una actividad completada antes de su fecha también cuenta en el porcentaje.
+fuente: actividades
+calculo: porcentaje
+poblacion: estado <> 'cancelado' AND (fecha_fin < hoy_lima() OR {{actividad_completada}})
+regla: "{{actividad_completada}}"
+periodo: fecha_fin
+dimensiones:
+  tipo: {expresion: tipo}
+  especialista: {expresion: especialistas, multiple: true}

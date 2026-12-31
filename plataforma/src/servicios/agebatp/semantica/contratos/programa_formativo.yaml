@@ -1,0 +1,19 @@
+id: programa_formativo
+version: 1
+nombre: Programa formativo
+area: Directorio
+definicion: >-
+  Programa de estudio que ofrece un CETPRO. El mismo programa en dos instituciones cuenta dos veces.
+unidad: programas
+sinonimos: [oferta formativa, carrera técnica, opción ocupacional, especialidad]
+fuente: programas
+calculo: conteo
+regla: programa IS NOT NULL
+dimensiones:
+  programa: {expresion: programa}
+  cetpro: {expresion: cetpro}
+  distrito: {expresion: distrito}
+validaciones:
+  - id: estudiantes_informados
+    descripcion: El programa informa sus estudiantes
+    regla: estudiantes IS NOT NULL

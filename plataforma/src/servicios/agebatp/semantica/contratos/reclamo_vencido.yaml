@@ -1,0 +1,28 @@
+id: reclamo_vencido
+version: 1
+nombre: Reclamo vencido
+area: Libro de Reclamaciones
+definicion: >-
+  Reclamo que no se respondió dentro de 30 días hábiles, contados desde el día hábil siguiente a su registro. Incluye los
+  que se respondieron tarde.
+unidad: reclamos
+sinonimos: [reclamación vencida, queja sin responder, reclamo fuera de plazo]
+base_legal: Decreto Supremo 007-2020-PCM, artículo 14.
+fuente: reclamos
+calculo: conteo
+regla: >-
+  CASE WHEN estado IN ('atendida', 'desestimada')
+       THEN fecha_respuesta > sumar_dias_habiles(fecha_registro, :plazo)
+       ELSE hoy_lima() > sumar_dias_habiles(fecha_registro, :plazo) END
+parametros: {plazo: 30}
+periodo: fecha_registro
+dimensiones:
+  tipo: {expresion: tipo}
+  estado: {expresion: estado}
+validaciones:
+  - id: respuesta_fechada
+    descripcion: Un reclamo cerrado tiene fecha de respuesta
+    regla: estado NOT IN ('atendida', 'desestimada') OR fecha_respuesta IS NOT NULL
+  - id: calendario_completo
+    descripcion: Los feriados de todo el plazo están registrados
+    regla: calendario_cubre(fecha_registro, :plazo)

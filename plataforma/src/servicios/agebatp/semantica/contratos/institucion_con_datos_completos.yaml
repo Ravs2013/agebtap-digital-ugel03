@@ -1,0 +1,19 @@
+id: institucion_con_datos_completos
+version: 1
+nombre: Institución con datos completos
+area: Directorio
+definicion: >-
+  Porcentaje de instituciones que ya entregaron su ficha y registran código modular, distrito, correo institucional,
+  número de estudiantes y número de docentes.
+unidad: "%"
+sinonimos: [consistencia del directorio, institución sin datos, ficha pendiente]
+por_decidir: Confirmar la lista de datos obligatorios.
+fuente: instituciones
+calculo: porcentaje
+regla: >-
+  NOT ficha_pendiente AND tiene_codigo_modular AND tiene_correo
+  AND distrito IS NOT NULL AND alumnos IS NOT NULL AND docentes IS NOT NULL
+dimensiones:
+  tipo: {expresion: tipo}
+  distrito: {expresion: distrito}
+  gestion: {expresion: gestion}

@@ -1,0 +1,27 @@
+id: expediente_por_vencer
+version: 1
+nombre: Expediente por vencer
+area: Trámite documentario
+definicion: >-
+  Expediente sin atender que sigue dentro de su plazo de 30 días hábiles, pero vence en los próximos 5 días hábiles.
+unidad: expedientes
+sinonimos: [expediente próximo a vencer, expediente urgente]
+base_legal: Texto Único Ordenado de la Ley 27444, artículo 39.
+por_decidir: Confirmar los 5 días hábiles de aviso.
+fuente: expedientes
+calculo: conteo
+poblacion: NOT {{expediente_atendido}}
+regla: >-
+  sumar_dias_habiles(fecha_ingreso, :plazo) BETWEEN hoy_lima() AND sumar_dias_habiles(hoy_lima(), :aviso)
+parametros: {plazo: 30, aviso: 5}
+periodo: fecha_ingreso
+dimensiones:
+  especialista: {expresion: especialista}
+  remitente: {expresion: remitente}
+validaciones:
+  - id: fecha_registrada
+    descripcion: El expediente tiene fecha de ingreso
+    regla: fecha_ingreso IS NOT NULL
+  - id: calendario_completo
+    descripcion: Los feriados de todo el plazo están registrados
+    regla: calendario_cubre(fecha_ingreso, :plazo)

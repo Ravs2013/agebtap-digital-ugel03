@@ -1,0 +1,24 @@
+id: docente_en_nivel_critico
+version: 1
+nombre: Ficha docente en nivel crítico
+area: Monitoreo
+definicion: >-
+  Ficha de monitoreo docente con nivel de logro I o II, es decir, con un promedio menor de 2.5. Cuenta fichas: una misma
+  persona puede tener más de una.
+unidad: fichas
+sinonimos: [docente en nivel bajo, docente que necesita acompañamiento, alerta de desempeño]
+por_decidir: Confirmar si el nivel II ya es crítico o si solo lo es el nivel I.
+fuente: fichas
+calculo: conteo
+poblacion: sujeto = 'docente'
+regla: promedio < 2.5
+periodo: fecha
+dimensiones:
+  programa: {expresion: programa}
+  institucion: {expresion: institucion}
+  nivel: {expresion: nivel}
+  monitor: {expresion: monitor}
+validaciones:
+  - id: ficha_calificada
+    descripcion: La ficha tiene calificación
+    regla: promedio IS NOT NULL

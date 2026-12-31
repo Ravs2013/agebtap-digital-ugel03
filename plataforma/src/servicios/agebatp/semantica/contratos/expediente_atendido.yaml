@@ -1,0 +1,24 @@
+id: expediente_atendido
+version: 1
+nombre: Expediente atendido
+area: Trámite documentario
+definicion: >-
+  Expediente que el área marcó como atendido, o cuyo último movimiento en E-SINAD lo envió al archivo.
+unidad: expedientes
+sinonimos: [expediente resuelto, expediente cerrado, expediente archivado]
+conflicto: >-
+  E-SINAD solo muestra derivaciones y el área lleva su propio seguimiento. Según cuál se mire, un mismo expediente puede
+  aparecer atendido o en trámite.
+por_decidir: Confirmar si una derivación a otra oficina también cierra la atención del área.
+fuente: expedientes
+calculo: conteo
+regla: COALESCE(seguimiento = 'atendido', false) OR situacion = 'archivado'
+periodo: fecha_ingreso
+dimensiones:
+  especialista: {expresion: especialista}
+  remitente: {expresion: remitente}
+validaciones:
+  - id: asunto_registrado
+    descripcion: El expediente tiene asunto
+    regla: asunto IS NOT NULL
+antiguedad_maxima_horas: 24

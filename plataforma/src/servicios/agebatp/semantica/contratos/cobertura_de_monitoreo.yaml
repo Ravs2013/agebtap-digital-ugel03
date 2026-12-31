@@ -1,0 +1,25 @@
+id: cobertura_de_monitoreo
+version: 1
+nombre: Cobertura de monitoreo
+area: Monitoreo
+definicion: >-
+  Porcentaje de instituciones del directorio con al menos una ficha de monitoreo, docente o directiva, en el periodo.
+unidad: "%"
+sinonimos: [instituciones visitadas, instituciones monitoreadas, instituciones sin visita]
+por_decidir: Confirmar si la meta se mide por institución o por docente.
+fuente: instituciones
+otras_fuentes: [fichas]
+calculo: porcentaje
+regla: >-
+  EXISTS (SELECT FROM fichas f
+          WHERE en_periodo(f.fecha, :inicio, :fin)
+            AND (f.institucion_id = instituciones.id
+                 OR (f.institucion_id IS NULL AND texto_simple(f.institucion) = texto_simple(instituciones.nombre))))
+dimensiones:
+  tipo: {expresion: tipo}
+  distrito: {expresion: distrito}
+  gestion: {expresion: gestion}
+validaciones:
+  - id: distrito_registrado
+    descripcion: La institución tiene un distrito confirmado
+    regla: distrito IS NOT NULL

@@ -83,7 +83,7 @@ También está el [acta de la visita](docs/ejemplos/acta-de-monitoreo.pdf).
 
 La web de este repositorio es una parte de AGEBATP 2.0. La plataforma completa suma un agente con IA, un servidor MCP, una capa semántica, búsqueda en documentos y automatizaciones.
 
-> **Estado.** La web funciona en este repositorio. El resto de la 2.0 está programado en repositorios privados y sus pruebas automáticas pasan, con los modelos de IA y los servicios externos simulados. La 2.0 completa todavía no está desplegada.
+> **Estado.** La web funciona en este repositorio. El código de la plataforma 2.0 está en la carpeta [`plataforma/`](plataforma/README.md): agente, servidor MCP, capa semántica, búsqueda en documentos, automatizaciones e inicio de sesión. Está programado y sus pruebas automáticas pasan, con los modelos de IA y los servicios externos simulados. Todavía no está desplegado. El agente de WhatsApp y E-SINAD Sync son servicios aparte y su código no está en este repositorio.
 
 ```mermaid
 flowchart TB
@@ -257,6 +257,21 @@ La pantalla de acceso ofrece una entrada directa para cada rol. Para ver los inf
 | `npm run build` | Versión de producción en `dist/`. |
 | `npm run preview` | Sirve `dist/` en local. |
 
+### Dónde está el código
+
+| Pieza | Carpeta |
+|---|---|
+| Agente con IA, memoria y controles | [`agente/`](plataforma/src/servicios/agebatp/agente) |
+| Servidor MCP y catálogo de 31 herramientas | [`mcp/`](plataforma/src/servicios/agebatp/mcp), [`herramientas/`](plataforma/src/servicios/agebatp/herramientas) |
+| Capa semántica y sus 18 contratos | [`semantica/`](plataforma/src/servicios/agebatp/semantica) |
+| RAG: extracción, vectores, búsqueda híbrida y re-ranking | [`documentos/`](plataforma/src/servicios/agebatp/documentos) |
+| Informes de monitoreo con IA | [`monitoreo/informes/`](plataforma/src/servicios/agebatp/monitoreo/informes) |
+| Avisos y vencimientos | [`avisos/`](plataforma/src/servicios/agebatp/avisos) |
+| API de la web | [`api/`](plataforma/src/servicios/agebatp/api) |
+| Inicio de sesión con Keycloak | [`identidad/`](plataforma/src/identidad) |
+| Pruebas automáticas | [`tests/`](plataforma/src/servicios/tests) |
+| Guías y decisiones de diseño | [`docs/`](plataforma/docs) |
+
 ## Arquitectura de este repositorio
 
 ```mermaid
@@ -296,6 +311,7 @@ src/
 functions/      Función que guarda evidencias
 tests/          Pruebas automáticas
 docs/           Capturas y documentos de muestra
+plataforma/     Código de AGEBATP 2.0: servicios en Python, pruebas y guías
 ```
 
 ## Autoría

@@ -1,0 +1,106 @@
+[project]
+name = "agebatp-servicios"
+version = "2.0.0"
+description = "Núcleo, servidor MCP y tareas de AGEBATP Digital"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Servidor MCP
+    "mcp>=2.4,<3",
+    "uvicorn>=0.38",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.12",
+    "pyjwt[crypto]>=2.10",
+    # Datos
+    "google-auth[requests]>=2.40",
+    "google-cloud-firestore>=2.21",
+    "psycopg[binary,pool]>=3.3",
+    # Administración
+    "typer>=0.20",
+    # Definiciones y documentos
+    "google-cloud-documentai>=3.17",
+    "google-cloud-storage>=3.18",
+    "google-genai>=3.12",
+    "pillow>=12",
+    "pypdf>=7.4",
+    "python-docx>=1.2",
+    "pyyaml>=6",
+    "fastapi>=0.120",
+    "python-multipart>=0.0.30",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.scripts]
+agebatp = "agebatp.cli:aplicacion"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pip-audit>=2.9",
+    "pytest>=9",
+    "pytest-asyncio>=1.3",
+    "pytest-cov>=7",
+    "reportlab>=5.2",
+    "ruff>=0.14",
+    "types-pyyaml>=6",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "agebatp"
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+markers = ["integracion: necesita PostgreSQL y el emulador de Firestore (ver docs/desarrollo.md)"]
+
+[tool.coverage.run]
+source = ["agebatp"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = true
+show_missing = true
+fail_under = 85
+
+[tool.mypy]
+python_version = "3.12"
+files = ["agebatp"]
+strict = true
+warn_unreachable = true
+disallow_untyped_decorators = false # el SDK de MCP y el de Firestore no anotan los suyos
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["google.*", "google_auth_oauthlib.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "C4", "DTZ", "PTH", "RET", "RUF", "SIM", "T20", "PL", "TID"]
+ignore = [
+    "PLR0913", # las herramientas declaran sus filtros como parámetros
+    "PLR0917",
+    "PLR2004",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"PIL.ImageMath".msg = "No se usa: evalúa expresiones y no hace falta"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR0915"]
+# Arma consultas con las reglas del repositorio, que pasan por revisión. Lo que escribe una persona va como parámetro.
+"agebatp/semantica/calculo.py" = ["S608"]
+"agebatp/documentos/busqueda.py" = ["S608"]

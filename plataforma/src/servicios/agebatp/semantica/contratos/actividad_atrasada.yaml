@@ -1,0 +1,21 @@
+id: actividad_atrasada
+version: 1
+nombre: Actividad atrasada
+area: Planificación
+definicion: >-
+  Actividad cuyo último día ya pasó y que no está completada ni cancelada. El último día todavía está a tiempo.
+unidad: actividades
+sinonimos: [actividad vencida, actividad pendiente fuera de fecha, atraso]
+fuente: actividades
+calculo: conteo
+poblacion: estado <> 'cancelado'
+regla: fecha_fin < hoy_lima() AND estado <> 'completado'
+periodo: fecha_fin
+dimensiones:
+  tipo: {expresion: tipo}
+  prioridad: {expresion: prioridad}
+  especialista: {expresion: especialistas, multiple: true}
+validaciones:
+  - id: persona_asignada
+    descripcion: La actividad tiene al menos una persona asignada
+    regla: cardinality(especialistas) > 0

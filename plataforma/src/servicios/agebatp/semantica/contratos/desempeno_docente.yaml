@@ -1,0 +1,26 @@
+id: desempeno_docente
+version: 1
+nombre: Desempeño docente
+area: Monitoreo
+definicion: >-
+  Promedio de las fichas de monitoreo docente que tienen calificación, en la escala de 1 a 4. Una ficha sin calificar no
+  baja el promedio.
+unidad: puntos
+sinonimos: [promedio docente, nivel de logro, resultado del monitoreo]
+fuente: fichas
+calculo: promedio
+poblacion: sujeto = 'docente'
+valor: promedio
+periodo: fecha
+dimensiones:
+  programa: {expresion: programa}
+  institucion: {expresion: institucion}
+  nivel: {expresion: nivel}
+  monitor: {expresion: monitor}
+validaciones:
+  - id: calificacion_en_escala
+    descripcion: La calificación está entre 1 y 4
+    regla: promedio IS NULL OR promedio BETWEEN 1 AND 4
+  - id: fecha_registrada
+    descripcion: La ficha tiene fecha
+    regla: fecha IS NOT NULL

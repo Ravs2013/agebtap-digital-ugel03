@@ -1,0 +1,29 @@
+id: movimiento_procesado
+version: 1
+nombre: Movimiento procesado
+area: Producción
+definicion: >-
+  Derivación que una persona del área registró en E-SINAD. Se cuenta en la semana ISO en la que se cargó, de lunes a
+  domingo. Un expediente con tres derivaciones suma tres. Al consultar por fechas, cada semana cuenta en el día en que
+  empieza.
+unidad: movimientos
+sinonimos: [procesados, producción semanal, semana de producción, carga de trabajo, ranking de especialistas]
+conflicto: >-
+  La tabla de producción de la web también se puede corregir a mano, así que puede diferir de lo que dice E-SINAD. Este
+  contrato usa solo E-SINAD.
+por_decidir: Confirmar que la cifra oficial es la de E-SINAD y no la corregida a mano en la web.
+fuente: movimientos
+calculo: conteo
+periodo: to_date(semana, 'IYYY"-W"IW')
+dimensiones:
+  especialista: {expresion: especialista}
+  semana: {expresion: semana}
+  etapa: {expresion: etapa}
+  destino: {expresion: destino}
+validaciones:
+  - id: fecha_registrada
+    descripcion: El movimiento tiene fecha
+    regla: fecha_derivacion IS NOT NULL
+  - id: fechas_en_orden
+    descripcion: El expediente no se derivó antes de ingresar
+    regla: fecha_derivacion >= fecha_ingreso

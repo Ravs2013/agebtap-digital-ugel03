@@ -1,0 +1,16 @@
+id: ficha_firmada
+version: 1
+nombre: Ficha firmada
+area: Monitoreo
+definicion: >-
+  Porcentaje de fichas de monitoreo que tienen la firma de quien monitorea y la de la persona monitoreada.
+unidad: "%"
+sinonimos: [firmas completas, auditoría de firmas, ficha sin firma]
+fuente: fichas
+calculo: porcentaje
+regla: firma_monitor AND firma_docente
+periodo: fecha
+dimensiones:
+  sujeto: {expresion: sujeto}
+  programa: {expresion: programa}
+  monitor: {expresion: monitor}

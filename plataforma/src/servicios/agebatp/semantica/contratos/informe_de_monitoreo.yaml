@@ -1,0 +1,25 @@
+id: informe_de_monitoreo
+version: 1
+nombre: Informe de monitoreo finalizado
+area: Monitoreo
+definicion: >-
+  Informe de monitoreo o asistencia técnica cuyo estado es finalizado. Los borradores y los generados que nadie cerró no
+  cuentan.
+unidad: informes
+sinonimos: [informe concluido, informe de visita, asistencia técnica]
+fuente: informes
+calculo: conteo
+regla: estado = 'finalizado'
+periodo: fecha
+dimensiones:
+  programa: {expresion: programa}
+  clase: {expresion: clase}
+  responsable: {expresion: responsable}
+  estado: {expresion: estado}
+validaciones:
+  - id: responsable_registrado
+    descripcion: El informe tiene responsable
+    regla: responsable IS NOT NULL
+  - id: programa_registrado
+    descripcion: El informe indica su programa
+    regla: programa IS NOT NULL

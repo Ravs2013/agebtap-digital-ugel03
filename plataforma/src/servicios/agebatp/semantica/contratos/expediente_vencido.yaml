@@ -1,0 +1,33 @@
+id: expediente_vencido
+version: 1
+nombre: Expediente vencido
+area: Trámite documentario
+definicion: >-
+  Expediente sin atender cuyo plazo ya pasó. El plazo es de 30 días hábiles y empieza a contar el día hábil siguiente a
+  su ingreso.
+unidad: expedientes
+sinonimos: [expediente fuera de plazo, expediente atrasado, trámite vencido]
+base_legal: >-
+  Texto Único Ordenado de la Ley 27444, artículo 39: plazo máximo de 30 días hábiles, salvo que una ley fije uno mayor.
+conflicto: >-
+  Hasta ahora solo se mostraban los días calendario desde el ingreso, sin una regla que dijera desde cuándo está vencido.
+por_decidir: Confirmar si algún tipo de expediente tiene un plazo distinto en el TUPA o por encargo interno.
+fuente: expedientes
+calculo: conteo
+poblacion: NOT {{expediente_atendido}}
+regla: sumar_dias_habiles(fecha_ingreso, :plazo) < hoy_lima()
+parametros: {plazo: 30}
+periodo: fecha_ingreso
+dimensiones:
+  especialista: {expresion: especialista}
+  remitente: {expresion: remitente}
+validaciones:
+  - id: fecha_registrada
+    descripcion: El expediente tiene fecha de ingreso
+    regla: fecha_ingreso IS NOT NULL
+  - id: fecha_posible
+    descripcion: La fecha de ingreso no es futura
+    regla: fecha_ingreso <= hoy_lima()
+  - id: calendario_completo
+    descripcion: Los feriados de todo el plazo están registrados
+    regla: calendario_cubre(fecha_ingreso, :plazo)

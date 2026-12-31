@@ -1,0 +1,18 @@
+id: sede_periferica
+version: 1
+nombre: Sede periférica
+area: Directorio
+definicion: Local de un CEBA distinto de su sede principal, donde también se dan clases.
+unidad: sedes
+sinonimos: [periférico, local periférico, sede adicional]
+fuente: sedes
+calculo: conteo
+regla: COALESCE(texto_simple(tipo) NOT LIKE '%principal%', true)
+dimensiones:
+  ceba: {expresion: ceba}
+  distrito: {expresion: distrito}
+  tipo: {expresion: tipo}
+validaciones:
+  - id: direccion_registrada
+    descripcion: La sede tiene dirección
+    regla: direccion IS NOT NULL

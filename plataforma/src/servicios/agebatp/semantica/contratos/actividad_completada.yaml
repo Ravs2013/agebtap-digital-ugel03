@@ -1,0 +1,30 @@
+id: actividad_completada
+version: 1
+nombre: Actividad completada
+area: Planificación
+definicion: >-
+  Actividad del planificador cuyo estado es completado. Las canceladas no se cuentan ni a favor ni en contra.
+unidad: actividades
+sinonimos: [actividad terminada, actividad cumplida, actividad realizada]
+conflicto: >-
+  La versión anterior guardó dos palabras para lo mismo, "completado" y "completada", y la web solo contaba la primera.
+  Este contrato trata ambas como una.
+fuente: actividades
+calculo: conteo
+poblacion: estado <> 'cancelado'
+regla: estado = 'completado'
+periodo: fecha_fin
+dimensiones:
+  tipo: {expresion: tipo}
+  prioridad: {expresion: prioridad}
+  especialista: {expresion: especialistas, multiple: true}
+validaciones:
+  - id: fecha_registrada
+    descripcion: La actividad tiene fecha
+    regla: fecha_fin IS NOT NULL
+  - id: fechas_en_orden
+    descripcion: La actividad no termina antes de empezar
+    regla: fecha_fin >= fecha_inicio
+  - id: avance_coherente
+    descripcion: Una actividad completada tiene 100 % de avance
+    regla: estado <> 'completado' OR avance = 100
