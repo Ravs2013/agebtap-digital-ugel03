@@ -1,0 +1,36 @@
+/* CREA Y EMPRENDE: distribución de proyectos por grupo de jurado
+   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+
+export const DISTRIBUCION_CYE = {
+  "CYE26-A-9900101-P1": 1,
+  "CYE26-A-9900102-P1": 1,
+  "CYE26-A-9900103-P1": 1,
+  "CYE26-A-9900104-P1": 1,
+  "CYE26-A-9900105-P1": 1,
+  "CYE26-A-9900106-P1": 1,
+  "CYE26-A-9900107-P1": 2,
+  "CYE26-A-9900108-P1": 2,
+  "CYE26-A-9900109-P1": 2,
+  "CYE26-A-9900110-P1": 2,
+  "CYE26-A-9900111-P1": 2,
+  "CYE26-A-9900112-P1": 2,
+  "CYE26-B-9900101-P1": 1,
+  "CYE26-B-9900102-P1": 1,
+  "CYE26-B-9900103-P1": 1,
+  "CYE26-B-9900104-P1": 1,
+  "CYE26-B-9900105-P1": 1,
+  "CYE26-B-9900106-P1": 1,
+  "CYE26-B-9900107-P1": 1,
+  "CYE26-B-9900108-P1": 2,
+  "CYE26-B-9900109-P1": 2,
+  "CYE26-B-9900110-P1": 2,
+  "CYE26-B-9900111-P1": 2,
+  "CYE26-B-9900112-P1": 2,
+  "CYE26-B-9900113-P1": 2,
+  "CYE26-B-9900114-P1": 2,
+  "CYE26-C-9910001-P1": 1,
+  "CYE26-C-9910002-P1": 1,
+  "CYE26-C-9910003-P1": 1
+};
+
+export const ROTACION_CYE = {};
