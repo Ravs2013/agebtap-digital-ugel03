@@ -16,6 +16,7 @@ terraform.tfvars
 
 # Claves y configuración local
 .env
+!.env.vps.example
 *.pem
 *serviceAccount*.json
 *credentials*.json

@@ -56,6 +56,8 @@ Los modelos de Google se reemplazan en las pruebas por equivalentes predecibles,
 desde tu equipo, entra con `gcloud auth application-default login` y define `AGEBATP_PROYECTO_NUBE`, `AGEBATP_DEPOSITO` y
 `AGEBATP_PROCESADOR_OCR`.
 
+La prueba del lector óptico necesita `tesseract-ocr` y `tesseract-ocr-spa`; si faltan, se omite.
+
 Antes de enviar un cambio:
 
 ```bash

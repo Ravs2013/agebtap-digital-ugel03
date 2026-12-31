@@ -89,6 +89,12 @@ Las conversaciones se guardan en PostgreSQL y se borran tras seis meses sin uso.
 Google procesa el contenido de los documentos: Document AI lee las páginas escaneadas en la región `us`, y Gemini calcula los vectores en la
 ubicación `global`, que no garantiza un país. No subas documentos cuyo contenido no pueda salir del Perú sin una decisión de la institución.
 
+En un [servidor propio](servidor-propio.md), el contenido lo procesa Cloudflare en lugar de Google, y lo escaneado se lee en el mismo servidor. Las
+fichas completas, con sus nombres, llegan a Cloudflare para transcribirlas. Cambian además tres controles: no hay Model Armor, así que todo
+cambio propuesto por el agente espera aprobación; las claves están en las variables de Easypanel y no en Secret Manager; y los servicios
+comparten una cuenta de Google, así que solo PostgreSQL mantiene separados sus permisos. El permiso de Drive queda en un archivo del volumen,
+que también puede leer la API.
+
 La auditoría guarda los valores anteriores y nuevos de cada cambio. Solo la leen `admin` y `jefatura`.
 
 ## Avisar de un problema

@@ -20,6 +20,9 @@
 El servidor y las tareas comparten una imagen y un paquete de Python, porque comparten las reglas. Se despliegan como
 servicios distintos, con identidades distintas.
 
+En un [servidor propio](servidor-propio.md), `trabajador` ejecuta las tareas programadas y prepara los informes; cada tarea conserva su rol de
+PostgreSQL. Las identidades de Google se reducen a una sola cuenta de servicio.
+
 ## Módulos
 
 Cada módulo de `agebatp/` contiene sus modelos, sus consultas y sus reglas. `mcp/` y `api/` son solo entradas: validan quién llama y
@@ -81,6 +84,9 @@ Los indicadores leen Firestore en el momento, con las mismas funciones que las d
 consulta. No hay una copia que pueda dar otra cifra. El detalle está en [capa semántica](capa-semantica.md) y [documentos](documentos.md).
 
 ## Capacidad
+
+Estos valores son los de Google Cloud. En un servidor propio hay una instancia de cada servicio y el límite es el
+[cupo diario de IA](servidor-propio.md#qué-se-puede-gastar).
 
 Cada instancia del MCP atiende hasta 80 peticiones a la vez y abre hasta 5 conexiones a PostgreSQL. Con los valores iniciales hay entre 1 y
 10 instancias. Para subir el máximo hay que aumentar también el tamaño de la base.

@@ -12,6 +12,8 @@ Son código de esta plataforma, con pruebas, permisos y auditoría.
 | Archivo de las fichas en Drive | `agebatp-fichas`, cada hora |
 | Resumen diario de plazos | `agebatp-vencimientos`, cada día hábil |
 
+En un servidor propio las ejecuta `trabajador`, con [otro horario](servidor-propio.md#horario).
+
 ## Avisos
 
 `agebatp-avisos` compara las actividades y los reclamos con el último estado que conoce y avisa lo que cambió. Funciona igual si el cambio vino

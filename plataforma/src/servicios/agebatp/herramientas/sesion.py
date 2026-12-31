@@ -15,7 +15,6 @@ from agebatp.configuracion import ConfiguracionServicio
 from agebatp.datos.firestore import crear_cliente
 from agebatp.datos.postgres import Piscina, abrir_piscina
 from agebatp.documentos.busqueda import Ordenador, ServicioDocumentos
-from agebatp.documentos.google import OrdenadorGoogle, VectoresGemini
 from agebatp.documentos.ingesta import Vectorizador
 from agebatp.expedientes.servicio import ServicioExpedientes
 from agebatp.instituciones.servicio import ServicioInstituciones
@@ -26,6 +25,7 @@ from agebatp.operacion.controles import Controles
 from agebatp.operacion.papelera import Papelera
 from agebatp.personas.modelos import Persona
 from agebatp.personas.repositorio import RepositorioPersonas
+from agebatp.proveedores import crear_ordenador, crear_vectores
 from agebatp.reclamos.servicio import ServicioReclamos
 from agebatp.semantica.servicio import ServicioSemantico
 
@@ -53,10 +53,11 @@ class Servicios:
         self.monitoreo = ServicioMonitoreo(cliente)
         self.produccion = ServicioProduccion(cliente)
         self.semantica = ServicioSemantico(piscina, cliente)
-        if ordenador is None and configuracion.modelo_orden:
-            ordenador = OrdenadorGoogle(configuracion.proyecto_google, configuracion.modelo_orden)
         self.documentos = ServicioDocumentos(
-            piscina, vectores or VectoresGemini(configuracion), ordenador, configuracion.relevancia_minima
+            piscina,
+            vectores or crear_vectores(configuracion),
+            ordenador or crear_ordenador(configuracion),
+            configuracion.relevancia_minima,
         )
         self.reclamos = ServicioReclamos(piscina, cliente)
         self.concursos = ServicioConcursos(cliente)
