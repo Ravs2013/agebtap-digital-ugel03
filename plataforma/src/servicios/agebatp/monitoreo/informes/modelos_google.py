@@ -12,8 +12,8 @@ from agebatp.documentos.google import crear_cliente_ia
 from agebatp.monitoreo.fichas import Programa
 from agebatp.monitoreo.informes.fichas import CRITERIOS, FichaLeida
 
-_INTENTOS: Final = 2
-_LEER: Final = """
+INTENTOS: Final = 2
+LEER: Final = """
 Transcribes una ficha oficial de monitoreo a un docente. Copia lo que está escrito, a mano o impreso.
 - Si algo no aparece, está tachado o no se lee, déjalo vacío. No lo deduzcas ni lo completes.
 - En cada criterio indica solo el nivel que está marcado. Si hay dos marcas o ninguna, déjalo vacío.
@@ -23,6 +23,11 @@ Transcribes una ficha oficial de monitoreo a un docente. Copia lo que está escr
 
 class IlegibleError(RuntimeError):
     """El modelo no devolvió una lectura con la forma pedida."""
+
+
+def pedido_de_ficha(programa: Programa) -> str:
+    criterios = "\n".join(f"{i}. {titulo}" for i, titulo in enumerate(CRITERIOS[programa], 1))
+    return f"Ficha de {programa}. Sus criterios son:\n{criterios}"
 
 
 class FichasGemini:
@@ -49,14 +54,13 @@ class FichasGemini:
         return respuesta.text or ""
 
     async def leer(self, pdf: bytes, programa: Programa) -> FichaLeida:
-        criterios = "\n".join(f"{i}. {titulo}" for i, titulo in enumerate(CRITERIOS[programa], 1))
         partes = [
             types.Part(inline_data=types.Blob(data=pdf, mime_type="application/pdf")),
-            types.Part(text=f"Ficha de {programa}. Sus criterios son:\n{criterios}"),
+            types.Part(text=pedido_de_ficha(programa)),
         ]
-        for _ in range(_INTENTOS):
+        for _ in range(INTENTOS):
             try:
-                return FichaLeida.model_validate_json(await self._pedir(_LEER, partes, FichaLeida, "MEDIUM"))
+                return FichaLeida.model_validate_json(await self._pedir(LEER, partes, FichaLeida, "MEDIUM"))
             except ValidationError:
                 continue
         raise IlegibleError("El modelo no pudo transcribir la ficha")

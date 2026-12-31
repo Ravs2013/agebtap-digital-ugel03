@@ -1,0 +1,185 @@
+# AGEBATP 2.0 en un servidor propio, sin servicios de pago. La guía está en docs/servidor-propio.md.
+#
+# Ningún servicio publica puertos: los dominios de `identidad`, `mcp` y `api` se definen en Easypanel. Los límites de
+# memoria y de procesador evitan que afecte a los demás sistemas del servidor. Juntos suman unos 2.4 GB.
+
+# Si al servidor le falta memoria o procesador, los sacrificados son estos servicios y no los demás.
+x-registros: &registros
+  oom_score_adj: 800
+  cpu_shares: 256
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+
+x-servicio: &servicio
+  <<: *registros
+  build: src/servicios
+  image: agebatp-servicios:vps
+  restart: unless-stopped
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-entorno: &entorno
+  AGEBATP_ENTORNO: produccion
+  AGEBATP_PROYECTO: ${PROYECTO_FIRESTORE:?Falta el proyecto de Firebase}
+  AGEBATP_CUENTA_GOOGLE: ${CUENTA_GOOGLE:?Falta el JSON de la cuenta de servicio}
+  AGEBATP_BD_SERVIDOR: base
+  AGEBATP_BD_CONEXIONES: "4"
+  AGEBATP_CARPETA_ARCHIVOS: /datos
+  AGEBATP_OCR_LOCAL: "true"
+  AGEBATP_PROVEEDOR_IA: cloudflare
+  AGEBATP_CLOUDFLARE_CUENTA: ${CLOUDFLARE_CUENTA:?Falta el id de la cuenta de Cloudflare}
+  AGEBATP_CLOUDFLARE_CLAVE: ${CLOUDFLARE_CLAVE:?Falta el token de Workers AI}
+  # Este modelo de re-ranking puntúa distinto que el de Google. Ajústalo con `agebatp documentos evaluar`.
+  AGEBATP_RELEVANCIA_MINIMA: ${RELEVANCIA_MINIMA:-0.05}
+
+x-salud: &salud
+  test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/listo', timeout=5)"]
+  interval: 60s
+  timeout: 10s
+  start_period: 40s
+  retries: 3
+
+services:
+  base:
+    <<: *registros
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    command: [postgres, -c, shared_buffers=128MB, -c, max_connections=50, -c, work_mem=8MB, -c, maintenance_work_mem=128MB]
+    shm_size: 192m
+    environment:
+      POSTGRES_DB: agebatp
+      POSTGRES_PASSWORD: ${BD_CLAVE:?Falta la clave de la base}
+    volumes: ["base:/var/lib/postgresql/data"]
+    mem_limit: 384m
+    cpus: 1
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U postgres -d agebatp]
+      interval: 10s
+      retries: 12
+
+  # Crea usuarios y bases, y aplica las migraciones. Termina, y recién entonces arrancan los demás.
+  instalar:
+    <<: *servicio
+    command: [base, instalar]
+    restart: "no"
+    depends_on: {base: {condition: service_healthy}}
+    environment:
+      <<: *entorno
+      AGEBATP_BD_USUARIO: postgres
+      AGEBATP_BD_CLAVE: ${BD_CLAVE}
+      AGEBATP_BD_CLAVE_IDENTIDAD: ${BD_CLAVE_IDENTIDAD:?Falta}
+      AGEBATP_BD_CLAVE_MCP: ${BD_CLAVE_MCP:?Falta}
+      AGEBATP_BD_CLAVE_API: ${BD_CLAVE_API:?Falta}
+      AGEBATP_BD_CLAVE_SINCRONIZADOR: ${BD_CLAVE_SINCRONIZADOR:?Falta}
+      AGEBATP_BD_CLAVE_CONOCIMIENTO: ${BD_CLAVE_CONOCIMIENTO:?Falta}
+      AGEBATP_BD_CLAVE_AVISOS: ${BD_CLAVE_AVISOS:?Falta}
+      AGEBATP_BD_CLAVE_INFORMES: ${BD_CLAVE_INFORMES:?Falta}
+    mem_limit: 300m
+
+  identidad:
+    <<: *registros
+    build: src/identidad
+    restart: unless-stopped
+    depends_on: {instalar: {condition: service_completed_successfully}}
+    environment:
+      KC_DB_URL: jdbc:postgresql://base:5432/identidad
+      KC_DB_USERNAME: identidad
+      KC_DB_PASSWORD: ${BD_CLAVE_IDENTIDAD}
+      KC_DB_POOL_MAX_SIZE: "8"
+      KC_HOSTNAME: ${URL_IDENTIDAD:?Falta la dirección del inicio de sesión}
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${IDENTIDAD_CLAVE_ADMIN:?Falta la clave inicial de la consola}
+      AGEBATP_URL_MCP: ${URL_MCP:?Falta la dirección del MCP, con /mcp}
+      JAVA_OPTS_KC_HEAP: -Xms64m -Xmx256m
+    mem_limit: 640m
+    cpus: 1
+
+  mcp:
+    <<: *servicio
+    command: [mcp]
+    depends_on: {instalar: {condition: service_completed_successfully}}
+    environment:
+      <<: *entorno
+      AGEBATP_BD_USUARIO: servicio_mcp
+      AGEBATP_BD_CLAVE: ${BD_CLAVE_MCP}
+      AGEBATP_URL_PUBLICA: ${URL_MCP}
+      AGEBATP_EMISOR: ${URL_IDENTIDAD}/realms/agebatp
+      AGEBATP_URL_CLAVES: http://identidad:8080/realms/agebatp/protocol/openid-connect/certs
+      AGEBATP_ORIGENES_PERMITIDOS: ${ORIGENES_WEB:?Falta la lista de direcciones de la web}
+    healthcheck: *salud
+    mem_limit: 320m
+    cpus: 1
+
+  api:
+    <<: *servicio
+    command: [api]
+    depends_on: {instalar: {condition: service_completed_successfully}}
+    environment:
+      <<: *entorno
+      AGEBATP_BD_USUARIO: servicio_api
+      AGEBATP_BD_CLAVE: ${BD_CLAVE_API}
+      AGEBATP_ORIGENES_PERMITIDOS: ${ORIGENES_WEB}
+      AGEBATP_AGENTE_TURNOS_POR_DIA: ${PREGUNTAS_POR_PERSONA:-10}
+    volumes: ["archivos:/datos"]
+    healthcheck: *salud
+    mem_limit: 320m
+    cpus: 1
+
+  # Tareas programadas y preparación de informes. Reemplaza a Cloud Scheduler y Cloud Tasks.
+  trabajador:
+    <<: *servicio
+    command: [trabajador]
+    depends_on: {instalar: {condition: service_completed_successfully}}
+    environment:
+      <<: *entorno
+      AGEBATP_BD_USUARIO: servicio_informes
+      AGEBATP_BD_CLAVE_SINCRONIZADOR: ${BD_CLAVE_SINCRONIZADOR}
+      AGEBATP_BD_CLAVE_CONOCIMIENTO: ${BD_CLAVE_CONOCIMIENTO}
+      AGEBATP_BD_CLAVE_AVISOS: ${BD_CLAVE_AVISOS}
+      AGEBATP_BD_CLAVE_INFORMES: ${BD_CLAVE_INFORMES}
+      AGEBATP_URL_WEB: ${URL_WEB:?Falta la dirección de la web}
+      AGEBATP_CARPETA_DRIVE: ${CARPETA_DRIVE:-}
+      AGEBATP_CORREO_SERVIDOR: ${CORREO_SERVIDOR:-}
+      AGEBATP_CORREO_PUERTO: ${CORREO_PUERTO:-587}
+      AGEBATP_CORREO_USUARIO: ${CORREO_USUARIO:-}
+      AGEBATP_CORREO_CLAVE: ${CORREO_CLAVE:-}
+      AGEBATP_CORREO_REMITENTE: ${CORREO_REMITENTE:-}
+      OMP_THREAD_LIMIT: "1" # Tesseract usaría todos los núcleos
+    volumes: ["archivos:/datos"]
+    mem_limit: 640m
+    cpus: 0.75
+
+  # Una copia al día de cada base, guardada 14 días. Un archivo cortado termina en .parcial y no cuenta como copia.
+  respaldo:
+    <<: *registros
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    init: true
+    depends_on: {instalar: {condition: service_completed_successfully}}
+    environment: {PGHOST: base, PGUSER: postgres, PGPASSWORD: "${BD_CLAVE}"}
+    entrypoint: [bash, -c]
+    command:
+      - |
+        while true; do
+          for base in agebatp identidad; do
+            copia="/respaldos/$$base-$$(date +%F).dump"
+            if [ ! -f "$$copia" ]; then
+              pg_dump --format=custom --file="$$copia.parcial" "$$base" && mv "$$copia.parcial" "$$copia" \
+                && echo "Copia lista: $$copia" || echo "ERROR: no se pudo copiar $$base"
+            fi
+          done
+          find /respaldos -name '*.dump*' -mtime +14 -delete
+          sleep 3600
+        done
+    volumes: ["respaldos:/respaldos"]
+    mem_limit: 96m
+    cpus: 0.5
+
+volumes:
+  base:
+  archivos:
+  respaldos:

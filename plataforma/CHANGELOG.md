@@ -19,4 +19,5 @@
 - Plazos de reclamos y resultados de concursos para la IA, sin datos de ciudadanos ni de estudiantes.
 - WhatsApp con el mismo agente para el equipo, y documentos públicos para la ciudadanía.
 - Copias programadas de Firestore y PostgreSQL.
+- Instalación en un servidor propio, sin servicios de pago: Workers AI, Tesseract, archivos locales y tareas programadas propias.
 - Infraestructura en Google Cloud con Terraform, y despliegue desde GitHub Actions sin claves guardadas.

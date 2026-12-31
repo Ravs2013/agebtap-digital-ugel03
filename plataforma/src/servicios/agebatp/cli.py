@@ -1,8 +1,11 @@
 """Línea de comandos: servidor, migraciones, sincronización y accesos."""
 
 import asyncio
+import json
 import logging
 import os
+import sys
+import tempfile
 from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, Any
@@ -10,42 +13,53 @@ from uuid import UUID
 
 import typer
 import uvicorn
+from pydantic import SecretStr
 
 from agebatp.agente.conversaciones import borrar_conversaciones_antiguas
 from agebatp.agente.evaluacion import evaluar_agente, leer_casos_agente
-from agebatp.api.servidor import crear_api, crear_servicio_informes
+from agebatp.api.servidor import abrir_preparador, crear_api, crear_servicio_informes
 from agebatp.avisos.canales import abrir_canales
 from agebatp.avisos.envio import despachar
 from agebatp.avisos.vencimientos import avisar_vencimientos
 from agebatp.avisos.vigilancia import vigilar_actividades
 from agebatp.configuracion import (
-    Configuracion,
     configuracion,
     configuracion_api,
     configuracion_avisos,
     configuracion_mcp,
 )
 from agebatp.datos.firestore import crear_cliente
+from agebatp.datos.instalacion import IDENTIDAD, SERVICIOS, crear_base_de_identidad, crear_usuarios
 from agebatp.datos.migrador import conceder, migrar
 from agebatp.datos.postgres import abrir_conexion, abrir_piscina
 from agebatp.documentos.busqueda import ServicioDocumentos
-from agebatp.documentos.drive import AccesoDrive, Autorizacion, Drive, guardar_acceso
+from agebatp.documentos.drive import AccesoDrive, Autorizacion, Drive, guardar_acceso, guardar_acceso_en_archivo
 from agebatp.documentos.evaluacion import evaluar, leer_casos
-from agebatp.documentos.google import (
-    DepositoGoogle,
-    LectorDocumentAI,
-    OrdenadorGoogle,
-    VectoresGemini,
-    crear_cliente_ia,
-)
+from agebatp.documentos.google import crear_cliente_ia
 from agebatp.documentos.ingesta import Ingesta, reindexar, retirar
 from agebatp.expedientes.historico import ResultadoHistorico, cargar_historico
 from agebatp.expedientes.sincronizacion import sincronizar
 from agebatp.mcp.servidor import crear_aplicacion
 from agebatp.monitoreo.informes.archivo import Archivadas, archivar_fichas
 from agebatp.operacion.controles import limpiar_controles
+from agebatp.operacion.programador import (
+    TAREAS,
+    atender_informes,
+    entorno_de,
+    programar,
+    usuario_de,
+    variable_de_clave,
+)
 from agebatp.personas.padron import aplicar_padron, exportar_propuesta, generar_cuentas, leer_padron
 from agebatp.personas.repositorio import desvincular_cuenta
+from agebatp.proveedores import (
+    crear_optico,
+    crear_ordenador,
+    crear_vectores,
+    deposito_de_documentos,
+    deposito_de_esinad,
+    deposito_de_informes,
+)
 from agebatp.reclamos.servicio import plazo_de_reclamos, registrar_nuevos
 from agebatp.registro import configurar_registro
 from agebatp.semantica.calculo import Lecturas
@@ -77,6 +91,21 @@ _registro = logging.getLogger("agebatp")
 @aplicacion.callback()
 def _preparar() -> None:
     configurar_registro()
+    if contenido := os.environ.pop("AGEBATP_CUENTA_GOOGLE", None):
+        _usar_cuenta_de_google(contenido)
+
+
+def _usar_cuenta_de_google(contenido: str) -> None:
+    """Fuera de Google Cloud la identidad llega en una variable, y las bibliotecas de Google la leen de un archivo."""
+    try:
+        if json.loads(contenido)["type"] != "service_account":
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        raise typer.BadParameter("AGEBATP_CUENTA_GOOGLE debe tener el JSON completo de la cuenta de servicio") from None
+    descriptor, ruta = tempfile.mkstemp(prefix="agebatp-", suffix=".json")  # solo lo lee este usuario
+    with os.fdopen(descriptor, "w", encoding="utf-8") as archivo:
+        archivo.write(contenido)
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = ruta
 
 
 @aplicacion.command()
@@ -95,6 +124,46 @@ def api() -> None:
 def informes() -> None:
     """Inicia el servicio que prepara los informes de monitoreo. Solo lo llama su cola."""
     _servir(crear_servicio_informes(configuracion()))
+
+
+@aplicacion.command()
+def trabajador() -> None:
+    """En un servidor propio: ejecuta las tareas programadas y prepara los informes que esperan."""
+
+    async def ejecutar() -> None:
+        for tarea in TAREAS:
+            entorno_de(tarea.servicio, os.environ)  # si falta una clave, se sabe al iniciar y no de madrugada
+        c = configuracion()
+        informes = c.model_copy(
+            update={
+                "bd_usuario": usuario_de("informes"),
+                "bd_clave": SecretStr(os.environ[variable_de_clave("informes")]),
+                "bd_conexiones": 3,
+            }
+        )
+        con_drive = bool(c.carpeta_drive)
+        tareas = [t for t in TAREAS if con_drive or t.orden != ("fichas", "archivar")]
+        async with abrir_preparador(informes) as (preparador, piscina), asyncio.TaskGroup() as grupo:
+            grupo.create_task(atender_informes(preparador, piscina))
+            grupo.create_task(programar(tareas))
+
+    asyncio.run(ejecutar())
+
+
+@aplicacion.command(context_settings={"allow_extra_args": True, "allow_interspersed_args": False})
+def como(
+    contexto: typer.Context,
+    servicio: Annotated[str, typer.Argument(help="Servicio cuyo usuario se usa, o `postgres`, la dueña de la base")],
+) -> None:
+    """En un servidor propio: ejecuta otra orden a mano. Por ejemplo, `como conocimiento documentos estado`."""
+    if servicio == "postgres":
+        clave = typer.prompt("Clave de postgres", hide_input=True)  # ningún servicio en marcha la tiene
+        entorno = dict(os.environ) | {"AGEBATP_BD_USUARIO": "postgres", "AGEBATP_BD_CLAVE": clave}
+    elif variable_de_clave(servicio) in os.environ:
+        entorno = entorno_de(servicio, os.environ)
+    else:
+        raise typer.BadParameter("Este contenedor no tiene la clave de ese servicio")
+    os.execve(sys.executable, [sys.executable, "-m", "agebatp.cli", *contexto.args], entorno)  # noqa: S606
 
 
 def _servir(servicio: Any) -> None:
@@ -121,8 +190,7 @@ def sincronizar_expedientes(
         ajustes = configuracion()
         async with abrir_conexion(ajustes) as conexion:
             await conexion.set_autocommit(True)
-            if ajustes.deposito_esinad:
-                deposito = DepositoGoogle(ajustes.proyecto_google, ajustes.deposito_esinad)
+            if deposito := deposito_de_esinad(ajustes):
                 historico = await cargar_historico(conexion, deposito, desde_cero=recargar)
                 _registro.info("Histórico cargado", extra=asdict(historico))
             resultado = await sincronizar(crear_cliente(ajustes), conexion)
@@ -148,6 +216,25 @@ def base_migrar(
                 rol, _, usuario = par.partition("=")
                 await conceder(conexion, rol, usuario)
         _registro.info("Base al día", extra={"aplicadas": aplicadas, "conceptos": conceptos})
+
+    asyncio.run(ejecutar())
+
+
+@base.command("instalar")
+def base_instalar() -> None:
+    """En un servidor propio: crea usuarios y bases, y aplica las migraciones. Se puede repetir."""
+
+    async def ejecutar() -> None:
+        claves = {s: os.environ[variable_de_clave(s)] for s in (*SERVICIOS, IDENTIDAD)}
+        if any(len(clave) < 24 for clave in claves.values()):
+            raise typer.BadParameter("Cada clave de la base debe tener 24 letras o más")
+        async with abrir_conexion(configuracion()) as conexion:
+            await conexion.set_autocommit(True)
+            await crear_base_de_identidad(conexion, claves[IDENTIDAD])
+            aplicadas = await migrar(conexion)
+            conceptos = await publicar(conexion, leer_contratos())
+            await crear_usuarios(conexion, claves)
+        _registro.info("Base instalada", extra={"aplicadas": aplicadas, "conceptos": conceptos})
 
     asyncio.run(ejecutar())
 
@@ -187,6 +274,8 @@ def semantica_proponer(
 
     async def ejecutar() -> str:
         ajustes = configuracion()
+        if ajustes.con_cloudflare:
+            raise typer.BadParameter("Los borradores de definiciones necesitan AGEBATP_PROVEEDOR_IA=google")
         async with abrir_conexion(ajustes) as conexion:
             lecturas = Lecturas(crear_cliente(ajustes), await nombres_del_equipo(conexion))
             contrato = await proponer(
@@ -200,24 +289,15 @@ def semantica_proponer(
     _registro.info("Borrador escrito. Revísalo antes de publicarlo", extra={"archivo": str(destino)})
 
 
-def _deposito(ajustes: Configuracion) -> DepositoGoogle | None:
-    return DepositoGoogle(ajustes.proyecto_google, ajustes.deposito) if ajustes.deposito else None
-
-
 @documentos.command("procesar")
 def documentos_procesar() -> None:
     """Recibe los archivos nuevos del depósito y los informes finalizados, y los deja listos para buscar."""
 
     async def ejecutar() -> bool:
         ajustes = configuracion()
-        optico = (
-            LectorDocumentAI(ajustes.proyecto_google, ajustes.region_ocr, ajustes.procesador_ocr, ajustes.version_ocr)
-            if ajustes.procesador_ocr
-            else None
-        )
         async with abrir_conexion(ajustes) as conexion:
             await conexion.set_autocommit(True)
-            ingesta = Ingesta(conexion, VectoresGemini(ajustes), _deposito(ajustes), optico)
+            ingesta = Ingesta(conexion, crear_vectores(ajustes), deposito_de_documentos(ajustes), crear_optico(ajustes))
             resultado = await ingesta.ejecutar(crear_cliente(ajustes))
         _registro.info("Documentos procesados", extra=asdict(resultado))
         return not (resultado.con_error or resultado.rechazados)
@@ -255,7 +335,7 @@ def documentos_reindexar(
     async def ejecutar() -> int:
         ajustes = configuracion()
         async with abrir_conexion(ajustes) as conexion:
-            return await reindexar(conexion, ajustes.modelo_vectores, todos=todos)
+            return await reindexar(conexion, crear_vectores(ajustes).modelo, todos=todos)
 
     _registro.info("Documentos en cola", extra={"documentos": asyncio.run(ejecutar())})
 
@@ -267,7 +347,7 @@ def documentos_retirar(documento: UUID) -> None:
     async def ejecutar() -> bool:
         ajustes = configuracion()
         async with abrir_conexion(ajustes) as conexion:
-            return await retirar(conexion, _deposito(ajustes), documento)
+            return await retirar(conexion, deposito_de_documentos(ajustes), documento)
 
     if not asyncio.run(ejecutar()):
         raise typer.BadParameter("No hay un archivo con ese id")
@@ -280,9 +360,10 @@ def documentos_evaluar(casos: Path) -> None:
 
     async def ejecutar() -> str:
         ajustes = configuracion()
-        ordenador = OrdenadorGoogle(ajustes.proyecto_google, ajustes.modelo_orden) if ajustes.modelo_orden else None
         async with abrir_piscina(ajustes) as piscina:
-            servicio = ServicioDocumentos(piscina, VectoresGemini(ajustes), ordenador, ajustes.relevancia_minima)
+            servicio = ServicioDocumentos(
+                piscina, crear_vectores(ajustes), crear_ordenador(ajustes), ajustes.relevancia_minima
+            )
             return (await evaluar(servicio, leer_casos(casos))).model_dump_json(indent=2)
 
     typer.echo(asyncio.run(ejecutar()))
@@ -294,11 +375,14 @@ def fichas_archivar() -> None:
 
     async def ejecutar() -> Archivadas:
         c = configuracion()
-        if not (c.acceso_drive and c.carpeta_drive and c.deposito_informes):
-            raise typer.BadParameter("Faltan AGEBATP_ACCESO_DRIVE, AGEBATP_CARPETA_DRIVE o AGEBATP_DEPOSITO_INFORMES")
-        drive = Drive.abrir(AccesoDrive.model_validate_json(c.acceso_drive.get_secret_value()))
+        temporal = deposito_de_informes(c)
+        acceso = c.acceso_drive.get_secret_value() if c.acceso_drive else None
+        if acceso is None and c.archivo_drive and c.archivo_drive.is_file():
+            acceso = c.archivo_drive.read_text(encoding="utf-8")
+        if not (acceso and c.carpeta_drive and temporal):
+            raise typer.BadParameter("Faltan AGEBATP_ACCESO_DRIVE, AGEBATP_CARPETA_DRIVE o el depósito de informes")
+        drive = Drive.abrir(AccesoDrive.model_validate_json(acceso))
         await drive.cuenta()  # si la autorización venció, se sabe aunque no haya nada pendiente
-        temporal = DepositoGoogle(c.proyecto_google, c.deposito_informes)
         async with abrir_conexion(c) as conexion:
             await conexion.set_autocommit(True)
             return await archivar_fichas(conexion, crear_cliente(c), temporal, drive, c.carpeta_drive)
@@ -312,11 +396,16 @@ def fichas_archivar() -> None:
 @fichas.command("autorizar-drive")
 def fichas_autorizar_drive(
     cuenta: Annotated[str, typer.Argument(help="Correo de la cuenta de Google que guardará las fichas")],
-    proyecto: Annotated[str, typer.Option(help="Proyecto donde está el secreto agebatp-drive")],
     cliente_id: Annotated[str, typer.Option(prompt="Identificador del cliente")],
     cliente_secreto: Annotated[str, typer.Option(prompt="Secreto del cliente", hide_input=True)],
+    proyecto: Annotated[
+        str | None, typer.Option(help="Proyecto con el secreto agebatp-drive. Sin él, queda en la carpeta de archivos")
+    ] = None,
 ) -> None:
-    """Pide el permiso a la dueña de la cuenta y lo guarda en Secret Manager, sin mostrarlo."""
+    """Pide el permiso a la dueña de la cuenta y lo guarda sin mostrarlo."""
+    archivo = None if proyecto else configuracion().archivo_drive
+    if not (proyecto or archivo):
+        raise typer.BadParameter("Indica --proyecto, o define AGEBATP_CARPETA_ARCHIVOS")
     autorizacion = Autorizacion(cliente_id, cliente_secreto)
     typer.echo(f"Abre este enlace con la cuenta {cuenta} y acepta:\n\n{autorizacion.direccion}\n")
     typer.echo("Al terminar, el navegador muestra una página que no carga. Es normal: copia su dirección completa.")
@@ -328,7 +417,10 @@ def fichas_autorizar_drive(
     autorizada = asyncio.run(Drive.abrir(acceso).cuenta())
     if autorizada.lower() != cuenta.lower():
         raise typer.BadParameter("Se autorizó otra cuenta. No se guardó nada")
-    guardar_acceso(proyecto, acceso)
+    if proyecto:
+        guardar_acceso(proyecto, acceso)
+    elif archivo:
+        guardar_acceso_en_archivo(archivo, acceso)
     typer.echo("Permiso guardado.")
 
 

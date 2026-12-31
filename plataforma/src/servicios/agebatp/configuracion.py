@@ -2,6 +2,7 @@
 
 import os
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal, Self
 
 from pydantic import AnyHttpUrl, Field, SecretStr, model_validator
@@ -42,6 +43,32 @@ class Configuracion(BaseSettings):
     region_ocr: str = "us"
     procesador_ocr: str | None = Field(default=None, description="Id del procesador de Document AI")
     version_ocr: str = "pretrained-layout-parser-v1.0-2024-06-03"
+
+    proveedor_ia: Literal["google", "cloudflare"] = "google"
+    cloudflare_cuenta: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$", description="Id de la cuenta")
+    cloudflare_clave: SecretStr | None = Field(default=None, description="Token con permiso solo de Workers AI")
+    cloudflare_modelo: str = "@cf/google/gemma-4-26b-a4b-it"
+    cloudflare_vectores: str = "@cf/baai/bge-m3"
+    cloudflare_orden: str = Field(default="@cf/baai/bge-reranker-base", description="Vacío: se ordena sin este paso")
+    ocr_local: bool = Field(default=False, description="Lee lo escaneado con Tesseract, en vez de Document AI")
+    carpeta_archivos: Path | None = Field(
+        default=None, description="Carpeta del servidor para los archivos. Vacía: Cloud Storage"
+    )
+
+    @model_validator(mode="after")
+    def _exigir_cuenta_de_cloudflare(self) -> Self:
+        if self.con_cloudflare and not (self.cloudflare_cuenta and self.cloudflare_clave):
+            raise ValueError("Cloudflare necesita AGEBATP_CLOUDFLARE_CUENTA y AGEBATP_CLOUDFLARE_CLAVE")
+        return self
+
+    @property
+    def archivo_drive(self) -> Path | None:
+        """Dónde queda el permiso de Drive en un servidor sin Secret Manager."""
+        return self.carpeta_archivos / "secretos" / "drive.json" if self.carpeta_archivos else None
+
+    @property
+    def con_cloudflare(self) -> bool:
+        return self.proveedor_ia == "cloudflare"
 
     @property
     def proyecto_google(self) -> str:

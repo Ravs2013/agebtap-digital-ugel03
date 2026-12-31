@@ -8,7 +8,8 @@ Esta carpeta es el código de la versión 2.0: la base de la plataforma, el inic
 documentos, el agente y las automatizaciones. Lo que incluye está en [CHANGELOG](CHANGELOG.md).
 
 > **Estado.** Programada y probada con los modelos de IA simulados. Todavía no está desplegada. Los textos, nombres y números de las pruebas
-> son datos de ejemplo. La infraestructura y las guías de despliegue y operación se conservan en el repositorio privado.
+> son datos de ejemplo. Se puede instalar en un [servidor propio](docs/servidor-propio.md), sin servicios de pago, o en Google Cloud, cuya
+> infraestructura y guías se conservan en el repositorio privado.
 
 ## Qué hace
 
@@ -36,6 +37,9 @@ documentos, el agente y las automatizaciones. Lo que incluye está en [CHANGELOG
   según la demanda.
 
 ## Arquitectura
+
+Este es el despliegue en Google Cloud. En un [servidor propio](docs/servidor-propio.md) los componentes son los mismos, y cambian los servicios que
+los rodean.
 
 ```mermaid
 flowchart LR
@@ -121,6 +125,8 @@ Las decisiones que dan forma al sistema:
   ([0010](docs/adr/0010-fichas-en-el-drive-de-la-jefatura.md)).
 - **El histórico de E-SINAD llega como archivos que nadie modifica.** Son el respaldo digital, y con ellos se puede rehacer la base
   ([0011](docs/adr/0011-historico-completo-de-esinad.md)).
+- **El proveedor es configuración.** Las mismas reglas funcionan en Google Cloud o en un servidor propio, sin servicios de pago
+  ([0013](docs/adr/0013-servidor-propio-sin-servicios-de-pago.md)).
 - **PostgreSQL para lo que se cruza y se audita, Firestore para lo que la web ya usa.** La web actual sigue funcionando mientras se migra
   ([0001](docs/adr/0001-postgresql-y-firestore.md)).
 - **Una identidad por servicio, con el permiso mínimo.** Aunque el servidor MCP tuviera un error, la base no le permite cambiar roles ni
@@ -137,6 +143,7 @@ El detalle está en [arquitectura](docs/arquitectura.md).
 | Datos | PostgreSQL 16 con pgvector en Cloud SQL, Firestore, Cloud Storage |
 | Inteligencia artificial | Gemini 3.8 Flash, Gemini Embedding 2, Document AI Layout Parser, Ranking API, Model Armor |
 | Plataforma | Cloud Run, Cloud Tasks, Cloud Scheduler, Secret Manager, Artifact Registry, Cloud Monitoring, Terraform |
+| Servidor propio | Docker Compose, Easypanel, Cloudflare Workers AI (Gemma 4, BGE-M3, BGE Reranker), Tesseract |
 | Entrega | GitHub Actions con federación de identidades, Docker, Dependabot |
 | Calidad | pytest, mypy estricto, Ruff, pip-audit |
 
@@ -181,7 +188,7 @@ docs/              guías y decisiones
 ## Calidad
 
 Cada cambio pasa por formato, análisis estático, tipos estrictos, búsqueda de vulnerabilidades en las dependencias y pruebas contra
-PostgreSQL, Firestore y Keycloak reales, no simulados. Solo los modelos de Google se reemplazan por equivalentes predecibles. Las pruebas comprueban, entre otras cosas, que:
+PostgreSQL, Firestore y Keycloak reales, no simulados. Solo los modelos de IA se reemplazan por equivalentes predecibles. Las pruebas comprueban, entre otras cosas, que:
 
 - un token falso, vencido, de otro servicio o con el correo sin verificar no entra;
 - cuarenta sesiones simultáneas de roles distintos, repartidas entre dos instancias, nunca se mezclan;
@@ -212,6 +219,7 @@ PostgreSQL, Firestore y Keycloak reales, no simulados. Solo los modelos de Googl
 | [API](docs/api.md) | Rutas que usa la web y cómo conversar con el agente |
 | [Herramientas](docs/herramientas.md) | Las 31 herramientas y quién puede usar cada una |
 | [Seguridad](docs/seguridad.md) | Roles, controles y datos personales |
+| [Servidor propio](docs/servidor-propio.md) | Instalar sin servicios de pago, límites gratuitos, copias y horarios |
 | [Desarrollo](docs/desarrollo.md) | Trabajar y probar en tu equipo |
 | [Decisiones](docs/adr) | Por qué el sistema es así |
 

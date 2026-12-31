@@ -9,23 +9,23 @@ from uuid import uuid4
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from agebatp.agente.modelo import ModeloConversacional, ModeloGemini
+from agebatp.agente.modelo import ModeloConversacional
 from agebatp.agente.seguridad import Revisor, RevisorModelArmor, SinRevisor
 from agebatp.agente.servicio import Agente
 from agebatp.api.identidad import VerificadorWeb, VerificadorWhatsApp
 from agebatp.avisos.bandeja import Bandeja
 from agebatp.configuracion import ConfiguracionAPI
 from agebatp.documentos.busqueda import Ordenador
-from agebatp.documentos.google import DepositoGoogle
 from agebatp.documentos.ingesta import Vectorizador
 from agebatp.errores import ErrorNegocio, PermisoDenegado
 from agebatp.herramientas.sesion import Servicios
-from agebatp.monitoreo.informes.cola import ColaCloudTasks
+from agebatp.monitoreo.informes.cola import ColaCloudTasks, ColaEnTabla
 from agebatp.monitoreo.informes.servicio import Almacen, Cola, ServicioInformes
 from agebatp.operacion.auditoria import Etapa
 from agebatp.personas.alta import ServicioPersonal
 from agebatp.personas.cuentas import CuentasFirebase, CuentasWeb
 from agebatp.personas.modelos import Persona
+from agebatp.proveedores import crear_modelo, deposito_de_informes
 from agebatp.reclamos.servicio import ServicioReclamos
 
 CLIENTE: Final = "web"
@@ -58,10 +58,12 @@ class Contexto:
     @classmethod
     @asynccontextmanager
     async def abrir(cls, c: ConfiguracionAPI, d: Dependencias) -> AsyncIterator["Contexto"]:
-        almacen = d.almacen or (DepositoGoogle(c.proyecto_google, c.deposito_informes) if c.deposito_informes else None)
+        almacen = d.almacen or deposito_de_informes(c)
         cola = d.cola
         if cola is None and c.cola_informes and c.url_informes and c.cuenta_informes:
             cola = ColaCloudTasks(c.cola_informes, str(c.url_informes), c.cuenta_informes)
+        elif cola is None and c.carpeta_archivos:
+            cola = ColaEnTabla()
         revisor = d.revisor or (RevisorModelArmor(c.plantilla_seguridad) if c.plantilla_seguridad else SinRevisor())
         async with Servicios.abrir(c, d.vectores, d.ordenador, canal="web") as servicios:
             cliente = servicios.firestore
@@ -69,7 +71,7 @@ class Contexto:
                 servicios=servicios,
                 verificador=VerificadorWeb(c),
                 verificador_whatsapp=VerificadorWhatsApp(c),
-                agente=Agente(servicios, d.modelo or ModeloGemini(c), revisor, turnos_por_dia=c.agente_turnos_por_dia),
+                agente=Agente(servicios, d.modelo or crear_modelo(c), revisor, turnos_por_dia=c.agente_turnos_por_dia),
                 bandeja=Bandeja(servicios.piscina),
                 personal=ServicioPersonal(servicios.piscina, cliente, d.cuentas or CuentasFirebase(c.proyecto)),
                 reclamos=servicios.reclamos,

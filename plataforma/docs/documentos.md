@@ -5,7 +5,8 @@ sección y la página.
 
 ## Cargar
 
-Los archivos se dejan en el depósito `PROYECTO-agebatp-documentos`, en `entrada/<acceso>/<tipo>/`:
+Los archivos se dejan en el depósito `PROYECTO-agebatp-documentos`, o en la carpeta `documentos` de un
+[servidor propio](servidor-propio.md#6-documentos), en `entrada/<acceso>/<tipo>/`:
 
 | Parte | Valores |
 |---|---|
@@ -38,6 +39,8 @@ flowchart LR
 - **Re-ranking.** Un modelo compara la pregunta con cada fragmento y descarta los que no la responden. Si ninguno queda, la respuesta es que no
   hay evidencia.
 
+En un servidor propio, Tesseract reemplaza a Document AI. Lee el texto de lo escaneado, pero no reconstruye sus tablas.
+
 ## Administrar
 
 | Necesidad | Comando |
@@ -51,6 +54,8 @@ Un documento en `revision` se puede buscar, pero tiene páginas que no se pudier
 Al cambiar de modelo, los documentos que esperan su turno se encuentran por palabras y por códigos hasta que se procesan otra vez.
 
 ## Medir
+
+Los puntajes dependen del modelo de re-ranking: al cambiar de proveedor hay que medir de nuevo.
 
 Escribe entre 20 y 50 preguntas reales con el documento que las responde, y algunas sin respuesta:
 

@@ -7,9 +7,11 @@ import asyncio
 import base64
 import hashlib
 import json
+import os
 import re
 from collections.abc import Sequence
 from datetime import date
+from pathlib import Path
 from typing import Any, Final
 from urllib.parse import parse_qs, urlsplit
 
@@ -190,15 +192,27 @@ class Autorizacion:
         return AccesoDrive(cliente_id=c.client_id, cliente_secreto=c.client_secret, token_de_renovacion=c.refresh_token)
 
 
-def guardar_acceso(proyecto: str, acceso: AccesoDrive) -> None:
-    """Lo guarda en Secret Manager sin mostrarlo ni escribirlo en el disco."""
-    valor = json.dumps(
+def _como_json(acceso: AccesoDrive) -> str:
+    return json.dumps(
         {
             "cliente_id": acceso.cliente_id,
             "cliente_secreto": acceso.cliente_secreto.get_secret_value(),
             "token_de_renovacion": acceso.token_de_renovacion.get_secret_value(),
         }
     )
+
+
+def guardar_acceso_en_archivo(ruta: Path, acceso: AccesoDrive) -> None:
+    """Para un servidor propio. Solo lo puede leer el usuario del sistema."""
+    ruta.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    ruta.unlink(missing_ok=True)
+    with os.fdopen(os.open(ruta, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as archivo:
+        archivo.write(_como_json(acceso))
+
+
+def guardar_acceso(proyecto: str, acceso: AccesoDrive) -> None:
+    """Lo guarda en Secret Manager sin mostrarlo ni escribirlo en el disco."""
+    valor = _como_json(acceso)
     credenciales, _ = google.auth.default(scopes=[_NUBE])
     respuesta = AuthorizedSession(credenciales).post(
         f"https://secretmanager.googleapis.com/v1/projects/{proyecto}/secrets/{SECRETO}:addVersion",

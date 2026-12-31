@@ -11,7 +11,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from agebatp.agente.conversaciones import EstadoTurno, Turno
-from agebatp.agente.modelo import ModeloConversacional, ModeloGemini
+from agebatp.agente.modelo import ModeloConversacional
 from agebatp.agente.seguridad import Revisor, RevisorModelArmor, SinRevisor
 from agebatp.agente.servicio import Agente
 from agebatp.configuracion import ConfiguracionAPI
@@ -19,6 +19,7 @@ from agebatp.consulta import Modelo
 from agebatp.errores import NoEncontrado
 from agebatp.herramientas.sesion import Servicios
 from agebatp.privacidad import normalizar
+from agebatp.proveedores import crear_modelo
 
 _A_LA_VEZ: Final = 3
 
@@ -95,7 +96,7 @@ async def evaluar_agente(
         update={"solo_lectura": True, "agente_turnos_por_dia": 100_000, "cuota_por_minuto": 100_000}
     )
     revisor: Revisor = RevisorModelArmor(ajustes.plantilla_seguridad) if ajustes.plantilla_seguridad else SinRevisor()
-    modelo = modelo or ModeloGemini(ajustes)
+    modelo = modelo or crear_modelo(ajustes)
     turno_libre = asyncio.Semaphore(_A_LA_VEZ)
     async with Servicios.abrir(ajustes, canal="evaluacion") as servicios:
         persona = next((p for p in await servicios.equipo() if p.correo == correo.lower()), None)

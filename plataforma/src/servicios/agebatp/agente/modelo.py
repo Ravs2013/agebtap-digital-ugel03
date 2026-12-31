@@ -10,7 +10,7 @@ from google.genai import types
 from agebatp.configuracion import Configuracion
 from agebatp.documentos.google import crear_cliente_ia
 
-_SALIDA_MAXIMA: Final = 8_192
+SALIDA_MAXIMA: Final = 8_192
 
 
 @dataclass(frozen=True)
@@ -76,7 +76,7 @@ class ModeloGemini:
                 tools=[types.Tool(function_declarations=list(funciones))] if funciones else None,
                 automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
                 thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.MEDIUM),
-                max_output_tokens=_SALIDA_MAXIMA,
+                max_output_tokens=SALIDA_MAXIMA,
             ),
         )
         uso = respuesta.usage_metadata

@@ -18,10 +18,9 @@ from agebatp.api.proteccion import Proteccion
 from agebatp.configuracion import Configuracion, ConfiguracionAPI
 from agebatp.datos.firestore import crear_cliente
 from agebatp.datos.postgres import Piscina, abrir_piscina
-from agebatp.documentos.google import DepositoGoogle, LectorDocumentAI
 from agebatp.errores import Conflicto, CuotaExcedida, ErrorNegocio, NoEncontrado, PermisoDenegado
-from agebatp.monitoreo.informes.modelos_google import FichasGemini
 from agebatp.monitoreo.informes.servicio import PreparadorInformes
+from agebatp.proveedores import crear_modelo_fichas, crear_optico, deposito_de_informes
 
 _registro = logging.getLogger(__name__)
 _CODIGOS: Final[dict[type[ErrorNegocio], int]] = {
@@ -99,17 +98,14 @@ def crear_api(configuracion: ConfiguracionAPI, dependencias: Dependencias | None
 @asynccontextmanager
 async def abrir_preparador(configuracion: Configuracion) -> AsyncIterator[tuple[PreparadorInformes, Piscina]]:
     c = configuracion
-    if not c.deposito_informes:
-        raise ValueError("Falta AGEBATP_DEPOSITO_INFORMES, el bucket con las fichas")
-    optico = (
-        LectorDocumentAI(c.proyecto_google, c.region_ocr, c.procesador_ocr, c.version_ocr) if c.procesador_ocr else None
-    )
-    modelo = FichasGemini(c)
+    almacen = deposito_de_informes(c)
+    if almacen is None:
+        raise ValueError("Falta AGEBATP_DEPOSITO_INFORMES o AGEBATP_CARPETA_ARCHIVOS, donde están las fichas")
+    modelo = crear_modelo_fichas(c)
     cliente = crear_cliente(c)
     try:
         async with abrir_piscina(c) as piscina:
-            almacen = DepositoGoogle(c.proyecto_google, c.deposito_informes)
-            yield PreparadorInformes(piscina, cliente, almacen, modelo, modelo, optico), piscina
+            yield PreparadorInformes(piscina, cliente, almacen, modelo, modelo, crear_optico(c)), piscina
     finally:
         cliente.close()
 

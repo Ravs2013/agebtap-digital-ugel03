@@ -45,3 +45,10 @@ class ColaCloudTasks:
 
     async def encolar(self, preparacion: UUID) -> None:
         await asyncio.to_thread(self._crear, preparacion)
+
+
+class ColaEnTabla:
+    """Sin Cloud Tasks, la fila del pedido ya es la cola: el programador busca las que siguen en `recibido`."""
+
+    async def encolar(self, preparacion: UUID) -> None:
+        return
