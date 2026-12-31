@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRECONGRESO DE COPAE – UGEL San Aurelio — HELPERS Y LÓGICA DE CÁLCULO
+   PRECONGRESO DE COPAE – UGEL 03 — HELPERS Y LÓGICA DE CÁLCULO
    ═══════════════════════════════════════════════════════════════ */
 
 import { CRITERIOS_EVALUACION_COPAE, COPAE_CONFIG } from '../data/copaeConfig';

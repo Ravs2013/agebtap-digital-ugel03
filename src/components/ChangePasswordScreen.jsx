@@ -3,11 +3,11 @@ import Icon from "./Icon";
 import { useAuth } from "../context/AuthContext";
 
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-    gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+    gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA",
     red: "#B91C1C", amber: "#B45309", green: "#15803D",
     white: "#FFFFFF",
 };
@@ -173,7 +173,7 @@ export default function ChangePasswordScreen() {
                     )}
 
                     {/* Action buttons */}
-                    <button type="submit" disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 8, border: "none", cursor: loading ? "wait" : "pointer", background: `linear-gradient(135deg, ${C.navy3}, ${C.navy4})`, color: C.white, fontSize: "0.92rem", fontWeight: 600, fontFamily: "'DM Sans'", boxShadow: "0 4px 12px rgba(30,77,123,0.3)", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: loading ? 0.7 : 1 }}>
+                    <button type="submit" disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 8, border: "none", cursor: loading ? "wait" : "pointer", background: `linear-gradient(135deg, ${C.navy3}, ${C.navy4})`, color: C.white, fontSize: "0.92rem", fontWeight: 600, fontFamily: "'DM Sans'", boxShadow: "0 4px 12px rgba(88, 88, 88,0.3)", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: loading ? 0.7 : 1 }}>
                         {loading ? "Cambiando contraseña..." : "Cambiar Contraseña"}
                     </button>
                     

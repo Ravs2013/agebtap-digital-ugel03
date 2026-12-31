@@ -9,7 +9,7 @@
    se emite con las líneas en blanco y la marca de preliminar.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import {
   M, A4, A4_APAISADO, anchoContenido, drawChromeCYE, medirChromeCYE, aplicarPiePaginasCYE,

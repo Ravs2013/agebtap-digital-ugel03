@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    DIRECTORIO EXCEL — PARSERS Y NORMALIZADORES (v2 y Legacy)
-   AGEBATP UGEL San Aurelio
+   AGEBATP UGEL 03
    ═══════════════════════════════════════════════════════════ */
 
 import * as XLSX from "xlsx";

@@ -4,15 +4,15 @@ import * as XLSX from "xlsx";
 import { hoyISO } from '../../utils/fechas';
 
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
     greenText: "#15803D", greenBg: "#DCFCE7", greenBorder: "#86EFAC",
     redText: "#B91C1C", redBg: "#FEE2E2", redBorder: "#FCA5A5",
     amberText: "#B45309", amberBg: "#FEF3C7", amberBorder: "#FDE68A",
-    blueText: "#1E40AF", blueBg: "#EFF6FF", blueBorder: "#BFDBFE",
-    slateText: "#475569", slateBg: "#F1F5F9", slateBorder: "#CBD5E1",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC", white: "#FFFFFF"
+    blueText: "#4A4A4A", blueBg: "#F4F4F4", blueBorder: "#D4D4D4",
+    slateText: "#525252", slateBg: "#F2F2F2", slateBorder: "#CFCFCF",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA", white: "#FFFFFF"
 };
 
 export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen, onClose, onSelectCetpro }) {
@@ -109,7 +109,7 @@ export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen,
     return (
         <div style={{
             position: "fixed", inset: 0,
-            background: "rgba(12, 25, 41, 0.75)",
+            background: "rgba(43, 43, 43, 0.75)",
             backdropFilter: "blur(4px)",
             zIndex: 150,
             display: "flex", alignItems: "center", justifyContent: "center",
@@ -128,7 +128,7 @@ export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen,
                 {/* ── HEADER ── */}
                 <div style={{
                     padding: "20px 24px",
-                    background: "linear-gradient(135deg, #0C1929 0%, #1B3A5C 100%)",
+                    background: "linear-gradient(135deg, #2B2B2B 0%, #4A4A4A 100%)",
                     color: C.white,
                     display: "flex", justifyContent: "space-between", alignItems: "flex-start",
                     flexWrap: "wrap", gap: 14
@@ -142,7 +142,7 @@ export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen,
                             }}>
                                 ETP • SEGUNDO SEMESTRE 2026
                             </span>
-                            <span style={{ fontSize: "0.75rem", color: "#93C5FD" }}>
+                            <span style={{ fontSize: "0.75rem", color: "#BDBDBD" }}>
                                 16 CETPROs Supervisados en Lima Metropolitana
                             </span>
                         </div>
@@ -304,8 +304,8 @@ export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen,
                                 const dirNom = [c.nombres, c.apellidoPaterno, c.apellidoMaterno].filter(Boolean).join(" ");
                                 const pct = c.cumplimientoSupervision2026 ?? 0;
                                 const pctColor = pct >= 85 ? C.greenText : (pct >= 75 ? C.navy5 : C.amberText);
-                                const pctBg = pct >= 85 ? C.greenBg : (pct >= 75 ? "#EFF6FF" : C.amberBg);
-                                const pctBorder = pct >= 85 ? C.greenBorder : (pct >= 75 ? "#BFDBFE" : C.amberBorder);
+                                const pctBg = pct >= 85 ? C.greenBg : (pct >= 75 ? "#F4F4F4" : C.amberBg);
+                                const pctBorder = pct >= 85 ? C.greenBorder : (pct >= 75 ? "#D4D4D4" : C.amberBorder);
 
                                 return (
                                     <tr key={c.id || idx} style={{
@@ -327,7 +327,7 @@ export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen,
                                         <td style={{ padding: "10px 8px", textAlign: "center" }}>
                                             {c.rei ? (
                                                 <span style={{
-                                                    background: "#EEF2FF", color: "#4338CA", border: "1px solid #C7D2FE",
+                                                    background: "#F2F2F2", color: "#585858", border: "1px solid #D0D0D0",
                                                     fontSize: "0.68rem", fontWeight: 700, padding: "2px 7px", borderRadius: 4
                                                 }}>
                                                     REI {c.rei}
@@ -413,7 +413,7 @@ export default function ModalCuadroSupervisionCetpro2026({ cetpros = [], isOpen,
                     fontSize: "0.75rem", color: C.g600
                 }}>
                     <div>
-                        Dirección Regional de Educación (DRE San Aurelio) • UGEL San Aurelio • Área de Gestión de la Educación Básica Alternativa y Técnico-Productiva (AGEBATP)
+                        Dirección Regional de Educación (DRELM) • UGEL 03 • Área de Gestión de la Educación Básica Alternativa y Técnico-Productiva (AGEBATP)
                     </div>
                     <button onClick={onClose} style={{
                         padding: "6px 16px", borderRadius: 6,

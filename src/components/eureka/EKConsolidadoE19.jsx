@@ -340,19 +340,19 @@ export default function EKConsolidadoE19({
       {/* ── Tabla ── */}
       <div style={{ ...S.seccion, padding: 0, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', border: '1px solid #D6DCE8' }}>
+          <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', border: '1px solid #DADADA' }}>
             <thead>
-              <tr style={{ background: '#1B3A5C', color: '#FFFFFF' }}>
-                <th style={{ padding: '10px 8px', border: '1px solid #D6DCE8', width: 44, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>N.°</th>
-                <th style={{ padding: '10px 8px', border: '1px solid #D6DCE8', width: 110, color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>CÓDIGO</th>
-                <th style={{ padding: '10px 10px', border: '1px solid #D6DCE8', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>I. E.</th>
-                <th style={{ padding: '10px 10px', border: '1px solid #D6DCE8', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>TÍTULO DEL PROYECTO</th>
+              <tr style={{ background: '#4A4A4A', color: '#FFFFFF' }}>
+                <th style={{ padding: '10px 8px', border: '1px solid #DADADA', width: 44, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>N.°</th>
+                <th style={{ padding: '10px 8px', border: '1px solid #DADADA', width: 110, color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>CÓDIGO</th>
+                <th style={{ padding: '10px 10px', border: '1px solid #DADADA', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>I. E.</th>
+                <th style={{ padding: '10px 10px', border: '1px solid #DADADA', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>TÍTULO DEL PROYECTO</th>
                 {SLOTS_JURADO.map(s => (
-                  <th key={s} style={{ padding: '10px 6px', border: '1px solid #D6DCE8', width: 62, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>J{s}</th>
+                  <th key={s} style={{ padding: '10px 6px', border: '1px solid #DADADA', width: 62, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>J{s}</th>
                 ))}
-                <th style={{ padding: '10px 8px', border: '1px solid #D6DCE8', width: 78, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>TOTAL</th>
-                <th style={{ padding: '10px 8px', border: '1px solid #D6DCE8', width: 72, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>PROMEDIO</th>
-                <th style={{ padding: '10px 8px', border: '1px solid #D6DCE8', width: 88, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>PUESTO</th>
+                <th style={{ padding: '10px 8px', border: '1px solid #DADADA', width: 78, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>TOTAL</th>
+                <th style={{ padding: '10px 8px', border: '1px solid #DADADA', width: 72, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>PROMEDIO</th>
+                <th style={{ padding: '10px 8px', border: '1px solid #DADADA', width: 88, textAlign: 'center', color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>PUESTO</th>
               </tr>
             </thead>
             <tbody>
@@ -368,14 +368,14 @@ export default function EKConsolidadoE19({
                 const enEmpate = empates.includes(f.puesto);
                 const colorFondo = enEmpate
                   ? '#FEF2F2'
-                  : (f.puesto === 1 ? '#FEF9C3' : (f.puesto === 2 ? '#F1F5F9' : (f.puesto === 3 ? '#FFEDD5' : C.blanco)));
+                  : (f.puesto === 1 ? '#FEF9C3' : (f.puesto === 2 ? '#F2F2F2' : (f.puesto === 3 ? '#FFEDD5' : C.blanco)));
 
                 return (
                   <tr key={f.participanteId} style={{ background: colorFondo, transition: 'background 0.15s ease' }}>
-                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 700, border: '1px solid #D6DCE8' }}>{f.ordenPresentacion || i + 1}</td>
-                    <td style={{ ...S.td, fontSize: 12, fontFamily: 'monospace', border: '1px solid #D6DCE8' }}>{f.codigoParticipante}</td>
-                    <td style={{ ...S.td, fontSize: 13, fontWeight: 700, color: '#0F172A', border: '1px solid #D6DCE8' }}>{f.institucion}</td>
-                    <td style={{ ...S.td, fontSize: 12.5, border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 700, border: '1px solid #DADADA' }}>{f.ordenPresentacion || i + 1}</td>
+                    <td style={{ ...S.td, fontSize: 12, fontFamily: 'monospace', border: '1px solid #DADADA' }}>{f.codigoParticipante}</td>
+                    <td style={{ ...S.td, fontSize: 13, fontWeight: 700, color: '#1A1A1A', border: '1px solid #DADADA' }}>{f.institucion}</td>
+                    <td style={{ ...S.td, fontSize: 12.5, border: '1px solid #DADADA' }}>
                       {f.tituloProyecto || 'Sin título registrado'}
                       {(f.noSePresento || f.incomparecencia) && (
                         <span style={{ ...S.chip('#FEF2F2', C.error, '#FECACA'), marginLeft: 6 }}>NSP</span>
@@ -384,28 +384,28 @@ export default function EKConsolidadoE19({
                         <span style={{ ...S.chip('#FFFBEB', C.alerta, '#FDE68A'), marginLeft: 6 }}>No prosigue</span>
                       )}
                       {f.ordenManual != null && (
-                        <span style={{ ...S.chip('#EFF6FF', '#1E40AF', '#BFDBFE'), marginLeft: 6 }}>Dirimido</span>
+                        <span style={{ ...S.chip('#F4F4F4', '#4A4A4A', '#D4D4D4'), marginLeft: 6 }}>Dirimido</span>
                       )}
                     </td>
                     {SLOTS_JURADO.map(s => (
-                      <td key={s} style={{ ...S.td, textAlign: 'center', fontWeight: 700, fontSize: 13, border: '1px solid #D6DCE8' }}>
+                      <td key={s} style={{ ...S.td, textAlign: 'center', fontWeight: 700, fontSize: 13, border: '1px solid #DADADA' }}>
                         {f[`jurado${s}`] != null ? f[`jurado${s}`] : <span style={{ color: C.gris300 }}>—</span>}
                       </td>
                     ))}
-                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, fontSize: 14, border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, fontSize: 14, border: '1px solid #DADADA' }}>
                       {f.suma != null ? f.suma : <span style={{ color: C.gris300 }}>—</span>}
                     </td>
-                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, fontSize: 14, color: '#15803D', border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, fontSize: 14, color: '#15803D', border: '1px solid #DADADA' }}>
                       {f.promedio != null ? f.promedio.toFixed(EUREKA_CONFIG.decimalesPromedio) : <span style={{ color: C.gris300 }}>—</span>}
                     </td>
-                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, border: '1px solid #DADADA' }}>
                       {f.puesto === 1 && (
-                        <span style={{ background: '#CA8A04', color: C.blanco, padding: '4px 10px', borderRadius: 20, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800 }}>
+                        <span style={{ background: '#DC0413', color: C.blanco, padding: '4px 10px', borderRadius: 20, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800 }}>
                           <Icon name="award" size={13} color={C.blanco} /> 1.er Puesto
                         </span>
                       )}
                       {f.puesto === 2 && (
-                        <span style={{ background: '#64748B', color: C.blanco, padding: '4px 10px', borderRadius: 20, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800 }}>
+                        <span style={{ background: '#6B6B6B', color: C.blanco, padding: '4px 10px', borderRadius: 20, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800 }}>
                           <Icon name="award" size={13} color={C.blanco} /> 2.° Puesto
                         </span>
                       )}

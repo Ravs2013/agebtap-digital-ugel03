@@ -2,10 +2,10 @@ import React, { useRef, useState, useEffect } from 'react';
 import Icon from './Icon';
 
 const C = {
-  navy3: "#1B3A5C",
-  g500: "#64748B",
-  g200: "#E2E8F0",
-  g50: "#F8FAFC",
+  navy3: "#4A4A4A",
+  g500: "#6B6B6B",
+  g200: "#E4E4E4",
+  g50: "#FAFAFA",
   white: "#FFFFFF",
   red: "#B91C1C",
   redBg: "#FEF2F2",

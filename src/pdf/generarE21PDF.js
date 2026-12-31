@@ -5,7 +5,7 @@
    llenado manual por el docente asesor.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import {
   M, A4, anchoContenido, drawChromeEureka, aplicarPiePaginasEureka,

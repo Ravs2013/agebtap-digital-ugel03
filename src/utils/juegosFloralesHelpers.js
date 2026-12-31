@@ -151,7 +151,7 @@ export function construirConsolidadoA10(participantes = [], evaluaciones = []) {
     const total = juradosFirmados.reduce((sum, v) => sum + v, 0);
 
     const inst = p.institucion || {};
-    const dreUgel = `${inst.dre || 'DRE SAN AURELIO'} / ${inst.ugel || 'UGEL San Aurelio'}`;
+    const dreUgel = `${inst.dre || 'DRE LIMA METROPOLITANA'} / ${inst.ugel || 'UGEL 03'}`;
 
     return {
       participanteId: p.id,
@@ -195,8 +195,8 @@ export function construirActaA11(consolidado = {}) {
     puesto: f.puesto,
     ordenMerito: ordinalEs(f.puesto),
     institucion: f.institucion,
-    ugel: consolidado.ugel || "UGEL San Aurelio",
-    dre: consolidado.dre || "DRE SAN AURELIO",
+    ugel: consolidado.ugel || "UGEL 03",
+    dre: consolidado.dre || "DRE LIMA METROPOLITANA",
     nombreTrabajo: f.tituloObra ? f.tituloObra : (f.seudonimo ? `(seudónimo: ${f.seudonimo})` : "Sin título registrado"),
     puntajeTotal: f.total
   }));
@@ -272,8 +272,8 @@ export function parsearExcelSICE(aoaRows = []) {
     const nro = row[0] || row[1];
     if (!nro && !row[7]) return; // saltar filas vacías
 
-    const dre = String(row[2] || row[3] || "DRE SAN AURELIO").trim();
-    const ugel = String(row[6] || row[7] || "UGEL San Aurelio").trim();
+    const dre = String(row[2] || row[3] || "DRE LIMA METROPOLITANA").trim();
+    const ugel = String(row[6] || row[7] || "UGEL 03").trim();
     const nombreIE = String(row[7] || row[8] || "").trim();
     let catRaw = String(row[8] || row[9] || "").trim();
     let cat = catRaw.replace(/^Categoría\s+/i, "").trim().toUpperCase();

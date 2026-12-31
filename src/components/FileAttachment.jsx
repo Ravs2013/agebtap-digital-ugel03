@@ -11,10 +11,10 @@ const ALLOWED = [
 const EXT_LABEL = "JPG, PNG, PDF, Word, Excel";
 
 const C = {
-    navy1: "#0C1929", navy3: "#1B3A5C", navy4: "#1E4D7B",
-    gold2: "#CA8A04",
-    g300: "#CBD5E1", g400: "#94A3B8", g500: "#64748B", g600: "#475569", g900: "#0F172A",
-    bg: "#F8FAFC", white: "#FFFFFF", red: "#B91C1C", green: "#15803D"
+    navy1: "#2B2B2B", navy3: "#4A4A4A", navy4: "#585858",
+    gold2: "#DC0413",
+    g300: "#CFCFCF", g400: "#8F8F8F", g500: "#6B6B6B", g600: "#525252", g900: "#1A1A1A",
+    bg: "#FAFAFA", white: "#FFFFFF", red: "#B91C1C", green: "#15803D"
 };
 
 function fileToBase64(file) {
@@ -100,7 +100,7 @@ export default function FileAttachment({ files = [], onChange, maxFiles = 10, la
     const dropStyle = {
         border: `2px dashed ${dragOver ? C.navy4 : C.g300}`,
         borderRadius: 8,
-        background: dragOver ? "#EFF6FF" : C.bg,
+        background: dragOver ? "#F4F4F4" : C.bg,
         padding: compact ? "14px 16px" : "24px 20px",
         textAlign: "center",
         cursor: "pointer",

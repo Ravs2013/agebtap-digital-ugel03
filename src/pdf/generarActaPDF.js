@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial, drawChrome } from './membrete';
 
@@ -83,7 +83,7 @@ export function generarActaMonitoreoPDF(actaData, bannerDataURL, chartImages = n
     doc.setFont("Arial", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(80, 80, 80);
-    doc.text("La presente acta se suscribe en cumplimiento del Plan de Trabajo AGEBATP 2026 de la UGEL San Aurelio.", PAGE_WIDTH / 2, 282, { align: "center" });
+    doc.text("La presente acta se suscribe en cumplimiento del Plan de Trabajo AGEBATP 2026 de la UGEL 03.", PAGE_WIDTH / 2, 282, { align: "center" });
     doc.restoreGraphicsState();
     pageCount++;
   };

@@ -97,13 +97,13 @@ export default function JFProgramacionTab() {
   }, [combinaciones, participantes, evaluaciones, consolidados]);
 
   return (
-    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1100, margin: '0 auto', boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1100, margin: '0 auto', boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
       <div style={{ marginBottom: 16 }}>
         <h3 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 18, color: C.navy2, margin: 0 }}>
-          PROGRAMACIÓN OFICIAL JFEN 2026 — ETAPA UGEL San Aurelio
+          PROGRAMACIÓN OFICIAL JFEN 2026 — ETAPA UGEL 03
         </h3>
         <div style={{ fontSize: 12, color: C.g500, marginTop: 2 }}>
-          Control de avance real de las 13 disciplinas y 37 combinaciones programadas en la etapa UGEL San Aurelio.
+          Control de avance real de las 13 disciplinas y 37 combinaciones programadas en la etapa UGEL 03.
         </div>
         <div style={{ fontSize: 11, color: C.navy4, background: C.g50, border: `1px solid ${C.border}`, padding: '8px 12px', borderRadius: 6, marginTop: 8 }}>
           Pintura categoría D se habilita conforme al numeral 9.3.2 de las bases y a los 10 participantes inscritos en SICE, aunque no figura en el cuadro del Comunicado 01.
@@ -131,8 +131,8 @@ export default function JFProgramacionTab() {
               const bgA10 = row.estadoA10 === "Cerrado" ? "#F0FDF4" : row.estadoA10 === "Pendiente" ? "#FFFBEB" : C.white;
               const colorA10 = row.estadoA10 === "Cerrado" ? C.green : row.estadoA10 === "Pendiente" ? C.amber : C.g500;
 
-              const bgEstado = row.estadoGlobal === "Sin inscritos" ? "#F3F4F6" : row.estadoGlobal === "Concluido" ? "#F0FDF4" : row.estadoGlobal === "En evaluación" ? "#FFFBEB" : "#F8FAFC";
-              const colorEstado = row.estadoGlobal === "Sin inscritos" ? "#6B7280" : row.estadoGlobal === "Concluido" ? C.green : row.estadoGlobal === "En evaluación" ? C.amber : C.navy4;
+              const bgEstado = row.estadoGlobal === "Sin inscritos" ? "#F2F2F2" : row.estadoGlobal === "Concluido" ? "#F0FDF4" : row.estadoGlobal === "En evaluación" ? "#FFFBEB" : "#FAFAFA";
+              const colorEstado = row.estadoGlobal === "Sin inscritos" ? "#6B6B6B" : row.estadoGlobal === "Concluido" ? C.green : row.estadoGlobal === "En evaluación" ? C.amber : C.navy4;
 
               return (
                 <tr key={`${row.disciplinaId}__${row.categoria}`} style={{ background: isAlt ? C.g50 : C.white }}>

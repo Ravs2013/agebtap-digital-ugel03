@@ -1,5 +1,5 @@
 /* EUREKA: padrón de proyectos
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Datos de ejemplo. */
 
 export const PROYECTOS_SICE_EUREKA = [
   {
@@ -11,7 +11,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Alerta de sismos casera",
     "pseudonimo": "Equipo 1",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-04T09:00:00",
     "institucion": {
       "nombre": "9002 SEMILLAS DEL SABER",
@@ -19,8 +19,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Sur",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -48,7 +48,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Bioplástico de cáscaras",
     "pseudonimo": "Equipo 2",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9003 PUERTO NUEVO",
@@ -56,8 +56,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -85,7 +85,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Riego por goteo programado",
     "pseudonimo": "Equipo 3",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T09:00:00",
     "institucion": {
       "nombre": "9004 LOS HORIZONTES",
@@ -93,8 +93,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -122,7 +122,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Colorantes de hortalizas",
     "pseudonimo": "Equipo 4",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T09:00:00",
     "institucion": {
       "nombre": "9005 NUEVA AURORA",
@@ -130,8 +130,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -159,7 +159,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Huerto vertical inteligente",
     "pseudonimo": "Equipo 5",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-04T09:00:00",
     "institucion": {
       "nombre": "9006 CAMINO REAL",
@@ -167,8 +167,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -196,7 +196,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Cocina solar plegable",
     "pseudonimo": "Equipo 6",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9007 VALLE SERENO",
@@ -204,8 +204,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -233,7 +233,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Ruido en el aula",
     "pseudonimo": "Equipo 7",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9008 LUZ DEL NORTE",
@@ -241,8 +241,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -270,7 +270,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Abono con residuos",
     "pseudonimo": "Equipo 8",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T09:00:00",
     "institucion": {
       "nombre": "9009 PUENTES DEL FUTURO",
@@ -278,8 +278,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -307,7 +307,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Semáforo de aire",
     "pseudonimo": "Equipo 9",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9010 MIRADOR DEL SUR",
@@ -315,8 +315,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -344,7 +344,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Puentes de fideos",
     "pseudonimo": "Equipo 10",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9011 BOSQUE CLARO",
@@ -352,8 +352,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -381,7 +381,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Imanes en movimiento",
     "pseudonimo": "Equipo 11",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9012 RUMBO ABIERTO",
@@ -389,8 +389,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -418,7 +418,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Tinta de carbón",
     "pseudonimo": "Equipo 12",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T09:00:00",
     "institucion": {
       "nombre": "9013 TIERRA FÉRTIL",
@@ -426,8 +426,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -455,7 +455,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Mapa del barrio",
     "pseudonimo": "Equipo 13",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9014 MAR DE LETRAS",
@@ -463,8 +463,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -492,7 +492,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Levaduras y temperatura",
     "pseudonimo": "Equipo 14",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T09:00:00",
     "institucion": {
       "nombre": "9015 CIELO ANDINO",
@@ -500,8 +500,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -529,7 +529,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Aislante de cartón",
     "pseudonimo": "Equipo 15",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T09:00:00",
     "institucion": {
       "nombre": "9016 VENTANA AL MUNDO",
@@ -537,8 +537,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -566,7 +566,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Filtro de agua con semillas",
     "pseudonimo": "Equipo 16",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9001 HORIZONTE AZUL",
@@ -574,8 +574,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -603,7 +603,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Alerta de sismos casera (2)",
     "pseudonimo": "Equipo 17",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T09:00:00",
     "institucion": {
       "nombre": "9002 SEMILLAS DEL SABER",
@@ -611,8 +611,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -640,7 +640,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Bioplástico de cáscaras (2)",
     "pseudonimo": "Equipo 18",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9003 PUERTO NUEVO",
@@ -648,8 +648,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -677,7 +677,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Riego por goteo programado (2)",
     "pseudonimo": "Equipo 19",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T09:00:00",
     "institucion": {
       "nombre": "9004 LOS HORIZONTES",
@@ -685,8 +685,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -714,7 +714,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Colorantes de hortalizas (2)",
     "pseudonimo": "Equipo 20",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T09:00:00",
     "institucion": {
       "nombre": "9005 NUEVA AURORA",
@@ -722,8 +722,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -751,7 +751,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Huerto vertical inteligente (2)",
     "pseudonimo": "Equipo 21",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9006 CAMINO REAL",
@@ -759,8 +759,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -788,7 +788,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Cocina solar plegable (2)",
     "pseudonimo": "Equipo 22",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9007 VALLE SERENO",
@@ -796,8 +796,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -825,7 +825,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Ruido en el aula (2)",
     "pseudonimo": "Equipo 23",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9008 LUZ DEL NORTE",
@@ -833,8 +833,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Sur",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -862,7 +862,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Abono con residuos (2)",
     "pseudonimo": "Equipo 24",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-04T09:00:00",
     "institucion": {
       "nombre": "9009 PUENTES DEL FUTURO",
@@ -870,8 +870,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -899,7 +899,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación en Ciencia y Tecnología",
     "tituloProyecto": "Semáforo de aire (2)",
     "pseudonimo": "Equipo 25",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-04T09:00:00",
     "institucion": {
       "nombre": "9010 MIRADOR DEL SUR",
@@ -907,8 +907,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -936,7 +936,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Puentes de fideos (2)",
     "pseudonimo": "Equipo 26",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T09:00:00",
     "institucion": {
       "nombre": "9011 BOSQUE CLARO",
@@ -944,8 +944,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Sur",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -973,7 +973,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Imanes en movimiento (2)",
     "pseudonimo": "Equipo 27",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9012 RUMBO ABIERTO",
@@ -981,8 +981,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1010,7 +1010,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Tinta de carbón (2)",
     "pseudonimo": "Equipo 28",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9013 TIERRA FÉRTIL",
@@ -1018,8 +1018,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1047,7 +1047,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Soluciones tecnológicas",
     "tituloProyecto": "Mapa del barrio (2)",
     "pseudonimo": "Equipo 29",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9014 MAR DE LETRAS",
@@ -1055,8 +1055,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1084,7 +1084,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación científica (indagación de tipo descriptiva y experimental)",
     "tituloProyecto": "Levaduras y temperatura (2)",
     "pseudonimo": "Equipo 30",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9015 CIELO ANDINO",
@@ -1092,8 +1092,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Sur",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1121,7 +1121,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Aislante de cartón (2)",
     "pseudonimo": "Equipo 31",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9016 VENTANA AL MUNDO",
@@ -1129,8 +1129,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1158,7 +1158,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Filtro de agua con semillas (2)",
     "pseudonimo": "Equipo 32",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9001 HORIZONTE AZUL",
@@ -1166,8 +1166,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1195,7 +1195,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Alerta de sismos casera (3)",
     "pseudonimo": "Equipo 33",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9002 SEMILLAS DEL SABER",
@@ -1203,8 +1203,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -1232,7 +1232,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Bioplástico de cáscaras (3)",
     "pseudonimo": "Equipo 34",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T09:00:00",
     "institucion": {
       "nombre": "9003 PUERTO NUEVO",
@@ -1240,8 +1240,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -1269,7 +1269,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Riego por goteo programado (3)",
     "pseudonimo": "Equipo 35",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9004 LOS HORIZONTES",
@@ -1277,8 +1277,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Sur",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1306,7 +1306,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Colorantes de hortalizas (3)",
     "pseudonimo": "Equipo 36",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9005 NUEVA AURORA",
@@ -1314,8 +1314,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -1343,7 +1343,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Huerto vertical inteligente (3)",
     "pseudonimo": "Equipo 37",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9006 CAMINO REAL",
@@ -1351,8 +1351,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -1380,7 +1380,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Cocina solar plegable (3)",
     "pseudonimo": "Equipo 38",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T09:00:00",
     "institucion": {
       "nombre": "9007 VALLE SERENO",
@@ -1388,8 +1388,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -1417,7 +1417,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Ruido en el aula (3)",
     "pseudonimo": "Equipo 39",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9008 LUZ DEL NORTE",
@@ -1425,8 +1425,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1454,7 +1454,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Abono con residuos (3)",
     "pseudonimo": "Equipo 40",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9009 PUENTES DEL FUTURO",
@@ -1462,8 +1462,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -1491,7 +1491,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Semáforo de aire (3)",
     "pseudonimo": "Equipo 41",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9010 MIRADOR DEL SUR",
@@ -1499,8 +1499,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -1528,7 +1528,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Puentes de fideos (3)",
     "pseudonimo": "Equipo 42",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9011 BOSQUE CLARO",
@@ -1536,8 +1536,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -1565,7 +1565,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Imanes en movimiento (3)",
     "pseudonimo": "Equipo 43",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9012 RUMBO ABIERTO",
@@ -1573,8 +1573,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Sexto A",
@@ -1602,7 +1602,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Ciencias Sociales",
     "tituloProyecto": "Tinta de carbón (3)",
     "pseudonimo": "Equipo 44",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9013 TIERRA FÉRTIL",
@@ -1610,8 +1610,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Secundaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Quinto A",
@@ -1639,7 +1639,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Mapa del barrio (3)",
     "pseudonimo": "Equipo 45",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T09:00:00",
     "institucion": {
       "nombre": "9014 MAR DE LETRAS",
@@ -1647,8 +1647,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",
@@ -1676,7 +1676,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Levaduras y temperatura (3)",
     "pseudonimo": "Equipo 46",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-08T09:00:00",
     "institucion": {
       "nombre": "9015 CIELO ANDINO",
@@ -1684,8 +1684,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Norte",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -1713,7 +1713,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Aislante de cartón (3)",
     "pseudonimo": "Equipo 47",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T09:00:00",
     "institucion": {
       "nombre": "9016 VENTANA AL MUNDO",
@@ -1721,8 +1721,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito del Mar",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Cuarto A",
@@ -1750,7 +1750,7 @@ export const PROYECTOS_SICE_EUREKA = [
     "areaSICE": "Indagación social",
     "tituloProyecto": "Filtro de agua con semillas (3)",
     "pseudonimo": "Equipo 48",
-    "urlTrabajo": "https://ugel-sanaurelio.example/proyecto",
+    "urlTrabajo": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T09:00:00",
     "institucion": {
       "nombre": "9001 HORIZONTE AZUL",
@@ -1758,8 +1758,8 @@ export const PROYECTOS_SICE_EUREKA = [
       "tipoGestion": "Pública de gestión directa",
       "nivel": "Primaria",
       "distrito": "Distrito Central",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "numeroEstudiantes": 2,
     "gradoSeccion": "Segundo A",

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   Firestore Data Access Layer — AGEBATP UGEL San Aurelio
+   Firestore Data Access Layer — AGEBATP UGEL 03
    ════════════════════════════════════════════════════════════════ */
 
 import { db, firebaseConfig } from "./config";

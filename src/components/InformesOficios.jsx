@@ -8,20 +8,20 @@ import InformesAutomaticos from './plataforma/InformesAutomaticos';
 import Icon from './Icon';
 
 const C = {
-  navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF", blueBorder: "#DBEAFE",
+  blue: "#717171", blueBg: "#F4F4F4", blueBorder: "#E6E6E6",
   white: "#FFFFFF",
 };
 
 const ESTADO_BADGE = {
   borrador: { bg: '#FEF3C7', color: '#92400E', label: 'Borrador' },
-  generado: { bg: '#DBEAFE', color: '#1E40AF', label: 'Generado' },
+  generado: { bg: '#E6E6E6', color: '#4A4A4A', label: 'Generado' },
   finalizado: { bg: '#D1FAE5', color: '#065F46', label: 'Finalizado' },
 };
 

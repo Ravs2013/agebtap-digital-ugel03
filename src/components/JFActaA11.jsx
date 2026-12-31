@@ -365,7 +365,7 @@ export default function JFActaA11({ user, onToast, initialDisciplinaId }) {
   };
 
   return (
-    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1000, margin: '0 auto', boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1000, margin: '0 auto', boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
       {/* Selector Disciplina / Categoría */}
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 14, background: C.g50, border: `1px solid ${C.border}`, borderRadius: 6, padding: 16, marginBottom: 20 }}>
         <div>
@@ -641,16 +641,16 @@ export default function JFActaA11({ user, onToast, initialDisciplinaId }) {
       {/* Botones de Acción */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: `2px solid ${C.border}`, paddingTop: 16 }}>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button onClick={handleDescargarPDF} style={{ background: C.gold, color: C.navy1, border: 'none', borderRadius: 6, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button onClick={handleDescargarPDF} style={{ background: C.gold, color: C.white, border: 'none', borderRadius: 6, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Icon name="fileText" size={14} /> Descargar A11 Cat. {categoria} (PDF)
           </button>
           <button
             onClick={handleDescargarTodoA11PDF}
             disabled={cargandoTodoA11}
             style={{
-              background: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)',
+              background: 'linear-gradient(135deg, #3C3C3C 0%, #4A4A4A 100%)',
               color: C.white,
-              border: '1px solid #3B82F6',
+              border: '1px solid #858585',
               borderRadius: 6,
               padding: '8px 14px',
               fontSize: 12,
@@ -659,7 +659,7 @@ export default function JFActaA11({ user, onToast, initialDisciplinaId }) {
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              boxShadow: '0 2px 6px rgba(29, 78, 216, 0.25)',
+              boxShadow: '0 2px 6px rgba(74, 74, 74, 0.25)',
               opacity: cargandoTodoA11 ? 0.75 : 1
             }}
             title={`Descargar un único archivo PDF consolidando las Actas de Resultados A11 de TODAS las categorías (${categoriasHabilitadas.join(', ')}) de ${discInfo?.label}`}

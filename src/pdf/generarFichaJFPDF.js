@@ -2,7 +2,7 @@
    GENERADOR PDF — D1 FICHA DE EVALUACIÓN JUEGOS FLORALES JFEN 2026
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { M, CONTENT_W, aplicarFuentesArial, drawChrome } from './membrete';
 import { getRubrica } from '../data/juegosFloralesRubricas';
@@ -18,7 +18,7 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
   // 2. Encabezado Oficial
   doc.setFont('Arial', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(18, 34, 64); // #122240
+  doc.setTextColor(60, 60, 60); // #3C3C3C
   doc.text('FICHA DE EVALUACIÓN DEL JURADO CALIFICADOR', M.pageW / 2, y, { align: 'center' });
   y += 4.5;
 
@@ -38,31 +38,31 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
 
   const datosGenRows = [
     [
-      { content: 'INSTITUCIÓN EDUCATIVA', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
-      { content: instNombre, colSpan: 3, styles: { fontStyle: 'bold', textColor: [18, 34, 64] } }
+      { content: 'INSTITUCIÓN EDUCATIVA', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
+      { content: instNombre, colSpan: 3, styles: { fontStyle: 'bold', textColor: [60, 60, 60] } }
     ],
     [
-      { content: 'CATEGORÍA', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'CATEGORÍA', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: catDesc, styles: { fontStyle: 'bold' } },
-      { content: 'DISCIPLINA', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'DISCIPLINA', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: `${rubrica?.numeral || ''} ${rubrica?.disciplina || ''}`, styles: { fontStyle: 'bold' } }
     ],
     [
-      { content: 'CÓDIGO SICE', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'CÓDIGO SICE', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: snap.codigoParticipante || snap.codigo || evaluacion.codigoParticipante || 'JF-2026' },
-      { content: 'TÍTULO / SEUDÓNIMO', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'TÍTULO / SEUDÓNIMO', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: snap.tituloObra || snap.titulo || snap.seudonimo || '—', styles: { fontStyle: 'italic' } }
     ],
     [
-      { content: 'ESTUDIANTE(S)', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'ESTUDIANTE(S)', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: Array.isArray(snap.estudiantes) && snap.estudiantes.some(e => e.nombres) ? snap.estudiantes.map(e => `${e.nombres || ''} ${e.apellidos || ''}`).join(', ') : '— (Evaluación por SICE)' },
-      { content: 'DOCENTE ASESOR', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'DOCENTE ASESOR', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: snap.docenteAsesor?.nombres ? `${snap.docenteAsesor.nombres || ''} ${snap.docenteAsesor.apellidos || ''}` : '—' }
     ],
     [
-      { content: 'ETAPA / DRE / UGEL', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
-      { content: `${evaluacion.etapa || 'UGEL'} / ${snap.dre || 'DRE SAN AURELIO'} / ${snap.ugel || 'UGEL San Aurelio'}` },
-      { content: 'FECHA / LUGAR', styles: { fontStyle: 'bold', fillColor: [241, 245, 249] } },
+      { content: 'ETAPA / DRE / UGEL', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
+      { content: `${evaluacion.etapa || 'UGEL'} / ${snap.dre || 'DRE LIMA METROPOLITANA'} / ${snap.ugel || 'UGEL 03'}` },
+      { content: 'FECHA / LUGAR', styles: { fontStyle: 'bold', fillColor: [242, 242, 242] } },
       { content: `${evaluacion.fecha || '2026'} ${evaluacion.lugar ? '· ' + evaluacion.lugar : ''}` }
     ]
   ];
@@ -99,7 +99,7 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
   // 4. Tabla de Calificación con Criterios e Indicadores
   doc.setFont('Arial', 'bold');
   doc.setFontSize(8.5);
-  doc.setTextColor(18, 34, 64);
+  doc.setTextColor(60, 60, 60);
   doc.text('EVALUACIÓN DE CRITERIOS E INDICADORES', M.left, y);
   y += 3;
 
@@ -114,7 +114,7 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
         row.push({
           content: criterio.criterio,
           rowSpan: numInds,
-          styles: { valign: 'middle', fontStyle: 'bold', fillColor: [248, 250, 252] }
+          styles: { valign: 'middle', fontStyle: 'bold', fillColor: [250, 250, 250] }
         });
       }
       row.push(ind.texto);
@@ -134,7 +134,7 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
     tableWidth: CONTENT_W,
     theme: 'grid',
     head: [['CRITERIOS', 'INDICADORES', 'P. MÁX', 'PUNTAJE']],
-    headStyles: { fillColor: [27, 58, 92], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.5, halign: 'center' },
+    headStyles: { fillColor: [74, 74, 74], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.5, halign: 'center' },
     styles: { font: 'Arial', fontSize: 7.5, cellPadding: 1.8, overflow: 'linebreak' },
     columnStyles: {
       0: { cellWidth: 35 },
@@ -161,9 +161,9 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
     theme: 'grid',
     styles: { font: 'Arial', fontSize: 8, cellPadding: 2 },
     columnStyles: {
-      0: { cellWidth: CONTENT_W * 0.38, fontStyle: 'bold', halign: 'center', fillColor: [241, 245, 249] },
-      1: { cellWidth: CONTENT_W * 0.32, fontStyle: 'bold', halign: 'center', fillColor: [241, 245, 249] },
-      2: { cellWidth: CONTENT_W * 0.30, fontStyle: 'bold', halign: 'center', fillColor: [27, 58, 92], textColor: [255, 255, 255], fontSize: 9 }
+      0: { cellWidth: CONTENT_W * 0.38, fontStyle: 'bold', halign: 'center', fillColor: [242, 242, 242] },
+      1: { cellWidth: CONTENT_W * 0.32, fontStyle: 'bold', halign: 'center', fillColor: [242, 242, 242] },
+      2: { cellWidth: CONTENT_W * 0.30, fontStyle: 'bold', halign: 'center', fillColor: [74, 74, 74], textColor: [255, 255, 255], fontSize: 9 }
     },
     body: [
       [
@@ -179,7 +179,7 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
   // 6. Observaciones del Jurado Calificador
   doc.setFont('Arial', 'bold');
   doc.setFontSize(8.5);
-  doc.setTextColor(30, 41, 59);
+  doc.setTextColor(43, 43, 43);
   doc.text('OBSERVACIONES DEL JURADO CALIFICADOR:', M.left, y);
   y += 3;
 
@@ -187,13 +187,13 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
   const obsLineas = doc.splitTextToSize(obsTexto, CONTENT_W - 4);
   const boxHeight = Math.min(20, Math.max(10, obsLineas.length * 3 + 4));
 
-  doc.setDrawColor(214, 220, 232);
+  doc.setDrawColor(218, 218, 218);
   doc.setFillColor(250, 250, 250);
   doc.rect(M.left, y, CONTENT_W, boxHeight, 'F');
   doc.rect(M.left, y, CONTENT_W, boxHeight, 'S');
   doc.setFont('Arial', 'normal');
   doc.setFontSize(7.5);
-  doc.setTextColor(51, 65, 85);
+  doc.setTextColor(64, 64, 64);
   doc.text(obsLineas, M.left + 2, y + 3.5);
   y += boxHeight + 5;
 
@@ -231,13 +231,13 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
 
   doc.setFont('Arial', 'bold');
   doc.setFontSize(8.5);
-  doc.setTextColor(18, 34, 64);
+  doc.setTextColor(60, 60, 60);
   doc.text((jurado.nombreCompleto || 'JURADO CALIFICADOR').toUpperCase(), M.pageW / 2, y, { align: 'center' });
   y += 3.5;
 
   doc.setFont('Arial', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(51, 65, 85);
+  doc.setTextColor(64, 64, 64);
   doc.text(`DNI: ${jurado.dni || '────────'}${!jurado.firmaDataUrl ? '  (Firma Manuscrita)' : ''}`, M.pageW / 2, y, { align: 'center' });
   y += 3;
 
@@ -249,7 +249,7 @@ function dibujarUnicaFicha(doc, evaluacion, rubrica, bannerDataURL) {
   doc.setFontSize(7);
   doc.setTextColor(100, 100, 100);
   doc.text(
-    `Bases Específicas JFEN 2026 — RVM N.° 106-2026-MINEDU — Etapa UGEL, Comunicado 01 — UGEL San Aurelio`,
+    `Bases Específicas JFEN 2026 — RVM N.° 106-2026-MINEDU — Etapa UGEL, Comunicado 01 — UGEL 03`,
     M.pageW / 2,
     288,
     { align: 'center' }

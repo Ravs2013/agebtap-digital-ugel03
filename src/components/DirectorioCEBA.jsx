@@ -3,7 +3,7 @@ import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     PieChart, Pie, Cell
 } from "recharts";
-import jsPDF from "jspdf";
+import jsPDF from '../pdf/documento';
 import * as XLSX from "xlsx";
 import { subscribeDirectorioCeba, addCeba, updateCeba, deleteCeba, batchSetCebas } from "../firebase/db";
 import { useAuth } from "../context/AuthContext";
@@ -31,21 +31,21 @@ import ModalCuadroSupervision2026 from "./directorio/ModalCuadroSupervision2026"
 import { hoyISO } from '../utils/fechas';
 
 /* ═══════════════════════════════════════════════════════════
-   PALETA GUBERNAMENTAL UGEL San Aurelio — AGEBATP
+   PALETA GUBERNAMENTAL UGEL 03 — AGEBATP
    ═══════════════════════════════════════════════════════════ */
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-    gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC",
-    bg: "#F5F6FA",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+    gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA",
+    bg: "#F5F5F5",
     red: "#B91C1C", amber: "#B45309", green: "#15803D",
     white: "#FFFFFF",
-    indigo: "#4338CA", teal: "#0F766E", purple: "#7C3AED",
+    indigo: "#585858", teal: "#717171", purple: "#8C1D2B",
 };
 
-const PIE_COLORS = ["#1E4D7B", "#2563A0", "#CA8A04", "#15803D", "#B91C1C", "#4338CA", "#0F766E", "#7C3AED", "#B45309"];
+const PIE_COLORS = ["#DC0413", "#585858", "#9A9A9A", "#8C1D2B", "#2B2B2B", "#E8707A", "#C4C4C4", "#5C1019", "#717171"];
 
 /* ═══════════════════════════════════════════════════════════
    SVG ICON HELPER
@@ -111,9 +111,9 @@ function StatCard({ icon, label, value, sub, border }) {
    STYLES
    ═══════════════════════════════════════════════════════════ */
 const S = {
-    card: { background: C.white, border: `1px solid ${C.g200}`, borderRadius: 10, padding: 20, boxShadow: "0 1px 3px rgba(15,23,42,0.06)" },
+    card: { background: C.white, border: `1px solid ${C.g200}`, borderRadius: 10, padding: 20, boxShadow: "0 1px 3px rgba(26, 26, 26,0.06)" },
     badge: (bg, color, border) => ({ fontSize: "0.6rem", fontWeight: 700, padding: "3px 8px", borderRadius: 4, background: bg, color, border: `1px solid ${border || color + "30"}`, letterSpacing: 0.3, fontFamily: "'JetBrains Mono', monospace" }),
-    input: { padding: "9px 14px", borderRadius: 6, border: "1px solid #D6DCE8", fontFamily: "'DM Sans', sans-serif", fontSize: 13, background: C.white, color: C.g800, outline: "none" },
+    input: { padding: "9px 14px", borderRadius: 6, border: "1px solid #DADADA", fontFamily: "'DM Sans', sans-serif", fontSize: 13, background: C.white, color: C.g800, outline: "none" },
     btn: (bg, color, border) => ({ padding: "8px 16px", borderRadius: 6, border: `1px solid ${border || bg}`, background: bg, color, cursor: "pointer", fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }),
 };
 
@@ -627,14 +627,14 @@ export default function DirectorioCEBA() {
             const checkPage = (need) => { if (y + need > H - MY - 22) { pdf.addPage(); y = MY; } };
 
             // Header
-            pdf.setFontSize(45); pdf.setFont("helvetica", "bold"); pdf.setTextColor(12, 25, 41);
-            pdf.text("Directorio CEBA - UGEL San Aurelio", MX, y + 17); y += 28;
-            pdf.setFontSize(25); pdf.setFont("helvetica", "normal"); pdf.setTextColor(100, 116, 139);
+            pdf.setFontSize(45); pdf.setFont("helvetica", "bold"); pdf.setTextColor(43, 43, 43);
+            pdf.text("Directorio CEBA - UGEL 03", MX, y + 17); y += 28;
+            pdf.setFontSize(25); pdf.setFont("helvetica", "normal"); pdf.setTextColor(107, 107, 107);
             pdf.text(`Centros de Educación Básica Alternativa | Generado: ${new Date().toLocaleDateString("es-PE")}`, MX, y + 11); y += 28;
 
             // KPI row (filtered by R-3f)
-            pdf.setFillColor(241, 245, 249); pdf.roundedRect(MX, y, pw, 40, 6, 6, "F");
-            pdf.setFontSize(22); pdf.setFont("helvetica", "bold"); pdf.setTextColor(30, 77, 123);
+            pdf.setFillColor(242, 242, 242); pdf.roundedRect(MX, y, pw, 40, 6, 6, "F");
+            pdf.setFontSize(22); pdf.setFont("helvetica", "bold"); pdf.setTextColor(88, 88, 88);
             const kpiItems = [
                 `CEBA: ${kpis.totalCEBA}`,
                 `Estudiantes: ${kpis.totalEstudiantes.toLocaleString()}`,
@@ -653,19 +653,19 @@ export default function DirectorioCEBA() {
                 const gMeta = gestionMeta(c.tipoGestion);
 
                 // Name bar
-                pdf.setFillColor(27, 58, 92); pdf.roundedRect(MX, y, pw, 22, 3, 3, "F");
+                pdf.setFillColor(74, 74, 74); pdf.roundedRect(MX, y, pw, 22, 3, 3, "F");
                 pdf.setFontSize(28); pdf.setFont("helvetica", "bold"); pdf.setTextColor(255, 255, 255);
                 pdf.text(`${idx + 1}. ${c.nombre}`, MX + 8, y + 15);
                 pdf.setFontSize(20); pdf.text(`${gMeta.etiqueta} | ${c.distrito}`, MX + pw - 8, y + 15, { align: "right" });
                 y += 31;
 
                 // Director
-                pdf.setFontSize(24); pdf.setFont("helvetica", "bold"); pdf.setTextColor(12, 25, 41);
+                pdf.setFontSize(24); pdf.setFont("helvetica", "bold"); pdf.setTextColor(43, 43, 43);
                 const dirNom = nombreDirector(c) || "Director por registrar";
                 pdf.text(`${c.cargo || "Director"}: ${dirNom}`, MX + 6, y + 8); y += 14;
 
                 // Contact
-                pdf.setFont("helvetica", "normal"); pdf.setFontSize(22); pdf.setTextColor(71, 85, 105);
+                pdf.setFont("helvetica", "normal"); pdf.setFontSize(22); pdf.setTextColor(82, 82, 82);
                 const contact = [c.correoInstitucional, c.celular, c.direccion].filter(Boolean).join(" | ");
                 if (contact) { const lines = pdf.splitTextToSize(contact, pw - 12); pdf.text(lines, MX + 6, y + 8); y += lines.length * 10 + 3; }
 
@@ -692,7 +692,7 @@ export default function DirectorioCEBA() {
                 if (metricaVisible(c.docentesContratados)) compDoc.push(`Contratados: ${c.docentesContratados}`);
                 if (metricaVisible(c.directivosJerarquicos)) compDoc.push(`Directivos: ${c.directivosJerarquicos}`);
                 if (compDoc.length > 0) {
-                    pdf.setFontSize(19); pdf.setFont("helvetica", "normal"); pdf.setTextColor(71, 85, 105);
+                    pdf.setFontSize(19); pdf.setFont("helvetica", "normal"); pdf.setTextColor(82, 82, 82);
                     pdf.text(compDoc.join("  |  "), MX + 6, y + 7);
                     y += 12;
                 }
@@ -700,20 +700,20 @@ export default function DirectorioCEBA() {
                 // Sedes summary
                 if (c.sedes && c.sedes.length > 0) {
                     checkPage(22);
-                    pdf.setFontSize(20); pdf.setFont("helvetica", "italic"); pdf.setTextColor(100, 116, 139);
+                    pdf.setFontSize(20); pdf.setFont("helvetica", "italic"); pdf.setTextColor(107, 107, 107);
                     const SedeNames = c.sedes.map(s => s.tipoSede || s.sede).filter(Boolean).slice(0, 3).join(", ");
                     const extra = c.sedes.length > 3 ? ` ...y ${c.sedes.length - 3} mas` : "";
                     if (SedeNames) { pdf.text(`Sedes: ${SedeNames}${extra}`, MX + 6, y + 8); y += 11; }
                 }
 
-                pdf.setDrawColor(226, 232, 240); pdf.line(MX, y + 3, MX + pw, y + 3); y += 14;
+                pdf.setDrawColor(228, 228, 228); pdf.line(MX, y + 3, MX + pw, y + 3); y += 14;
             });
 
             // Page numbers
             const total = pdf.getNumberOfPages();
             for (let i = 1; i <= total; i++) {
                 pdf.setPage(i);
-                pdf.setFontSize(20); pdf.setFont("helvetica", "normal"); pdf.setTextColor(148, 163, 184);
+                pdf.setFontSize(20); pdf.setFont("helvetica", "normal"); pdf.setTextColor(143, 143, 143);
                 pdf.text(`Página ${i} de ${total}`, W / 2, H - 17, { align: "center" });
             }
 
@@ -740,7 +740,7 @@ export default function DirectorioCEBA() {
                     onDragLeave={() => setDragOver(false)}
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={handleDrop}
-                    style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.85)", zIndex: 120, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)", border: `4px dashed ${C.gold2}`, margin: 10, borderRadius: 12, animation: "fadeIn 0.15s ease" }}
+                    style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.85)", zIndex: 120, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)", border: `4px dashed ${C.gold2}`, margin: 10, borderRadius: 12, animation: "fadeIn 0.15s ease" }}
                 >
                     <div style={{ animation: "pulse 1.5s infinite" }}>{Icons.upload(64, C.white)}</div>
                     <h3 style={{ color: C.white, fontSize: "1.6rem", margin: "20px 0 10px", fontFamily: "'DM Serif Display', serif" }}>Suelte el archivo del Directorio CEBA</h3>
@@ -753,7 +753,7 @@ export default function DirectorioCEBA() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24, flexWrap: "wrap", gap: 14 }}>
                 <div>
                     <h2 style={{ color: C.navy1, fontSize: "1.4rem", margin: 0, fontFamily: "'DM Serif Display', serif" }}>
-                        Directorio CEBA - UGEL San Aurelio
+                        Directorio CEBA - UGEL 03
                     </h2>
                     <p style={{ color: C.g500, fontSize: "0.82rem", margin: "4px 0 0", fontFamily: "'DM Sans', sans-serif" }}>
                         Centros de Educación Básica Alternativa · {kpis.totalCEBA} instituciones registradas
@@ -763,7 +763,7 @@ export default function DirectorioCEBA() {
                     </p>
                 </div>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                    <button onClick={() => setShowCuadroSupervision(true)} style={{ ...S.btn("#EFF6FF", C.navy4, "#BFDBFE"), fontWeight: 700 }}>
+                    <button onClick={() => setShowCuadroSupervision(true)} style={{ ...S.btn("#F4F4F4", C.navy4, "#D4D4D4"), fontWeight: 700 }}>
                         {Icons.grid(14, C.navy4)} Cuadro General 2026
                     </button>
                     {(isRole('admin') || isRole('jefatura')) && (
@@ -794,14 +794,14 @@ export default function DirectorioCEBA() {
                             padding: "60px 40px",
                             textAlign: "center",
                             transition: "all 0.2s ease",
-                            boxShadow: "0 4px 12px rgba(15,23,42,0.03)"
+                            boxShadow: "0 4px 12px rgba(26, 26, 26,0.03)"
                         }}
                     >
                         <div style={{ marginBottom: 20 }}>
                             {Icons.school(56, dragOver ? C.navy4 : C.g400)}
                         </div>
                         <h3 style={{ color: C.navy1, fontSize: "1.3rem", margin: "0 0 10px", fontFamily: "'DM Serif Display', serif" }}>
-                            Directorio CEBA - UGEL San Aurelio
+                            Directorio CEBA - UGEL 03
                         </h3>
                         <p style={{ color: C.g500, fontSize: "0.88rem", fontFamily: "'DM Sans', sans-serif", maxWidth: 440, margin: "0 auto 28px", lineHeight: 1.5 }}>
                             Arrastra y suelta tu archivo Excel del Directorio CEBA aquí, o haz click en el botón para explorar tus archivos locales.
@@ -896,7 +896,7 @@ export default function DirectorioCEBA() {
                                 </h3>
                                 <ResponsiveContainer width="100%" height={300}>
                                     <PieChart>
-                                        <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={90} paddingAngle={2} dataKey="value" label={({ name, value }) => `${name} (${value})`} labelLine={{ stroke: C.g300 }}>
+                                        <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={2} dataKey="value" label={({ name, value }) => `${name.replace("Distrito ", "")} (${value})`} labelLine={{ stroke: C.g300 }}>
                                             {pieData.map((entry, idx) => (
                                                 <Cell
                                                     key={idx}
@@ -951,22 +951,22 @@ export default function DirectorioCEBA() {
                                         transition: "all 0.2s",
                                         position: "relative",
                                         ...(isPronoepsa ? {
-                                            background: "linear-gradient(135deg, #FFFDF5 0%, #FEF9C3 40%, #FEF08A 100%)",
+                                            background: "linear-gradient(135deg, #FFFFFF 0%, #FBF2F3 40%, #FDECEE 100%)",
                                             border: "1.5px solid #F59E0B",
-                                            boxShadow: "0 4px 20px rgba(217, 119, 6, 0.18), 0 1px 3px rgba(15,23,42,0.06)",
+                                            boxShadow: "0 4px 20px rgba(217, 119, 6, 0.18), 0 1px 3px rgba(26, 26, 26,0.06)",
                                         } : {})
                                     }}
                                     onMouseEnter={e => {
                                         e.currentTarget.style.transform = "translateY(-2px)";
                                         e.currentTarget.style.boxShadow = isPronoepsa
                                             ? "0 10px 28px rgba(217, 119, 6, 0.30)"
-                                            : "0 8px 24px rgba(15,23,42,0.12)";
+                                            : "0 8px 24px rgba(26, 26, 26,0.12)";
                                     }}
                                     onMouseLeave={e => {
                                         e.currentTarget.style.transform = "translateY(0)";
                                         e.currentTarget.style.boxShadow = isPronoepsa
-                                            ? "0 4px 20px rgba(217, 119, 6, 0.18), 0 1px 3px rgba(15,23,42,0.06)"
-                                            : "0 1px 3px rgba(15,23,42,0.06)";
+                                            ? "0 4px 20px rgba(217, 119, 6, 0.18), 0 1px 3px rgba(26, 26, 26,0.06)"
+                                            : "0 1px 3px rgba(26, 26, 26,0.06)";
                                     }}
                                 >
                                     {/* Header */}
@@ -976,7 +976,7 @@ export default function DirectorioCEBA() {
                                         </h4>
                                         <div style={{ display: "flex", gap: 4, flexShrink: 0, flexWrap: "wrap", justifyContent: "flex-end" }}>
                                             {ceba.rei && (
-                                                <span style={S.badge("#EEF2FF", "#4338CA", "#C7D2FE")}>
+                                                <span style={S.badge("#F2F2F2", "#585858", "#D0D0D0")}>
                                                     REI {ceba.rei}
                                                 </span>
                                             )}
@@ -1094,7 +1094,7 @@ export default function DirectorioCEBA() {
                ═══════════════════════════════════════════════════ */}
             {selectedCEBA && (
                 <div
-                    style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.6)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(3px)", animation: "fadeIn 0.2s ease" }}
+                    style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.6)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(3px)", animation: "fadeIn 0.2s ease" }}
                     onClick={() => setSelectedCEBA(null)}
                 >
                     <div
@@ -1110,7 +1110,7 @@ export default function DirectorioCEBA() {
                                     borderBottom: isSelectedPronoepsa ? "1.5px solid #F59E0B" : `1px solid ${C.g100}`,
                                     display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12,
                                     position: "sticky", top: 0,
-                                    background: isSelectedPronoepsa ? "linear-gradient(135deg, #FFFDF5 0%, #FEF9C3 60%, #FEF08A 100%)" : C.white,
+                                    background: isSelectedPronoepsa ? "linear-gradient(135deg, #FFFFFF 0%, #FBF2F3 60%, #FDECEE 100%)" : C.white,
                                     zIndex: 11,
                                     borderRadius: "10px 10px 0 0"
                                 }}>
@@ -1412,7 +1412,7 @@ export default function DirectorioCEBA() {
                                         {selectedCEBA.atencionDistancia.plataformas && selectedCEBA.atencionDistancia.plataformas.length > 0 ? (
                                             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                                                 {selectedCEBA.atencionDistancia.plataformas.map((plat, i) => (
-                                                    <span key={i} style={S.badge("#EFF6FF", C.navy4, "#BFDBFE")}>
+                                                    <span key={i} style={S.badge("#F4F4F4", C.navy4, "#D4D4D4")}>
                                                         {plat}
                                                     </span>
                                                 ))}
@@ -1450,7 +1450,7 @@ export default function DirectorioCEBA() {
                FORM MODAL (ADD & EDIT)
                ═══════════════════════════════════════════════════ */}
             {formOpen && (
-                <div style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.6)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(3px)" }}>
+                <div style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.6)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(3px)" }}>
                     <div style={{ ...S.card, padding: 0, width: "100%", maxWidth: 750, maxHeight: "90vh", overflowY: "auto", display: "flex", flexDirection: "column", animation: "fadeIn 0.2s ease" }}>
                         
                         {/* Header */}
@@ -1796,7 +1796,7 @@ export default function DirectorioCEBA() {
                UPLOAD PREVIEW MODAL (4 BLOQUES REDISEÑADOS)
                ═══════════════════════════════════════════════════ */}
             {uploadPreview && (
-                <div style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.6)", zIndex: 110, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(3px)" }}>
+                <div style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.6)", zIndex: 110, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(3px)" }}>
                     <div style={{ ...S.card, padding: 0, width: "100%", maxWidth: 620, animation: "fadeIn 0.2s ease" }}>
                         <div style={{ padding: "20px 24px", borderBottom: `2px solid ${C.g100}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700, color: C.navy1, fontFamily: "'DM Serif Display', serif" }}>
@@ -1858,9 +1858,9 @@ export default function DirectorioCEBA() {
                                     uploadPreview.incidencias.map((inc, i) => (
                                         <div key={i} style={{ fontSize: "0.75rem", padding: "3px 0", borderBottom: `1px solid ${C.g100}`, display: "flex", gap: 8, alignItems: "center" }}>
                                             <span style={S.badge(
-                                                inc.nivel === "error" ? "#FEF2F2" : (inc.nivel === "aviso" ? "#FFFBEB" : "#F1F5F9"),
+                                                inc.nivel === "error" ? "#FEF2F2" : (inc.nivel === "aviso" ? "#FFFBEB" : "#F2F2F2"),
                                                 inc.nivel === "error" ? C.red : (inc.nivel === "aviso" ? C.amber : C.g600),
-                                                inc.nivel === "error" ? "#FECACA" : (inc.nivel === "aviso" ? "#FDE68A" : "#E2E8F0")
+                                                inc.nivel === "error" ? "#FECACA" : (inc.nivel === "aviso" ? "#FDE68A" : "#E4E4E4")
                                             )}>
                                                 {inc.nivel.toUpperCase()}
                                             </span>

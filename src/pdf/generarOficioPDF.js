@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import { M, BODY_BOTTOM, BODY_TOP_PAGE1, BODY_TOP_OTHER, aplicarFuentesArial, drawChrome, drawAnio, drawSignatureBlock } from './membrete';
 
 export function generarOficioPDF(oficioData, bannerDataURL, qrDataURL) {
@@ -67,7 +67,7 @@ export function generarOficioPDF(oficioData, bannerDataURL, qrDataURL) {
   doc.setFontSize(12);
   doc.setTextColor(0, 0, 0);
   const numOficio = oficioData.numero || '____';
-  const titleText = `OFICIO N.° ${numOficio}-2026-UGEL-SA/AGEBATP`;
+  const titleText = `OFICIO N.° ${numOficio}-2026-MINEDU/VMGI-DRELM-UGEL03/DIR-AGEBATP`;
   doc.text(titleText, M.pageW / 2, y, { align: 'center' });
   y += 8; // 8 mm spacing after title to date/destinatario (Addendum v11)
 
@@ -78,7 +78,7 @@ export function generarOficioPDF(oficioData, bannerDataURL, qrDataURL) {
   doc.text("Señor(a):", LM, y);
 
   const fechaStr = oficioData.fecha || new Date().toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
-  const cleanFecha = `San Aurelio, ${fechaStr.replace(/^San Aurelio,\s*/i, '')}`;
+  const cleanFecha = `Lima, ${fechaStr.replace(/^Lima,\s*/i, '')}`;
   doc.text(cleanFecha, M.pageW - M.right, y, { align: 'right' });
   y += 4.5; // space to name
 
@@ -162,7 +162,7 @@ export function generarOficioPDF(oficioData, bannerDataURL, qrDataURL) {
 
     doc.setFont("Arial", "italic");
     doc.setFontSize(9);
-    doc.text("Documento firmado digitalmente", M.pageW / 2, y, { align: "center" });
+    doc.text("Espacio para la firma digital", M.pageW / 2, y, { align: "center" });
     y += 2; // 2 mm space
 
     // Line of dots
@@ -191,7 +191,7 @@ export function generarOficioPDF(oficioData, bannerDataURL, qrDataURL) {
 
     doc.setFont("Arial", "italic");
     doc.setFontSize(9);
-    doc.text("Documento firmado digitalmente", M.pageW / 2, y, { align: "center" });
+    doc.text("Espacio para la firma digital", M.pageW / 2, y, { align: "center" });
     y += 2; // 2 mm space
 
     // Line of dots

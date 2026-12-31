@@ -72,25 +72,25 @@ class GlobalErrorBoundary extends React.Component {
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: "'DM Sans', sans-serif",
-          background: '#F5F6FA',
-          color: '#1E293B',
+          background: '#F5F5F5',
+          color: '#2B2B2B',
           padding: 24,
           textAlign: 'center'
         }}>
           <div style={{
             background: '#FFFFFF',
             borderRadius: 12,
-            border: '1px solid #D6DCE8',
+            border: '1px solid #DADADA',
             padding: '36px 32px',
             maxWidth: 520,
             width: '100%',
-            boxShadow: '0 8px 30px rgba(15,23,42,0.08)'
+            boxShadow: '0 8px 30px rgba(26, 26, 26,0.08)'
           }}>
             <img src="/logo.png" alt="AGEBATP" style={{ width: 64, height: 64, borderRadius: 10, marginBottom: 16, objectFit: 'cover' }} />
-            <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 22, color: '#122240', marginBottom: 8 }}>
+            <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 22, color: '#3C3C3C', marginBottom: 8 }}>
               No se pudo mostrar esta pantalla
             </h2>
-            <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.6, marginBottom: 20 }}>
+            <p style={{ fontSize: 13, color: '#6B6B6B', lineHeight: 1.6, marginBottom: 20 }}>
               Puede deberse a una versión nueva del planificador. Actualice la página y, si el problema continúa, comunique este mensaje al administrador.
             </p>
             {this.state.error?.message && (
@@ -115,7 +115,7 @@ class GlobalErrorBoundary extends React.Component {
               <button
                 onClick={cleanCacheAndReload}
                 style={{
-                  background: 'linear-gradient(180deg, #1E4D7B 0%, #122240 100%)',
+                  background: 'linear-gradient(180deg, #585858 0%, #3C3C3C 100%)',
                   color: '#FFFFFF',
                   border: 'none',
                   padding: '12px 20px',
@@ -123,7 +123,7 @@ class GlobalErrorBoundary extends React.Component {
                   fontSize: 14,
                   fontWeight: 600,
                   cursor: 'pointer',
-                  boxShadow: '0 2px 8px rgba(18,34,64,0.25)'
+                  boxShadow: '0 2px 8px rgba(60, 60, 60,0.25)'
                 }}
               >
                 Actualizar a la Última Versión
@@ -135,8 +135,8 @@ class GlobalErrorBoundary extends React.Component {
                 }}
                 style={{
                   background: 'transparent',
-                  color: '#64748B',
-                  border: '1px solid #D6DCE8',
+                  color: '#6B6B6B',
+                  border: '1px solid #DADADA',
                   padding: '10px 16px',
                   borderRadius: 8,
                   fontSize: 12,

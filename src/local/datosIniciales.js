@@ -1,4 +1,4 @@
-/* Datos ficticios con los que abre el entorno local. Las fechas se calculan a partir de hoy
+/* Datos de ejemplo con los que abre el entorno local. Las fechas se calculan a partir de hoy
    para que el calendario y las semanas siempre tengan contenido. */
 import { CUENTAS_LOCALES } from './cuentas.js';
 import { STAFF, ESPECIALISTAS_MONITOREO } from '../data/constants.js';
@@ -111,7 +111,7 @@ function directorios(docs, { azar, entero, elegir }) {
     const resumen = resumenSupervision(itemsDetalle);
     docs[`directorioCetpro/${id}`] = {
       id, nombre: nombre.toUpperCase(), codigoModular: id, codigoLocal: String(990101 + i), tipoGestion: 'ESTATAL', distrito: DISTRITOS[(i + 1) % 4], direccion: `Avenida de Ejemplo ${200 + i}`,
-      rei: String(1 + (i % 6)), cargo: 'DIRECTOR(A)', ...persona(), dni: dni(), correoInstitucional: `cetpro${i + 1}@ugel-sanaurelio.example`, celular: `900000${300 + i}`, turnos: 'Mañana, Tarde',
+      rei: String(1 + (i % 6)), cargo: 'DIRECTOR(A)', ...persona(), dni: dni(), correoInstitucional: `cetpro${i + 1}@ugel03.example`, celular: `900000${300 + i}`, turnos: 'Mañana, Tarde',
       totalDocentes: equipo.length, docentesNombrados: nombrados, docentesContratados: equipo.length - nombrados, directivosJerarquicos: 1,
       talleres: [{ tipoSede: 'Sede central', direccion: `Avenida de Ejemplo ${200 + i}`, turnos: 'Mañana', horario: '08:00 - 13:00' }],
       programas, ofertaFormativa: programas.map((p) => p.programa), formacionContinua: [], personal: equipo,
@@ -194,7 +194,7 @@ function informesDeMonitoreo(docs, hoy) {
       const comun = { documentosPedagogicos, compromisosMejora, firmas };
       const ficha = programa === 'EBA'
         ? { ...comun, datosGenerales: { institucionEducativa: inst.nombre, codigoModular: codigo, rei: inst.rei, docenteObservado: nombre, nivelEducativo: 'Educación Básica Alternativa', grado: 'Avanzado', seccion: 'A', areaCurricular: area, fecha, horaInicio: '18:30', horaFin: '20:00', estudiantesMatriculados: matriculados, estudiantesAsistentes: presentes, estudiantesDiscapacidad: 0, nombreMonitor: especialista.nombre }, instrumento1: { criterios: RUBRICAS.EBA.map((titulo, k) => ({ titulo, nivel: niveles[k], conductasObservables: '' })) } }
-        : { ...comun, datosGeneralesCETPRO: { nombreCETPRO: inst.nombre, codigoModular: codigo, ugel: 'San Aurelio', rei: inst.rei, docenteNombre: nombre, docenteDNI: dni, monitorNombre: especialista.nombre, monitorDNI: especialista.dni, instancia: 'UGEL' }, datosSesion, rubricasETP: RUBRICAS.ETP.map((titulo, k) => ({ titulo, nivel: niveles[k], evidencias: '' })) };
+        : { ...comun, datosGeneralesCETPRO: { nombreCETPRO: inst.nombre, codigoModular: codigo, ugel: '03', rei: inst.rei, docenteNombre: nombre, docenteDNI: dni, monitorNombre: especialista.nombre, monitorDNI: especialista.dni, instancia: 'UGEL' }, datosSesion, rubricasETP: RUBRICAS.ETP.map((titulo, k) => ({ titulo, nivel: niveles[k], evidencias: '' })) };
       return { id: `docente-${i + 1}`, nombre, dni, telefono: '', correo: '', ...comun, datosSesion, ficha, promedioGeneral, nivelGeneralLabel: NIVELES[Math.round(promedioGeneral) - 1], observacionesFicha: '' };
     });
     const terminado = Boolean(numero);
@@ -213,7 +213,7 @@ function informesDeMonitoreo(docs, hoy) {
   ], 2);
   crear('INF-2', 'ETP', 'directorioCetpro/9920001', 'bruno-salas', [
     { niveles: [3, 3, 4, 3, 4], matriculados: 22, presentes: 20 }, { niveles: [2, 3, 3, 2, 3], matriculados: 18, presentes: 15 },
-  ], 12, '0027');
+  ], 12, '000');
 }
 
 function expedientes(docs, hoy, { azar, entero, elegir }) {
@@ -230,12 +230,12 @@ function expedientes(docs, hoy, { azar, entero, elegir }) {
       const cantidad = entero(4, 11);
       for (let i = 0; i < cantidad; i += 1) {
         correlativo += 1;
-        const expediente = `SA2026-${String(correlativo).padStart(5, '0')}`;
+        const expediente = `MUESTRA-${String(correlativo).padStart(5, '0')}`;
         movimientos.push({ personId: p.id, hash: expediente });
         if (azar() < 0.65) {
           const categoria = elegir(Object.keys(categorias));
           documentos.push({
-            tipoDocumento: `${categorias[categoria]} ${String(correlativo).padStart(5, '0')}-2026-SA`, categoria, especialista: p.nombre, personId: p.id, shortName: p.shortName, rol: p.rol, tipo: p.tipo,
+            tipoDocumento: `${categorias[categoria]} ${String(correlativo).padStart(5, '0')}-MUESTRA`, categoria, especialista: p.nombre, personId: p.id, shortName: p.shortName, rol: p.rol, tipo: p.tipo,
             expediente, asuntoExpediente: elegir(asuntos), asuntoRespuesta: 'Atención de lo solicitado', remiteOficina: 'Mesa de partes', fechaIngreso: ymd(fecha), fechaDerivacion: ymd(fecha), destino: 'Institución educativa',
             linkDrive: null, linkOnedrive: null, carpetaUrl: null,
           });
@@ -259,7 +259,7 @@ function concursoCopae(docs, { entero }) {
     const id = `${ceba.id}__J${numeroJurado}`;
     docs[`copaeEvaluaciones/${id}`] = {
       id, cebaId: ceba.id, numeroJurado, puntajes, puntajeTotal: Object.values(puntajes).reduce((a, b) => a + b, 0), esNsp: false, observaciones: '',
-      fecha: COPAE_CONFIG.fechaPorDefecto, eventoId: COPAE_CONFIG.eventoId, evaluadorOperativo: { uid: `local-jurado-${numeroJurado}`, correo: `jurado${numeroJurado}copae@ugel-sanaurelio.example`, nombreCompleto: `Jurado Evaluador N.° ${numeroJurado}` },
+      fecha: COPAE_CONFIG.fechaPorDefecto, eventoId: COPAE_CONFIG.eventoId, evaluadorOperativo: { uid: `local-jurado-${numeroJurado}`, correo: `jurado${numeroJurado}copae@ugel03.example`, nombreCompleto: `Jurado Evaluador N.° ${numeroJurado}` },
     };
   }));
 }

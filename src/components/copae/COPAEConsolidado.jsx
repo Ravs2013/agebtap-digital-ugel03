@@ -121,20 +121,20 @@ export default function COPAEConsolidado({
         <div
           style={{
             padding: '12px 18px',
-            backgroundColor: '#DBEAFE',
-            border: '2px solid #3B82F6',
+            backgroundColor: '#E6E6E6',
+            border: '2px solid #858585',
             borderRadius: 8,
             display: 'flex',
             alignItems: 'center',
             gap: 12
           }}
         >
-          <Icon name="info" size={24} color="#1D4ED8" />
+          <Icon name="info" size={24} color="#4A4A4A" />
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#1E40AF' }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: '#4A4A4A' }}>
               Empate en la línea de clasificación al Top 7 (Puesto 7 y 8)
             </div>
-            <div style={{ fontSize: 12, color: '#1E3A8A' }}>
+            <div style={{ fontSize: 12, color: '#3C3C3C' }}>
               Existe coincidencia de puntajes en el límite de los 7 cupos que pasan a la siguiente ronda.
             </div>
           </div>
@@ -187,20 +187,20 @@ export default function COPAEConsolidado({
         {/* Clasificados Top 7 */}
         <div
           style={{
-            backgroundColor: '#EFF6FF',
-            border: '2px solid #3B82F6',
+            backgroundColor: '#F4F4F4',
+            border: '2px solid #858585',
             borderRadius: 12,
             padding: 18,
-            boxShadow: '0 4px 12px rgba(59, 130, 246, 0.1)'
+            boxShadow: '0 4px 12px rgba(133, 133, 133, 0.1)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <Icon name="check" size={18} color="#1E40AF" />
-            <span style={{ fontSize: 13, fontWeight: 800, color: '#1E40AF', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+            <Icon name="check" size={18} color="#4A4A4A" />
+            <span style={{ fontSize: 13, fontWeight: 800, color: '#4A4A4A', textTransform: 'uppercase', letterSpacing: 0.5 }}>
               Pasan a la siguiente ronda (Top 7)
             </span>
           </div>
-          <div style={{ fontSize: 12, color: '#1E3A8A', marginBottom: 6 }}>
+          <div style={{ fontSize: 12, color: '#3C3C3C', marginBottom: 6 }}>
             {clasificadosTop7.length} de {COPAE_CONFIG.cuposSiguienteRonda} clasificados calificados:
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -210,18 +210,18 @@ export default function COPAEConsolidado({
                 style={{
                   fontSize: 11,
                   fontWeight: 700,
-                  backgroundColor: '#DBEAFE',
-                  color: '#1E40AF',
+                  backgroundColor: '#E6E6E6',
+                  color: '#4A4A4A',
                   padding: '3px 8px',
                   borderRadius: 6,
-                  border: '1px solid #BFDBFE'
+                  border: '1px solid #D4D4D4'
                 }}
               >
                 {f.puesto}.° {f.nombreCeba.split(' ')[0]} ({f.puntajeTotal} pts)
               </span>
             ))}
             {clasificadosTop7.length === 0 && (
-              <span style={{ fontSize: 12, color: '#93C5FD', fontStyle: 'italic' }}>
+              <span style={{ fontSize: 12, color: '#BDBDBD', fontStyle: 'italic' }}>
                 Calificaciones en proceso...
               </span>
             )}
@@ -234,7 +234,7 @@ export default function COPAEConsolidado({
         style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 12,
-          border: '1px solid #E2E8F0',
+          border: '1px solid #E4E4E4',
           boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
           overflow: 'hidden'
         }}
@@ -242,8 +242,8 @@ export default function COPAEConsolidado({
         <div
           style={{
             padding: '16px 20px',
-            backgroundColor: '#F8FAFC',
-            borderBottom: '1px solid #E2E8F0',
+            backgroundColor: '#FAFAFA',
+            borderBottom: '1px solid #E4E4E4',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -252,10 +252,10 @@ export default function COPAEConsolidado({
           }}
         >
           <div>
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#1E3A8A' }}>
+            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#3C3C3C' }}>
               Consolidado General de Evaluación — Precongreso COPAE 2026
             </h3>
-            <p style={{ margin: '2px 0 0 0', fontSize: 12, color: '#64748B' }}>
+            <p style={{ margin: '2px 0 0 0', fontSize: 12, color: '#6B6B6B' }}>
               Escrutinio completo de los 19 CEBAs participantes ordenados por puesto obtenido
             </p>
           </div>
@@ -289,7 +289,7 @@ export default function COPAEConsolidado({
                 alignItems: 'center',
                 gap: 6,
                 padding: '7px 14px',
-                backgroundColor: '#1E3A8A',
+                backgroundColor: '#3C3C3C',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 6,
@@ -308,7 +308,7 @@ export default function COPAEConsolidado({
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
-              <tr style={{ backgroundColor: '#1E3A8A', color: '#FFFFFF', textAlign: 'center' }}>
+              <tr style={{ backgroundColor: '#3C3C3C', color: '#FFFFFF', textAlign: 'center' }}>
                 <th style={{ padding: '10px 8px', width: 60 }}>Puesto</th>
                 <th style={{ padding: '10px 12px', textAlign: 'left' }}>CEBA Participante</th>
                 <th style={{ padding: '10px 8px', width: 95 }}>Jurado 1 (/20)</th>
@@ -323,29 +323,29 @@ export default function COPAEConsolidado({
                 const esGanador = fila.puesto === 1 && fila.puntajeTotal > 0;
                 const esTop7 = fila.puesto <= COPAE_CONFIG.cuposSiguienteRonda && fila.puntajeTotal > 0;
 
-                let bgFila = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+                let bgFila = idx % 2 === 0 ? '#FFFFFF' : '#FAFAFA';
                 if (esGanador) bgFila = '#ECFDF5';
-                else if (esTop7) bgFila = '#EFF6FF';
+                else if (esTop7) bgFila = '#F4F4F4';
 
                 return (
                   <tr
                     key={fila.cebaId}
                     style={{
                       backgroundColor: bgFila,
-                      borderBottom: '1px solid #E2E8F0',
+                      borderBottom: '1px solid #E4E4E4',
                       transition: 'background-color 0.15s'
                     }}
                   >
-                    <td style={{ padding: '10px 8px', textAlign: 'center', fontWeight: 800, fontSize: 13, color: esGanador ? '#065F46' : '#1E293B' }}>
+                    <td style={{ padding: '10px 8px', textAlign: 'center', fontWeight: 800, fontSize: 13, color: esGanador ? '#065F46' : '#2B2B2B' }}>
                       {fila.puntajeTotal !== null ? `${fila.puesto}.°` : '—'}
                     </td>
 
                     <td style={{ padding: '10px 12px' }}>
-                      <div style={{ fontWeight: esGanador ? 800 : 700, color: esGanador ? '#064E3B' : '#0F172A' }}>
+                      <div style={{ fontWeight: esGanador ? 800 : 700, color: esGanador ? '#064E3B' : '#1A1A1A' }}>
                         {fila.nombreCeba}
                       </div>
                       {fila.codigoModular && (
-                        <div style={{ fontSize: 11, color: '#64748B' }}>
+                        <div style={{ fontSize: 11, color: '#6B6B6B' }}>
                           Cód. Modular: {fila.codigoModular}
                         </div>
                       )}
@@ -353,21 +353,21 @@ export default function COPAEConsolidado({
 
                     <td style={{ padding: '10px 8px', textAlign: 'center' }}>
                       {fila.puntajeJ1 !== null ? (
-                        <span style={{ fontWeight: 700, color: '#1E3A8A' }}>{fila.puntajeJ1}</span>
+                        <span style={{ fontWeight: 700, color: '#3C3C3C' }}>{fila.puntajeJ1}</span>
                       ) : fila.evJ1?.esNsp ? (
                         <span style={{ color: '#DC2626', fontWeight: 700 }}>NSP (0)</span>
                       ) : (
-                        <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>—</span>
+                        <span style={{ color: '#8F8F8F', fontStyle: 'italic' }}>—</span>
                       )}
                     </td>
 
                     <td style={{ padding: '10px 8px', textAlign: 'center' }}>
                       {fila.puntajeJ2 !== null ? (
-                        <span style={{ fontWeight: 700, color: '#1E3A8A' }}>{fila.puntajeJ2}</span>
+                        <span style={{ fontWeight: 700, color: '#3C3C3C' }}>{fila.puntajeJ2}</span>
                       ) : fila.evJ2?.esNsp ? (
                         <span style={{ color: '#DC2626', fontWeight: 700 }}>NSP (0)</span>
                       ) : (
-                        <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>—</span>
+                        <span style={{ color: '#8F8F8F', fontStyle: 'italic' }}>—</span>
                       )}
                     </td>
 
@@ -377,17 +377,17 @@ export default function COPAEConsolidado({
                           style={{
                             fontSize: 14,
                             fontWeight: 800,
-                            color: esGanador ? '#065F46' : '#1D4ED8'
+                            color: esGanador ? '#065F46' : '#4A4A4A'
                           }}
                         >
                           {fila.puntajeTotal} pts
                         </span>
                       ) : (
-                        <span style={{ color: '#94A3B8' }}>Pendiente</span>
+                        <span style={{ color: '#8F8F8F' }}>Pendiente</span>
                       )}
                     </td>
 
-                    <td style={{ padding: '10px 10px', textAlign: 'center', color: '#475569' }}>
+                    <td style={{ padding: '10px 10px', textAlign: 'center', color: '#525252' }}>
                       {fila.promedio !== null ? fila.promedio : '—'}
                     </td>
 
@@ -412,7 +412,7 @@ export default function COPAEConsolidado({
                             display: 'inline-block',
                             padding: '3px 10px',
                             borderRadius: 12,
-                            backgroundColor: '#3B82F6',
+                            backgroundColor: '#858585',
                             color: '#FFFFFF',
                             fontWeight: 700,
                             fontSize: 11
@@ -421,7 +421,7 @@ export default function COPAEConsolidado({
                           CLASIFICADO (TOP 7)
                         </span>
                       ) : (
-                        <span style={{ fontSize: 11, color: '#64748B' }}>
+                        <span style={{ fontSize: 11, color: '#6B6B6B' }}>
                           {fila.estadoClasificacion}
                         </span>
                       )}
@@ -439,13 +439,13 @@ export default function COPAEConsolidado({
         style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 12,
-          border: '1px solid #E2E8F0',
+          border: '1px solid #E4E4E4',
           padding: 20,
           boxShadow: '0 2px 4px rgba(0,0,0,0.04)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-          <label style={{ fontSize: 14, fontWeight: 700, color: '#1E3A8A' }}>
+          <label style={{ fontSize: 14, fontWeight: 700, color: '#3C3C3C' }}>
             OBSERVACIÓN FINAL DEL JURADO
           </label>
           <button
@@ -453,7 +453,7 @@ export default function COPAEConsolidado({
             disabled={guardandoObs}
             style={{
               padding: '6px 14px',
-              backgroundColor: '#1E3A8A',
+              backgroundColor: '#3C3C3C',
               color: '#FFFFFF',
               border: 'none',
               borderRadius: 6,
@@ -474,7 +474,7 @@ export default function COPAEConsolidado({
             width: '100%',
             padding: '10px 12px',
             borderRadius: 8,
-            border: '1px solid #CBD5E1',
+            border: '1px solid #CFCFCF',
             fontSize: 13,
             fontFamily: 'inherit'
           }}
@@ -486,16 +486,16 @@ export default function COPAEConsolidado({
         style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 12,
-          border: '1px solid #E2E8F0',
+          border: '1px solid #E4E4E4',
           padding: 24,
           boxShadow: '0 2px 4px rgba(0,0,0,0.04)'
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: 20 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#1E3A8A' }}>
+          <div style={{ fontSize: 14, fontWeight: 700, color: '#3C3C3C' }}>
             SUSCRIPCIÓN OFICIAL DE LA TERCERA COMISIÓN EVALUADORA
           </div>
-          <div style={{ fontSize: 12, color: '#64748B' }}>
+          <div style={{ fontSize: 12, color: '#6B6B6B' }}>
             {preliminar
               ? 'Documento en borrador: sellar el Panel de Firmas para oficializar los resultados.'
               : 'Firmas digitales validadas y selladas conforme a bases.'}
@@ -512,11 +512,11 @@ export default function COPAEConsolidado({
           {/* Jurado 1 */}
           <div
             style={{
-              border: '1px solid #E2E8F0',
+              border: '1px solid #E4E4E4',
               borderRadius: 8,
               padding: 16,
               textAlign: 'center',
-              backgroundColor: '#F8FAFC'
+              backgroundColor: '#FAFAFA'
             }}
           >
             <div style={{ height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
@@ -527,19 +527,19 @@ export default function COPAEConsolidado({
                   style={{ maxHeight: 55, maxWidth: 160, objectFit: 'contain' }}
                 />
               ) : (
-                <span style={{ fontSize: 12, color: '#94A3B8', fontStyle: 'italic' }}>
+                <span style={{ fontSize: 12, color: '#8F8F8F', fontStyle: 'italic' }}>
                   Firma pendiente en el Panel
                 </span>
               )}
             </div>
-            <div style={{ borderTop: '1px solid #1E3A8A', paddingTop: 6 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A' }}>
+            <div style={{ borderTop: '1px solid #3C3C3C', paddingTop: 6 }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#1A1A1A' }}>
                 {firmanteJ1?.nombreCompleto || 'Jurado Evaluador N.° 1'}
               </div>
-              <div style={{ fontSize: 11, color: '#475569' }}>
+              <div style={{ fontSize: 11, color: '#525252' }}>
                 {firmanteJ1?.dni ? `DNI N.° ${firmanteJ1.dni}` : 'DNI pendiente'}
               </div>
-              <div style={{ fontSize: 11, color: '#64748B', fontStyle: 'italic' }}>
+              <div style={{ fontSize: 11, color: '#6B6B6B', fontStyle: 'italic' }}>
                 {firmanteJ1?.cargo || 'Jurado Evaluador 1'}
               </div>
             </div>
@@ -548,11 +548,11 @@ export default function COPAEConsolidado({
           {/* Jurado 2 */}
           <div
             style={{
-              border: '1px solid #E2E8F0',
+              border: '1px solid #E4E4E4',
               borderRadius: 8,
               padding: 16,
               textAlign: 'center',
-              backgroundColor: '#F8FAFC'
+              backgroundColor: '#FAFAFA'
             }}
           >
             <div style={{ height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
@@ -563,19 +563,19 @@ export default function COPAEConsolidado({
                   style={{ maxHeight: 55, maxWidth: 160, objectFit: 'contain' }}
                 />
               ) : (
-                <span style={{ fontSize: 12, color: '#94A3B8', fontStyle: 'italic' }}>
+                <span style={{ fontSize: 12, color: '#8F8F8F', fontStyle: 'italic' }}>
                   Firma pendiente en el Panel
                 </span>
               )}
             </div>
-            <div style={{ borderTop: '1px solid #1E3A8A', paddingTop: 6 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A' }}>
+            <div style={{ borderTop: '1px solid #3C3C3C', paddingTop: 6 }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#1A1A1A' }}>
                 {firmanteJ2?.nombreCompleto || 'Jurado Evaluador N.° 2'}
               </div>
-              <div style={{ fontSize: 11, color: '#475569' }}>
+              <div style={{ fontSize: 11, color: '#525252' }}>
                 {firmanteJ2?.dni ? `DNI N.° ${firmanteJ2.dni}` : 'DNI pendiente'}
               </div>
-              <div style={{ fontSize: 11, color: '#64748B', fontStyle: 'italic' }}>
+              <div style={{ fontSize: 11, color: '#6B6B6B', fontStyle: 'italic' }}>
                 {firmanteJ2?.cargo || 'Jurado Evaluador 2'}
               </div>
             </div>

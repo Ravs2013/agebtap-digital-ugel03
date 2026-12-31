@@ -190,7 +190,7 @@ export default function JFSelectorParticipante({
               fontWeight: 600,
               color: C.navy2,
               background: readOnly ? C.g100 : C.white,
-              boxShadow: openPartMenu ? `0 0 0 3px rgba(27,58,92,0.1)` : 'none'
+              boxShadow: openPartMenu ? `0 0 0 3px rgba(74, 74, 74,0.1)` : 'none'
             }}
           />
           <div style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
@@ -229,7 +229,7 @@ export default function JFSelectorParticipante({
                   style={{
                     padding: '8px 12px',
                     borderBottom: `1px solid ${C.g100}`,
-                    background: isHighlight ? '#F1F5F9' : C.white,
+                    background: isHighlight ? '#F2F2F2' : C.white,
                     cursor: 'pointer'
                   }}
                 >
@@ -341,7 +341,7 @@ export default function JFSelectorParticipante({
                   style={{
                     padding: '8px 12px',
                     borderBottom: `1px solid ${C.g100}`,
-                    background: isHighlight ? '#F1F5F9' : C.white,
+                    background: isHighlight ? '#F2F2F2' : C.white,
                     fontSize: 12,
                     fontWeight: 600,
                     color: ieObj.tipo === 'CEBA' ? C.navy3 : C.navy2,

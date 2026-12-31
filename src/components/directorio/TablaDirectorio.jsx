@@ -1,22 +1,22 @@
 /* ═══════════════════════════════════════════════════════════
    TABLA DIRECTORIO — COMPONENTE DE TABLA REUTILIZABLE
-   AGEBATP UGEL San Aurelio
+   AGEBATP UGEL 03
    ═══════════════════════════════════════════════════════════ */
 
 import React from "react";
 import { hayDato, fmt } from "../../utils/directorioFormato";
 
 const C = {
-    g800: "#1E293B",
-    g700: "#334155",
-    g600: "#475569",
-    g500: "#64748B",
-    g400: "#94A3B8",
-    g200: "#E2E8F0",
-    g100: "#F1F5F9",
-    g50: "#F8FAFC",
+    g800: "#2B2B2B",
+    g700: "#404040",
+    g600: "#525252",
+    g500: "#6B6B6B",
+    g400: "#8F8F8F",
+    g200: "#E4E4E4",
+    g100: "#F2F2F2",
+    g50: "#FAFAFA",
     white: "#FFFFFF",
-    navy4: "#1E4D7B",
+    navy4: "#585858",
 };
 
 /**
@@ -82,7 +82,7 @@ export default function TablaDirectorio({
                             key={rIdx}
                             style={{
                                 borderBottom: `1px solid ${C.g100}`,
-                                background: rIdx % 2 === 1 ? "#FAFBFD" : C.white,
+                                background: rIdx % 2 === 1 ? "#FBFBFB" : C.white,
                                 transition: "background 0.15s ease",
                             }}
                         >
@@ -117,7 +117,7 @@ export default function TablaDirectorio({
                         </tr>
                     ))}
                     {totales && (
-                        <tr style={{ background: "#F1F5F9", borderTop: `2px solid ${C.g200}`, fontWeight: 700 }}>
+                        <tr style={{ background: "#F2F2F2", borderTop: `2px solid ${C.g200}`, fontWeight: 700 }}>
                             {columnas.map((col, idx) => {
                                 const val = totales[col.key];
                                 return (

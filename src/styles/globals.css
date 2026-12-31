@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PLANIFICADOR MENSUAL AGEBATP — UGEL San Aurelio
+   PLANIFICADOR MENSUAL AGEBATP — UGEL 03
    Sistema de Gestion y Monitoreo de Actividades
    Estilos Gubernamentales Institucionales
    ═══════════════════════════════════════════════════════════════ */
@@ -20,8 +20,8 @@ html {
 
 body {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #1E293B;
-  background: #F5F6FA;
+  color: #2B2B2B;
+  background: #F5F5F5;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -31,14 +31,14 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #F2F2F2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #CFCFCF;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #8F8F8F;
 }
 
 @keyframes fadeIn {
@@ -66,8 +66,8 @@ input, select, textarea, button {
 }
 
 input:focus, select:focus, textarea:focus {
-  border-color: #1E4D7B !important;
-  box-shadow: 0 0 0 3px rgba(30, 77, 123, 0.1);
+  border-color: #585858 !important;
+  box-shadow: 0 0 0 3px rgba(88, 88, 88, 0.1);
 }
 
 button {
@@ -95,7 +95,7 @@ button:active {
   font-size: 13px;
   font-weight: 600;
   animation: slideDown 0.25s ease;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.15);
   max-width: 400px;
 }
 
@@ -114,10 +114,10 @@ button:active {
 }
 
 .toast-info {
-  background: #EFF6FF;
-  color: #1E4D7B;
-  border: 1px solid #DBEAFE;
-  border-left: 4px solid #1E4D7B;
+  background: #F4F4F4;
+  color: #585858;
+  border: 1px solid #E6E6E6;
+  border-left: 4px solid #585858;
 }
 
 .spinner {
@@ -131,8 +131,8 @@ button:active {
 }
 
 .spinner-dark {
-  border-color: rgba(30, 77, 123, 0.2);
-  border-top-color: #1E4D7B;
+  border-color: rgba(88, 88, 88, 0.2);
+  border-top-color: #585858;
 }
 
 @media (max-width: 1024px) {
@@ -337,29 +337,29 @@ button:active {
 
 /* ── Pantalla de acceso ── */
 .acceso { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: #FFFFFF; }
-.acceso-marca { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px 56px; color: #FFFFFF; background: #122240; border-right: 4px solid #CA8A04; }
+.acceso-marca { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px 56px; color: #FFFFFF; background: #3C3C3C; border-right: 4px solid #DC0413; }
 .acceso-entidad { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.05rem; }
-.acceso-entidad span { display: block; font-weight: 400; font-size: 0.85rem; color: #CBD5E1; }
+.acceso-entidad span { display: block; font-weight: 400; font-size: 0.85rem; color: #CFCFCF; }
 .acceso-marca h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.1; }
-.acceso-lema { margin: 16px 0 36px; max-width: 440px; font-size: 1.05rem; line-height: 1.6; color: #CBD5E1; }
+.acceso-lema { margin: 16px 0 36px; max-width: 440px; font-size: 1.05rem; line-height: 1.6; color: #CFCFCF; }
 .acceso-marca ul { list-style: none; display: grid; gap: 20px; }
 .acceso-marca li { display: flex; gap: 14px; align-items: flex-start; }
 .acceso-marca li strong { display: block; font-size: 0.95rem; }
-.acceso-marca li span { font-size: 0.87rem; color: #CBD5E1; }
-.acceso-pie { font-size: 0.8rem; color: #CBD5E1; }
+.acceso-marca li span { font-size: 0.87rem; color: #CFCFCF; }
+.acceso-pie { font-size: 0.8rem; color: #CFCFCF; }
 .acceso-formulario { display: flex; align-items: center; justify-content: center; padding: 48px 40px; }
 .accesos { margin-top: 28px; }
-.accesos h3 { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 600; color: #64748B; }
-.accesos h3::before, .accesos h3::after { content: ''; flex: 1; height: 1px; background: #E2E8F0; }
+.accesos h3 { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 600; color: #6B6B6B; }
+.accesos h3::before, .accesos h3::after { content: ''; flex: 1; height: 1px; background: #E4E4E4; }
 .accesos > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.accesos button { flex: 1 1 128px; padding: 10px 12px; text-align: left; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #122240; }
-.accesos button:hover { border-color: #1E4D7B; background: #F1F5F9; }
-.accesos button:focus-visible { outline: 2px solid #1E4D7B; outline-offset: 2px; }
+.accesos button { flex: 1 1 128px; padding: 10px 12px; text-align: left; border: 1px solid #CFCFCF; border-radius: 8px; background: #FFFFFF; color: #3C3C3C; }
+.accesos button:hover { border-color: #585858; background: #F2F2F2; }
+.accesos button:focus-visible { outline: 2px solid #585858; outline-offset: 2px; }
 .accesos button strong { display: block; font-size: 0.85rem; }
-.accesos button span { font-size: 0.74rem; color: #64748B; }
+.accesos button span { font-size: 0.74rem; color: #6B6B6B; }
 @media (max-width: 860px) {
   .acceso { grid-template-columns: 1fr; }
-  .acceso-marca { padding: 28px 24px; gap: 20px; border-right: 0; border-bottom: 4px solid #CA8A04; }
+  .acceso-marca { padding: 28px 24px; gap: 20px; border-right: 0; border-bottom: 4px solid #DC0413; }
   .acceso-marca ul, .acceso-pie, .acceso-lema { display: none; }
   .acceso-formulario { padding: 32px 24px; }
 }

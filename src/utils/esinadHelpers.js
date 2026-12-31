@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   E-SINAD Shared Helpers — AGEBATP UGEL San Aurelio
+   E-SINAD Shared Helpers — AGEBATP UGEL 03
    Funciones y constantes compartidas entre MonitoreoModule, db.js
    y la Herramienta E-SINAD (Node.js).
    ════════════════════════════════════════════════════════════════ */

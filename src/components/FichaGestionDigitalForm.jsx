@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 import { FICHA_GESTION_ITEMS } from '../data/fichaGestionItems';
 
 const C = {
-  navy1: "#0C1929", navy3: "#1B3A5C", navy4: "#1E4D7B",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g500: "#64748B", g200: "#E2E8F0", g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy3: "#4A4A4A", navy4: "#585858",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g500: "#6B6B6B", g200: "#E4E4E4", g100: "#F2F2F2", g50: "#FAFAFA",
   white: "#FFFFFF"
 };
 

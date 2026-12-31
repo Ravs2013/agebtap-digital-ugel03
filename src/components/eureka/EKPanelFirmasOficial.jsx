@@ -222,7 +222,7 @@ export default function EKPanelFirmasOficial({
       nombreCompleto: bloque.nombreCompleto || `${bloque.apellidos}, ${bloque.nombres}`.trim(),
       dni: bloque.dni,
       correo: bloque.correo,
-      institucion: bloque.institucion || 'UGEL San Aurelio',
+      institucion: bloque.institucion || 'UGEL 03',
       tipoMiembro: bloque.tipoMiembro,
       juradoOperativoRef: bloque.juradoOperativoRef
     });
@@ -330,7 +330,7 @@ export default function EKPanelFirmasOficial({
   return (
     <div
       style={{
-        position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.76)', zIndex: 200,
+        position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.76)', zIndex: 200,
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
         padding: '16px 12px', overflowY: 'auto', backdropFilter: 'blur(3px)'
       }}
@@ -352,13 +352,13 @@ export default function EKPanelFirmasOficial({
                   Eureka 2026 · Secundaria
                 </span>
                 <span style={{ fontSize: 12, color: CE.verdeHalo, fontWeight: 600 }}>
-                  Etapa UGEL San Aurelio
+                  Etapa UGEL 03
                 </span>
               </div>
               <h2 style={{ margin: '6px 0 2px', fontSize: 19, fontWeight: 700, letterSpacing: 0.3 }}>
                 Panel de Firmas Oficial — Jurados Calificadores (24 Jurados)
               </h2>
-              <div style={{ fontSize: 12, color: '#E2E8F0' }}>
+              <div style={{ fontSize: 12, color: '#E4E4E4' }}>
                 4 jurados evaluadores por cada área de participación · Categorías D y E · Firmas digitales diferidas
               </div>
             </div>
@@ -372,11 +372,11 @@ export default function EKPanelFirmasOficial({
                     padding: '6px 14px', borderRadius: 4, fontSize: 12, fontWeight: 700,
                     cursor: 'pointer', border: 'none', fontFamily: 'inherit',
                     background: vistaModo === 'area' ? CE.verdeEureka : 'transparent',
-                    color: vistaModo === 'area' ? C.blanco : '#CBD5E1',
+                    color: vistaModo === 'area' ? C.blanco : '#CFCFCF',
                     display: 'flex', alignItems: 'center', gap: 6
                   }}
                 >
-                  <Icon name="edit" size={13} color={vistaModo === 'area' ? C.blanco : '#CBD5E1'} />
+                  <Icon name="edit" size={13} color={vistaModo === 'area' ? C.blanco : '#CFCFCF'} />
                   Gestión por Área
                 </button>
                 <button
@@ -386,11 +386,11 @@ export default function EKPanelFirmasOficial({
                     padding: '6px 14px', borderRadius: 4, fontSize: 12, fontWeight: 700,
                     cursor: 'pointer', border: 'none', fontFamily: 'inherit',
                     background: vistaModo === 'matriz' ? CE.verdeEureka : 'transparent',
-                    color: vistaModo === 'matriz' ? C.blanco : '#CBD5E1',
+                    color: vistaModo === 'matriz' ? C.blanco : '#CFCFCF',
                     display: 'flex', alignItems: 'center', gap: 6
                   }}
                 >
-                  <Icon name="table" size={13} color={vistaModo === 'matriz' ? C.blanco : '#CBD5E1'} />
+                  <Icon name="table" size={13} color={vistaModo === 'matriz' ? C.blanco : '#CFCFCF'} />
                   Matriz General (24 Jurados)
                 </button>
               </div>
@@ -422,7 +422,7 @@ export default function EKPanelFirmasOficial({
             <div style={{ background: 'rgba(255,255,255,0.08)', borderRadius: 6, padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
               <Icon name="edit" size={18} color={metricasGlobales.firmasTotales >= 24 ? '#86EFAC' : '#FDE68A'} />
               <div>
-                <div style={{ fontSize: 10.5, textTransform: 'uppercase', color: '#CBD5E1', fontWeight: 700 }}>Firmas Registradas</div>
+                <div style={{ fontSize: 10.5, textTransform: 'uppercase', color: '#CFCFCF', fontWeight: 700 }}>Firmas Registradas</div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: metricasGlobales.firmasTotales >= 24 ? '#86EFAC' : '#FEF08A' }}>
                   {metricasGlobales.firmasTotales} de 24 firmas ({Math.round((metricasGlobales.firmasTotales / 24) * 100)}%)
                 </div>
@@ -430,10 +430,10 @@ export default function EKPanelFirmasOficial({
             </div>
 
             <div style={{ background: 'rgba(255,255,255,0.08)', borderRadius: 6, padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Icon name="checkCircle" size={18} color={metricasGlobales.areasSelladas >= 6 ? '#86EFAC' : '#93C5FD'} />
+              <Icon name="checkCircle" size={18} color={metricasGlobales.areasSelladas >= 6 ? '#86EFAC' : '#BDBDBD'} />
               <div>
-                <div style={{ fontSize: 10.5, textTransform: 'uppercase', color: '#CBD5E1', fontWeight: 700 }}>Áreas Selladas</div>
-                <div style={{ fontSize: 14, fontWeight: 800, color: metricasGlobales.areasSelladas >= 6 ? '#86EFAC' : '#BFDBFE' }}>
+                <div style={{ fontSize: 10.5, textTransform: 'uppercase', color: '#CFCFCF', fontWeight: 700 }}>Áreas Selladas</div>
+                <div style={{ fontSize: 14, fontWeight: 800, color: metricasGlobales.areasSelladas >= 6 ? '#86EFAC' : '#D4D4D4' }}>
                   {metricasGlobales.areasSelladas} de 6 áreas oficiales
                 </div>
               </div>
@@ -639,7 +639,7 @@ export default function EKPanelFirmasOficial({
                   <span style={S.chip('#DCFCE7', C.exito, '#86EFAC')}>
                     {metricasGlobales.firmasTotales} / 24 Firmas registradas
                   </span>
-                  <span style={S.chip('#EFF6FF', '#1E40AF', '#BFDBFE')}>
+                  <span style={S.chip('#F4F4F4', '#4A4A4A', '#D4D4D4')}>
                     {metricasGlobales.areasSelladas} / 6 Áreas selladas
                   </span>
                 </div>
@@ -648,23 +648,23 @@ export default function EKPanelFirmasOficial({
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', fontSize: 12 }}>
                   <thead>
-                    <tr style={{ background: '#1B3A5C', color: '#FFFFFF' }}>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 40, textAlign: 'center' }}>N.°</th>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 90, textAlign: 'center' }}>CATEGORÍA</th>
-                      <th style={{ padding: '8px 12px', border: '1px solid #CBD5E1', width: 180 }}>ÁREA DE PARTICIPACIÓN</th>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 80, textAlign: 'center' }}>CASILLERO</th>
-                      <th style={{ padding: '8px 12px', border: '1px solid #CBD5E1' }}>JURADO CALIFICADOR (NOMBRE Y APELLIDOS)</th>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 90, textAlign: 'center' }}>DNI</th>
-                      <th style={{ padding: '8px 12px', border: '1px solid #CBD5E1', width: 140 }}>INSTITUCIÓN</th>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 90, textAlign: 'center' }}>ROL</th>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 110, textAlign: 'center' }}>FIRMA</th>
-                      <th style={{ padding: '8px 10px', border: '1px solid #CBD5E1', width: 90, textAlign: 'center' }}>ACCIÓN</th>
+                    <tr style={{ background: '#4A4A4A', color: '#FFFFFF' }}>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 40, textAlign: 'center' }}>N.°</th>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 90, textAlign: 'center' }}>CATEGORÍA</th>
+                      <th style={{ padding: '8px 12px', border: '1px solid #CFCFCF', width: 180 }}>ÁREA DE PARTICIPACIÓN</th>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 80, textAlign: 'center' }}>CASILLERO</th>
+                      <th style={{ padding: '8px 12px', border: '1px solid #CFCFCF' }}>JURADO CALIFICADOR (NOMBRE Y APELLIDOS)</th>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 90, textAlign: 'center' }}>DNI</th>
+                      <th style={{ padding: '8px 12px', border: '1px solid #CFCFCF', width: 140 }}>INSTITUCIÓN</th>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 90, textAlign: 'center' }}>ROL</th>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 110, textAlign: 'center' }}>FIRMA</th>
+                      <th style={{ padding: '8px 10px', border: '1px solid #CFCFCF', width: 90, textAlign: 'center' }}>ACCIÓN</th>
                     </tr>
                   </thead>
                   <tbody>
                     {metricasGlobales.lista24.map(row => {
                       return (
-                        <tr key={row.numGlobal} style={{ background: row.presidente ? '#FEFCE8' : (row.numGlobal % 2 === 0 ? '#F8FAFC' : '#FFFFFF') }}>
+                        <tr key={row.numGlobal} style={{ background: row.presidente ? '#FEFCE8' : (row.numGlobal % 2 === 0 ? '#FAFAFA' : '#FFFFFF') }}>
                           <td style={{ ...S.td, textAlign: 'center', fontWeight: 700 }}>{row.numGlobal}</td>
                           <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, color: C.navy2 }}>Cat. {row.categoria}</td>
                           <td style={{ ...S.td, fontWeight: 600 }}>{row.areaNombre}</td>
@@ -675,7 +675,7 @@ export default function EKPanelFirmasOficial({
                           <td style={{ ...S.td, textAlign: 'center', fontFamily: 'monospace', fontWeight: 700 }}>
                             {row.dni || '—'}
                           </td>
-                          <td style={{ ...S.td, fontSize: 11 }}>{row.institucion || 'UGEL San Aurelio'}</td>
+                          <td style={{ ...S.td, fontSize: 11 }}>{row.institucion || 'UGEL 03'}</td>
                           <td style={{ ...S.td, textAlign: 'center' }}>
                             {row.presidente ? (
                               <span style={{ fontSize: 10, fontWeight: 800, background: '#FEF9C3', color: '#854D0E', padding: '2px 6px', borderRadius: 4, border: '1px solid #FDE68A' }}>
@@ -770,7 +770,7 @@ export default function EKPanelFirmasOficial({
       {/* ── Diálogo de confirmación de sellado ── */}
       {mostrarConfirmacion && (
         <div
-          style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.8)', zIndex: 210, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.8)', zIndex: 210, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
           onClick={e => e.stopPropagation()}
         >
           <div style={{ ...S.tarjeta, padding: 24, maxWidth: 620, width: '100%' }} onClick={e => e.stopPropagation()}>
@@ -832,7 +832,7 @@ export default function EKPanelFirmasOficial({
       {/* ── Diálogo de reapertura ── */}
       {mostrarReapertura && (
         <div
-          style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.8)', zIndex: 210, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.8)', zIndex: 210, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
           onClick={e => e.stopPropagation()}
         >
           <div style={{ ...S.tarjeta, padding: 24, maxWidth: 560, width: '100%' }}>

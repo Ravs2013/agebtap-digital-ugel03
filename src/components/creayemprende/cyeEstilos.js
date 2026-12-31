@@ -5,27 +5,27 @@
    ═══════════════════════════════════════════════════════════════ */
 
 export const C = {
-  navy1: '#0C1929',
-  navy2: '#122240',
-  navy3: '#1B3A5C',
-  navy4: '#1E4D7B',
-  gold: '#CA8A04',
-  goldLight: '#FDE047',
-  bg: '#F5F6FA',
+  navy1: '#2B2B2B',
+  navy2: '#3C3C3C',
+  navy3: '#4A4A4A',
+  navy4: '#585858',
+  gold: '#DC0413',
+  goldLight: '#FFFFFF',
+  bg: '#F5F5F5',
   white: '#FFFFFF',
-  border: '#D6DCE8',
-  g50: '#F8FAFC',
-  g100: '#F1F5F9',
-  g200: '#E2E8F0',
-  g300: '#CBD5E1',
-  g500: '#64748B',
-  g700: '#334155',
-  g800: '#1E293B',
-  g900: '#0F172A',
+  border: '#DADADA',
+  g50: '#FAFAFA',
+  g100: '#F2F2F2',
+  g200: '#E4E4E4',
+  g300: '#CFCFCF',
+  g500: '#6B6B6B',
+  g700: '#404040',
+  g800: '#2B2B2B',
+  g900: '#1A1A1A',
   green: '#15803D',
   amber: '#B45309',
   red: '#B91C1C',
-  sky: '#0284C7'
+  sky: '#585858'
 };
 
 export const FUENTES = {
@@ -39,14 +39,14 @@ export const S = {
     background: C.white,
     border: `1px solid ${C.border}`,
     borderRadius: 8,
-    boxShadow: '0 2px 8px rgba(15,23,42,0.06)'
+    boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)'
   },
   seccion: {
     background: C.white,
     border: `1px solid ${C.border}`,
     borderRadius: 8,
     padding: '18px 20px',
-    boxShadow: '0 1px 4px rgba(15,23,42,0.04)'
+    boxShadow: '0 1px 4px rgba(26, 26, 26,0.04)'
   },
   etiqueta: {
     display: 'block',
@@ -134,19 +134,19 @@ export function btn(tipo = 'primario', extra = {}) {
     primario: { background: C.navy3, color: C.white },
     secundario: { background: C.white, color: C.navy2, border: `1px solid ${C.border}` },
     contorno: { background: C.white, color: C.navy3, border: `1px solid ${C.navy3}` },
-    dorado: { background: C.gold, color: C.navy1 },
+    dorado: { background: C.gold, color: C.white },
     exito: { background: C.green, color: C.white, boxShadow: '0 2px 6px rgba(21,128,61,0.25)' },
     real: {
-      background: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)',
+      background: 'linear-gradient(135deg, #3C3C3C 0%, #4A4A4A 100%)',
       color: C.white,
-      border: '1px solid #3B82F6',
-      boxShadow: '0 2px 6px rgba(29, 78, 216, 0.25)'
+      border: '1px solid #858585',
+      boxShadow: '0 2px 6px rgba(74, 74, 74, 0.25)'
     },
     indigo: {
-      background: 'linear-gradient(135deg, #4338CA 0%, #3730A3 100%)',
+      background: 'linear-gradient(135deg, #585858 0%, #3C3C3C 100%)',
       color: C.white,
-      border: '1px solid #6366F1',
-      boxShadow: '0 2px 6px rgba(67, 56, 202, 0.25)'
+      border: '1px solid #717171',
+      boxShadow: '0 2px 6px rgba(88, 88, 88, 0.25)'
     },
     gris: { background: C.g100, color: C.navy2, border: `1px solid ${C.border}` },
     peligroSuave: { background: '#FFF1F2', color: C.red, border: '1px solid #FECDD3' },
@@ -162,7 +162,7 @@ export function btnDeshabilitado(estilo) {
 
 export function aviso(tipo = 'info') {
   const mapa = {
-    info: { fondo: '#EFF6FF', borde: '#BFDBFE', texto: '#1E40AF', acento: '#3B82F6' },
+    info: { fondo: '#F4F4F4', borde: '#D4D4D4', texto: '#4A4A4A', acento: '#858585' },
     exito: { fondo: '#F0FDF4', borde: '#BBF7D0', texto: '#15803D', acento: '#22C55E' },
     alerta: { fondo: '#FFFBEB', borde: '#FDE68A', texto: '#B45309', acento: '#F59E0B' },
     error: { fondo: '#FEF2F2', borde: '#FECACA', texto: '#B91C1C', acento: '#EF4444' }
@@ -191,7 +191,7 @@ export function estadoCheck(ok, bloqueante) {
 export const MODAL_FONDO = {
   position: 'fixed',
   inset: 0,
-  background: 'rgba(12,25,41,0.7)',
+  background: 'rgba(43, 43, 43,0.7)',
   zIndex: 1000,
   display: 'flex',
   alignItems: 'center',

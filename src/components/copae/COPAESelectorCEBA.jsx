@@ -44,12 +44,12 @@ export default function COPAESelectorCEBA({
           backgroundColor: '#FFFFFF',
           padding: '12px 18px',
           borderRadius: 10,
-          border: '1px solid #E2E8F0',
+          border: '1px solid #E4E4E4',
           boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 260 }}>
-          <Icon name="search" size={18} color="#64748B" />
+          <Icon name="search" size={18} color="#6B6B6B" />
           <input
             type="text"
             placeholder="Buscar por nombre de CEBA o código modular..."
@@ -59,7 +59,7 @@ export default function COPAESelectorCEBA({
               width: '100%',
               padding: '7px 10px',
               borderRadius: 6,
-              border: '1px solid #CBD5E1',
+              border: '1px solid #CFCFCF',
               fontSize: 13
             }}
           />
@@ -70,7 +70,7 @@ export default function COPAESelectorCEBA({
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#64748B',
+                color: '#6B6B6B',
                 padding: 4
               }}
             >
@@ -79,7 +79,7 @@ export default function COPAESelectorCEBA({
           )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#475569' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#525252' }}>
           <span>Total CEBAs: <strong>{cebas.length}</strong></span>
           <span>·</span>
           <span>Mostrando: <strong>{filtrados.length}</strong></span>
@@ -120,13 +120,13 @@ export default function COPAESelectorCEBA({
               key={ceba.id}
               onClick={() => onSeleccionar(ceba.id)}
               style={{
-                backgroundColor: esSeleccionado ? '#EFF6FF' : '#FFFFFF',
-                border: `2px solid ${esSeleccionado ? '#2563EB' : (ambosCompletos ? '#10B981' : '#E2E8F0')}`,
+                backgroundColor: esSeleccionado ? '#F4F4F4' : '#FFFFFF',
+                border: `2px solid ${esSeleccionado ? '#585858' : (ambosCompletos ? '#10B981' : '#E4E4E4')}`,
                 borderRadius: 10,
                 padding: 14,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
-                boxShadow: esSeleccionado ? '0 4px 12px rgba(37, 99, 235, 0.15)' : '0 1px 3px rgba(0,0,0,0.05)',
+                boxShadow: esSeleccionado ? '0 4px 12px rgba(88, 88, 88, 0.15)' : '0 1px 3px rgba(0,0,0,0.05)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -140,7 +140,7 @@ export default function COPAESelectorCEBA({
                     style={{
                       fontSize: 11,
                       fontWeight: 700,
-                      backgroundColor: '#1E293B',
+                      backgroundColor: '#2B2B2B',
                       color: '#FFFFFF',
                       padding: '2px 7px',
                       borderRadius: 4
@@ -150,7 +150,7 @@ export default function COPAESelectorCEBA({
                   </span>
 
                   {ceba.codigoModular && (
-                    <span style={{ fontSize: 11, color: '#64748B', fontWeight: 500 }}>
+                    <span style={{ fontSize: 11, color: '#6B6B6B', fontWeight: 500 }}>
                       Cód: {ceba.codigoModular}
                     </span>
                   )}
@@ -160,7 +160,7 @@ export default function COPAESelectorCEBA({
                   style={{
                     fontSize: 14,
                     fontWeight: 700,
-                    color: '#0F172A',
+                    color: '#1A1A1A',
                     lineHeight: 1.3,
                     minHeight: 38
                   }}
@@ -175,34 +175,34 @@ export default function COPAESelectorCEBA({
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   gap: 8,
-                  backgroundColor: '#F8FAFC',
+                  backgroundColor: '#FAFAFA',
                   padding: '8px 10px',
                   borderRadius: 6,
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid #E4E4E4',
                   fontSize: 11
                 }}
               >
                 {/* Jurado 1 */}
                 <div>
-                  <div style={{ color: '#64748B', fontWeight: 600, marginBottom: 2 }}>Jurado 1:</div>
+                  <div style={{ color: '#6B6B6B', fontWeight: 600, marginBottom: 2 }}>Jurado 1:</div>
                   {j1Completo ? (
                     <span style={{ color: j1Nsp ? '#B91C1C' : '#15803D', fontWeight: 700 }}>
                       {j1Nsp ? 'NSP (0 pts)' : `${puntajeJ1} / 20`}
                     </span>
                   ) : (
-                    <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>Sin calificar</span>
+                    <span style={{ color: '#8F8F8F', fontStyle: 'italic' }}>Sin calificar</span>
                   )}
                 </div>
 
                 {/* Jurado 2 */}
                 <div>
-                  <div style={{ color: '#64748B', fontWeight: 600, marginBottom: 2 }}>Jurado 2:</div>
+                  <div style={{ color: '#6B6B6B', fontWeight: 600, marginBottom: 2 }}>Jurado 2:</div>
                   {j2Completo ? (
                     <span style={{ color: j2Nsp ? '#B91C1C' : '#15803D', fontWeight: 700 }}>
                       {j2Nsp ? 'NSP (0 pts)' : `${puntajeJ2} / 20`}
                     </span>
                   ) : (
-                    <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>Sin calificar</span>
+                    <span style={{ color: '#8F8F8F', fontStyle: 'italic' }}>Sin calificar</span>
                   )}
                 </div>
               </div>
@@ -214,16 +214,16 @@ export default function COPAESelectorCEBA({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingTop: 6,
-                  borderTop: '1px solid #F1F5F9'
+                  borderTop: '1px solid #F2F2F2'
                 }}
               >
                 <div style={{ fontSize: 12 }}>
                   {puntajeTotal !== null ? (
-                    <span style={{ fontWeight: 700, color: '#1E3A8A' }}>
+                    <span style={{ fontWeight: 700, color: '#3C3C3C' }}>
                       Total: {puntajeTotal} / 40 pts
                     </span>
                   ) : (
-                    <span style={{ color: '#94A3B8', fontSize: 11 }}>Evaluación pendiente</span>
+                    <span style={{ color: '#8F8F8F', fontSize: 11 }}>Evaluación pendiente</span>
                   )}
                 </div>
 
@@ -231,7 +231,7 @@ export default function COPAESelectorCEBA({
                   style={{
                     fontSize: 12,
                     fontWeight: 600,
-                    color: '#2563EB',
+                    color: '#585858',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 4

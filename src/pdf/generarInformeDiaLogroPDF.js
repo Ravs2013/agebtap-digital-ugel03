@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial } from './membrete';
 import { ANTECEDENTES_2026 } from '../data/antecedentes2026';
@@ -26,11 +26,11 @@ export function generarInformeDiaLogroPDF(informeData, bannerDataURL) {
   // Título del Informe
   doc.setFont("Arial", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(12, 25, 41);
+  doc.setTextColor(43, 43, 43);
   const programa = informeData.programa || 'EBA';
   const tituloHeader = programa === 'ETP'
-    ? `INFORME N° ${informeData.numeroInforme || '___'}-2026-UGEL-SA/AGEBATP/EETP`
-    : `INFORME N° ${informeData.numeroInforme || '___'}-2026-UGEL-SA/AGEBATP/EEBA`;
+    ? `INFORME N° ${informeData.numeroInforme || '___'}-2026-MINEDU/VMGI-DRELM-UGEL03/DIR-AGEBATP/EETP`
+    : `INFORME N° ${informeData.numeroInforme || '___'}-2026-MINEDU/VMGI-DRELM-UGEL03/DIR-AGEBATP/EEBA`;
   doc.text(tituloHeader, M.pageW / 2, yCursor, { align: 'center' });
   yCursor += 8;
 
@@ -46,7 +46,7 @@ export function generarInformeDiaLogroPDF(informeData, bannerDataURL) {
     columnStyles: { 0: { cellWidth: 24, fontStyle: 'bold' }, 1: { cellWidth: CONTENT_W - 24 } },
     body: [
       [{ content: "A:" }, { content: `${jefatura.nombre}\n${jefatura.cargo}` }],
-      [{ content: "DE:" }, { content: `${esp.nombre || 'Especialista AGEBATP'}\nEspecialista en Educación AGEBATP - UGEL San Aurelio` }],
+      [{ content: "DE:" }, { content: `${esp.nombre || 'Especialista AGEBATP'}\nEspecialista en Educación AGEBATP - UGEL 03` }],
       [{ content: "ASUNTO:" }, { content: informeData.asunto || `INFORME DE MONITOREO Y ACOMPAÑAMIENTO AL ${programa === 'ETP' ? 'DÍA DEL EMPRENDIMIENTO / FERIA DE EMPRENDIMIENTO' : 'PRIMER DÍA DEL LOGRO'} 2026` }],
       [{ content: "REF.:" }, { content: informeData.referencia || "Plan de Trabajo del Área de Gestión de la Educación Básica Alternativa y Técnico Productiva 2026" }],
       [{ content: "FECHA:" }, { content: informeData.fecha || new Date().toLocaleDateString('es-PE') }]
@@ -91,7 +91,7 @@ export function generarInformeDiaLogroPDF(informeData, bannerDataURL) {
   yCursor += 5;
 
   const analisisTextos = informeData.analisis || [
-    `En el marco del Plan Anual de Monitoreo y Acompañamiento 2026 de la UGEL San Aurelio, se llevó a cabo el monitoreo del ${programa === 'ETP' ? 'Día del Emprendimiento (Feria de Emprendimiento CETPRO)' : 'Primer Día del Logro'}, evaluando los aspectos organizativos, pedagógicos, de creatividad y participación de la comunidad educativa.`
+    `En el marco del Plan Anual de Monitoreo y Acompañamiento 2026 de la UGEL 03, se llevó a cabo el monitoreo del ${programa === 'ETP' ? 'Día del Emprendimiento (Feria de Emprendimiento CETPRO)' : 'Primer Día del Logro'}, evaluando los aspectos organizativos, pedagógicos, de creatividad y participación de la comunidad educativa.`
   ];
 
   doc.setFont("Arial", "normal");
@@ -155,7 +155,7 @@ export function generarInformeDiaLogroPDF(informeData, bannerDataURL) {
       margin: { left: M.left, right: M.right },
       tableWidth: CONTENT_W,
       styles: { font: "Arial", fontSize: 7.5, cellPadding: 2, lineColor: [200, 200, 200], lineWidth: 0.1 },
-      headStyles: { fillColor: [18, 34, 64], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
+      headStyles: { fillColor: [60, 60, 60], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
       body: tableBody
     });
 
@@ -241,7 +241,7 @@ export function generarInformeDiaLogroPDF(informeData, bannerDataURL) {
   doc.text(esp.nombre || 'Especialista AGEBATP', M.pageW / 2, yCursor + 20, { align: 'center' });
   doc.setFont("Arial", "normal");
   doc.setFontSize(8);
-  doc.text("Especialista en Educación AGEBATP - UGEL San Aurelio", M.pageW / 2, yCursor + 24, { align: 'center' });
+  doc.text("Especialista en Educación AGEBATP - UGEL 03", M.pageW / 2, yCursor + 24, { align: 'center' });
 
   return doc;
 }

@@ -3,14 +3,14 @@ import * as XLSX from "xlsx";
 import { hoyISO } from '../../utils/fechas';
 
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
     greenText: "#15803D", greenBg: "#DCFCE7", greenBorder: "#86EFAC",
     redText: "#B91C1C", redBg: "#FEE2E2", redBorder: "#FCA5A5",
     amberText: "#B45309", amberBg: "#FEF3C7", amberBorder: "#FDE68A",
-    slateText: "#475569", slateBg: "#F1F5F9", slateBorder: "#CBD5E1",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC", white: "#FFFFFF"
+    slateText: "#525252", slateBg: "#F2F2F2", slateBorder: "#CFCFCF",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA", white: "#FFFFFF"
 };
 
 export default function ModalCuadroSupervision2026({ cebas = [], isOpen, onClose, onSelectCeba }) {
@@ -103,23 +103,23 @@ export default function ModalCuadroSupervision2026({ cebas = [], isOpen, onClose
 
     return (
         <div style={{
-            position: "fixed", inset: 0, background: "rgba(12,25,41,0.7)", zIndex: 110,
+            position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.7)", zIndex: 110,
             display: "flex", alignItems: "center", justifyContent: "center", padding: 16,
             backdropFilter: "blur(4px)", animation: "fadeIn 0.2s ease"
         }}>
             <div style={{
                 background: C.white, borderRadius: 12, width: "100%", maxWidth: 1100,
                 maxHeight: "92vh", display: "flex", flexDirection: "column",
-                boxShadow: "0 20px 40px rgba(12,25,41,0.25)", overflow: "hidden"
+                boxShadow: "0 20px 40px rgba(43, 43, 43,0.25)", overflow: "hidden"
             }}>
                 {/* Header */}
                 <div style={{
-                    padding: "18px 24px", background: "linear-gradient(135deg, #0C1929 0%, #1B3A5C 100%)",
+                    padding: "18px 24px", background: "linear-gradient(135deg, #2B2B2B 0%, #4A4A4A 100%)",
                     color: C.white, display: "flex", justifyContent: "space-between", alignItems: "center"
                 }}>
                     <div>
-                        <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#93C5FD", marginBottom: 2 }}>
-                            AGEBATP — UGEL San Aurelio
+                        <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#BDBDBD", marginBottom: 2 }}>
+                            AGEBATP — UGEL 03
                         </div>
                         <h3 style={{ margin: 0, fontSize: "1.25rem", fontFamily: "'DM Serif Display', serif" }}>
                             Consolidado General de Supervisión 2026 (Semestre II) — 17 CEBAs
@@ -139,7 +139,7 @@ export default function ModalCuadroSupervision2026({ cebas = [], isOpen, onClose
                         </button>
                         <button
                             onClick={onClose}
-                            style={{ background: "none", border: "none", color: "#CBD5E1", fontSize: "1.6rem", cursor: "pointer", padding: "0 6px", lineHeight: 1 }}
+                            style={{ background: "none", border: "none", color: "#CFCFCF", fontSize: "1.6rem", cursor: "pointer", padding: "0 6px", lineHeight: 1 }}
                         >
                             &times;
                         </button>
@@ -167,7 +167,7 @@ export default function ModalCuadroSupervision2026({ cebas = [], isOpen, onClose
                     </div>
                     <div style={{ background: C.white, padding: "10px 14px", borderRadius: 8, border: `1px solid ${C.g200}` }}>
                         <div style={{ fontSize: "0.65rem", fontWeight: 700, color: C.g500, textTransform: "uppercase" }}>Promedio Cumplimiento</div>
-                        <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "#2563EB", fontFamily: "'JetBrains Mono', monospace" }}>
+                        <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "#585858", fontFamily: "'JetBrains Mono', monospace" }}>
                             {globalStats.promCumpl}%
                         </div>
                     </div>
@@ -253,7 +253,7 @@ export default function ModalCuadroSupervision2026({ cebas = [], isOpen, onClose
                                         </td>
                                         <td style={{ padding: "10px 8px" }}>
                                             {c.rei ? (
-                                                <span style={{ fontSize: "0.68rem", fontWeight: 800, padding: "2px 6px", borderRadius: 4, background: "#EEF2FF", color: "#4338CA", border: "1px solid #C7D2FE", fontFamily: "'JetBrains Mono', monospace" }}>
+                                                <span style={{ fontSize: "0.68rem", fontWeight: 800, padding: "2px 6px", borderRadius: 4, background: "#F2F2F2", color: "#585858", border: "1px solid #D0D0D0", fontFamily: "'JetBrains Mono', monospace" }}>
                                                     REI {c.rei}
                                                 </span>
                                             ) : "—"}
@@ -271,7 +271,7 @@ export default function ModalCuadroSupervision2026({ cebas = [], isOpen, onClose
                                         <td style={{ padding: "10px 8px", textAlign: "center" }}>
                                             <span style={{
                                                 fontSize: "0.72rem", fontWeight: 800, padding: "2px 8px", borderRadius: 10,
-                                                background: pctAsis >= 90 ? C.greenBg : (pctAsis >= 75 ? "#EFF6FF" : C.amberBg),
+                                                background: pctAsis >= 90 ? C.greenBg : (pctAsis >= 75 ? "#F4F4F4" : C.amberBg),
                                                 color: pctAsis >= 90 ? C.greenText : (pctAsis >= 75 ? C.navy5 : C.amberText),
                                                 fontFamily: "'JetBrains Mono', monospace"
                                             }}>

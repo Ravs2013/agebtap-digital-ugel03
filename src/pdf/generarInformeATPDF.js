@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { M, CONTENT_W, BODY_BOTTOM, BODY_TOP_PAGE1, BODY_TOP_OTHER, aplicarFuentesArial, drawChrome, drawAnio, drawSignatureBlock } from './membrete';
 import { ANTECEDENTES_2026, ANALISIS_BOILERPLATE_2026 } from '../data/antecedentes2026';
@@ -126,7 +126,7 @@ export function generarInformeATPDF(informeData, bannerDataURL, qrDataURL, chart
   // 1. Título
   doc.setFont("Arial", "bold");
   doc.setFontSize(12);
-  const titleText = `INFORME N.° ${informeData.numero || '____'}-2026-UGEL-SA/AGEBATP`;
+  const titleText = `INFORME N.° ${informeData.numero || '____'}-2026-MINEDU/VMGI-DRELM-UGEL03/DIR-AGEBATP`;
   const titleLines = doc.splitTextToSize(titleText, CONTENT_W);
   doc.text(titleLines, M.pageW / 2, y, { align: 'center' });
   y += (titleLines.length * 5) + 3;
@@ -166,7 +166,7 @@ export function generarInformeATPDF(informeData, bannerDataURL, qrDataURL, chart
   drawHeaderField("De", informeData.remitente?.nombre || 'ESPECIALISTA AGEBATP', informeData.remitente?.cargo || 'Especialista de Educación Básica Alternativa');
   drawHeaderField("Asunto", null, null, informeData.asunto || `Informe del desarrollo de la Asistencia Técnica del mes de ${informeData.mes} de ${informeData.anio}`);
   drawHeaderField("Referencia", null, null, informeData.referencia || 'Plan de Trabajo del Área de Gestión de la Educación Básica Alternativa y Técnico Productiva.');
-  drawHeaderField("Fecha", null, null, informeData.fecha || 'San Aurelio, 24 de junio de 2026');
+  drawHeaderField("Fecha", null, null, informeData.fecha || 'Lima, 24 de junio de 2026');
 
   // Divider
   if (y > pageBottomLimit - 5) { doc.addPage(); setupPage(); y = startYOther; }
@@ -352,7 +352,7 @@ export function generarInformeATPDF(informeData, bannerDataURL, qrDataURL, chart
 
     doc.setFont("Arial", "italic");
     doc.setFontSize(9);
-    doc.text("Documento firmado digitalmente", M.pageW / 2, y, { align: "center" });
+    doc.text("Espacio para la firma digital", M.pageW / 2, y, { align: "center" });
     y += 2;
 
     doc.setFont("Arial", "normal");
@@ -375,7 +375,7 @@ export function generarInformeATPDF(informeData, bannerDataURL, qrDataURL, chart
 
     doc.setFont("Arial", "italic");
     doc.setFontSize(9);
-    doc.text("Documento firmado digitalmente", M.pageW / 2, y, { align: "center" });
+    doc.text("Espacio para la firma digital", M.pageW / 2, y, { align: "center" });
     y += 2;
 
     doc.setFont("Arial", "normal");

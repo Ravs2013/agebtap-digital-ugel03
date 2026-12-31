@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    PESTAÑAS DETALLE — NAVEGACION INTERNA DEL MODAL DE DETALLE
-   AGEBATP UGEL San Aurelio
+   AGEBATP UGEL 03
    ═══════════════════════════════════════════════════════════ */
 
 import React from "react";
@@ -29,7 +29,7 @@ export default function PestanasDetalle({
             gap: 8,
             overflowX: "auto",
             padding: "4px 0 12px",
-            borderBottom: "1px solid #E2E8F0",
+            borderBottom: "1px solid #E4E4E4",
             marginBottom: 18,
             position: "sticky",
             top: 0,
@@ -48,9 +48,9 @@ export default function PestanasDetalle({
                         style={{
                             padding: "7px 14px",
                             borderRadius: 6,
-                            border: esActivo ? "1px solid #1B3A5C" : "1px solid #E2E8F0",
-                            background: esActivo ? "#1B3A5C" : "#F8FAFC",
-                            color: esActivo ? "#FFFFFF" : "#64748B",
+                            border: esActivo ? "1px solid #4A4A4A" : "1px solid #E4E4E4",
+                            background: esActivo ? "#4A4A4A" : "#FAFAFA",
+                            color: esActivo ? "#FFFFFF" : "#6B6B6B",
                             fontSize: "0.78rem",
                             fontWeight: esActivo ? 700 : 500,
                             cursor: "pointer",
@@ -70,8 +70,8 @@ export default function PestanasDetalle({
                                     fontWeight: 700,
                                     padding: "1px 6px",
                                     borderRadius: 10,
-                                    background: esActivo ? "rgba(255,255,255,0.25)" : "#E2E8F0",
-                                    color: esActivo ? "#FFFFFF" : "#475569",
+                                    background: esActivo ? "rgba(255,255,255,0.25)" : "#E4E4E4",
+                                    color: esActivo ? "#FFFFFF" : "#525252",
                                     fontFamily: "'JetBrains Mono', monospace",
                                 }}
                             >

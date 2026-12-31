@@ -421,8 +421,8 @@ export default function JuegosFloralesModule() {
           urlTrabajo: p.urlTrabajo || '',
           institucionNombre: instNombre,
           codigoModular: p.institucion?.codigoModular || p.codigoModular || '',
-          ugel: p.institucion?.ugel || p.ugel || 'UGEL San Aurelio',
-          dre: p.institucion?.dre || p.dre || 'DRE SAN AURELIO',
+          ugel: p.institucion?.ugel || p.ugel || 'UGEL 03',
+          dre: p.institucion?.dre || p.dre || 'DRE LIMA METROPOLITANA',
           categoria,
           disciplinaLabel: discInfo?.label || '',
           estudiantes: p.estudiantes || [],
@@ -445,7 +445,7 @@ export default function JuegosFloralesModule() {
         observacionesJurado: "INCOMPARECENCIA — EL PARTICIPANTE NO SE PRESENTÓ A LA EVALUACIÓN",
         acreditacion: {},
         fecha: hoyISO(),
-        lugar: "UGEL San Aurelio",
+        lugar: "UGEL 03",
         estado: "firmada",
         incomparecencia: true,
         firmadaEn: new Date().toISOString()
@@ -577,8 +577,8 @@ export default function JuegosFloralesModule() {
         institucion: {
           nombre: newPartForm.institucionNombre,
           codigoModular: newPartForm.codigoModular || '000000',
-          ugel: 'UGEL San Aurelio',
-          dre: 'DRE SAN AURELIO',
+          ugel: 'UGEL 03',
+          dre: 'DRE LIMA METROPOLITANA',
           region: 'Lima',
           provincia: 'Lima',
           distrito: 'Distrito Central'
@@ -623,14 +623,14 @@ export default function JuegosFloralesModule() {
             <h1 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 22, margin: 0, letterSpacing: 0.3 }}>
               Juegos Florales Escolares Nacionales 2026
             </h1>
-            <div style={{ fontSize: 11, color: C.gold, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 2 }}>
-              Etapa UGEL San Aurelio · Comunicado 01 · RVM N.° 106-2026-MINEDU
+            <div style={{ fontSize: 11, color: '#E4E4E4', fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 2 }}>
+              Etapa UGEL 03 · Comunicado 01 · RVM N.° 106-2026-MINEDU
             </div>
           </div>
 
           <button
             onClick={() => setShowComunicado(!showComunicado)}
-            style={{ background: 'transparent', border: `1px solid ${C.gold}`, color: C.gold, borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'DM Sans'" }}
+            style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.45)', color: '#FFFFFF', borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'DM Sans'" }}
           >
             {showComunicado ? 'Ocultar Disposiciones ▲' : 'Disposiciones del Comunicado 01 ▼'}
           </button>
@@ -638,8 +638,8 @@ export default function JuegosFloralesModule() {
 
         {/* Bloque Plegable de Disposiciones del Comunicado 01 */}
         {showComunicado && (
-          <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: 14, marginTop: 14, fontSize: 12, color: '#E2E8F0', lineHeight: 1.6 }}>
-            <div style={{ fontWeight: 700, color: C.gold, marginBottom: 6 }}>NOTAS Y REGLAS DEL COMUNICADO 01 (ETAPA UGEL San Aurelio):</div>
+          <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: 14, marginTop: 14, fontSize: 12, color: '#E4E4E4', lineHeight: 1.6 }}>
+            <div style={{ fontWeight: 700, color: '#FFFFFF', marginBottom: 6 }}>NOTAS Y REGLAS DEL COMUNICADO 01 (ETAPA UGEL 03):</div>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {NOTAS_COMUNICADO_01.map((nota, idx) => (
                 <li key={idx} style={{ marginBottom: 4 }}>{nota}</li>
@@ -695,7 +695,7 @@ export default function JuegosFloralesModule() {
         {subTab === 'fichas' && (
           <div>
             {!selectedParticipante && !modoRapido ? (
-              <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+              <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
                 {/* Selectores de Disciplina y Categoría */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, background: C.g50, border: `1px solid ${C.border}`, borderRadius: 8, padding: 16, marginBottom: 20 }}>
                   <div>
@@ -785,9 +785,9 @@ export default function JuegosFloralesModule() {
                       onClick={handleDescargarTodaLaDisciplinaPDF}
                       disabled={cargandoDescargaTodaDisciplina}
                       style={{
-                        background: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)',
+                        background: 'linear-gradient(135deg, #3C3C3C 0%, #4A4A4A 100%)',
                         color: C.white,
-                        border: '1px solid #3B82F6',
+                        border: '1px solid #858585',
                         borderRadius: 6,
                         padding: '8px 14px',
                         fontSize: 12,
@@ -796,7 +796,7 @@ export default function JuegosFloralesModule() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: 6,
-                        boxShadow: '0 2px 6px rgba(29, 78, 216, 0.25)',
+                        boxShadow: '0 2px 6px rgba(74, 74, 74, 0.25)',
                         opacity: cargandoDescargaTodaDisciplina ? 0.75 : 1
                       }}
                       title={`Descargar un único archivo PDF consolidando TODAS las fichas de TODAS las categorías (${categoriasHabilitadas.join(', ')}) de ${discInfo?.label}`}
@@ -826,7 +826,7 @@ export default function JuegosFloralesModule() {
                     {(isRole('admin') || isRole('jefatura') || isRole('personal')) && (
                       <button
                         onClick={() => setShowAddModal(true)}
-                        style={{ background: C.gold, color: C.navy1, border: 'none', borderRadius: 6, padding: '8px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}
+                        style={{ background: C.gold, color: C.white, border: 'none', borderRadius: 6, padding: '8px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}
                       >
                         <Icon name="plus" size={14} /> Registrar Participante
                       </button>
@@ -871,7 +871,7 @@ export default function JuegosFloralesModule() {
                             gap: 12,
                             cursor: 'pointer',
                             transition: 'all 0.15s',
-                            boxShadow: '0 1px 4px rgba(15,23,42,0.04)'
+                            boxShadow: '0 1px 4px rgba(26, 26, 26,0.04)'
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
@@ -900,14 +900,14 @@ export default function JuegosFloralesModule() {
                                 </span>
                               )}
                               {!isNSP && !isCerrada && evMatch && (
-                                <span style={{ background: '#EFF6FF', color: C.navy3, fontSize: 10, fontWeight: 800, padding: '3px 9px', borderRadius: 4, border: '1px solid #BFDBFE', whiteSpace: 'nowrap' }}>
+                                <span style={{ background: '#F4F4F4', color: C.navy3, fontSize: 10, fontWeight: 800, padding: '3px 9px', borderRadius: 4, border: '1px solid #D4D4D4', whiteSpace: 'nowrap' }}>
                                   EN BORRADOR ({evMatch?.puntajeTotal || 0} pts)
                                 </span>
                               )}
                             </div>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8, paddingTop: 10, borderTop: '1px solid #F1F5F9' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8, paddingTop: 10, borderTop: '1px solid #F2F2F2' }}>
                             {evMatch && (
                               <button
                                 onClick={(e) => handleEliminarEvaluacionItem(evMatch.id, p.institucion?.nombre || p.institucionNombre || p.iiee || 'I. E.', e)}
@@ -956,7 +956,7 @@ export default function JuegosFloralesModule() {
                 {modoRapido && (
                   <div style={{ background: C.navy3, color: C.white, padding: '12px 20px', borderRadius: '8px 8px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: -1 }}>
                     <div style={{ fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <span style={{ background: C.gold, color: C.navy1, padding: '2px 8px', borderRadius: 4, fontSize: 12 }}>
+                      <span style={{ background: C.gold, color: C.white, padding: '2px 8px', borderRadius: 4, fontSize: 12 }}>
                         MODO RÁPIDO
                       </span>
                       Participante {rapidoIndex + 1} de {participantes.length} — {discInfo?.label}, categoría {categoria}
@@ -972,7 +972,7 @@ export default function JuegosFloralesModule() {
                       <button
                         disabled={rapidoIndex === participantes.length - 1}
                         onClick={() => handleNavegarRapido(1)}
-                        style={{ background: C.gold, color: C.navy1, border: 'none', borderRadius: 4, padding: '6px 12px', fontSize: 12, fontWeight: 700, cursor: rapidoIndex === participantes.length - 1 ? 'not-allowed' : 'pointer' }}
+                        style={{ background: C.gold, color: C.white, border: 'none', borderRadius: 4, padding: '6px 12px', fontSize: 12, fontWeight: 700, cursor: rapidoIndex === participantes.length - 1 ? 'not-allowed' : 'pointer' }}
                       >
                         Siguiente →
                       </button>
@@ -1038,7 +1038,7 @@ export default function JuegosFloralesModule() {
 
       {/* MODAL IMPORTAR PADRÓN SICE */}
       {showImportSICEModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div style={{ background: C.white, borderRadius: 8, padding: 24, maxWidth: 520, width: '100%', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}>
             <h3 style={{ margin: 0, fontSize: 16, color: C.navy2, marginBottom: 14, paddingBottom: 8, borderBottom: `2px solid ${C.g100}` }}>
               Carga e Importación del Padrón SICE
@@ -1060,7 +1060,7 @@ export default function JuegosFloralesModule() {
             <div style={{ background: C.g50, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: C.navy2 }}>1. Padrón oficial SICE pre-cargado (215 inscritos)</div>
               <div style={{ fontSize: 11, color: C.g500, margin: '4px 0 10px 0' }}>
-                Importa automáticamente los participantes ficticios de la UGEL San Aurelio exportados desde SICE.
+                Importa automáticamente los participantes de ejemplo de la UGEL 03 exportados desde SICE.
               </div>
               <button
                 disabled={cargandoImport}
@@ -1097,7 +1097,7 @@ export default function JuegosFloralesModule() {
 
       {/* MODAL REGISTRAR PARTICIPANTE MANUAL */}
       {showAddModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div style={{ background: C.white, borderRadius: 8, padding: 24, maxWidth: 550, width: '100%', boxShadow: '0 10px 25px rgba(0,0,0,0.2)', maxHeight: '90vh', overflowY: 'auto' }}>
             <h3 style={{ margin: 0, fontSize: 16, color: C.navy2, marginBottom: 16, paddingBottom: 8, borderBottom: `2px solid ${C.g100}` }}>
               Registrar Participante Manual en {discInfo?.label} — Cat. {categoria}

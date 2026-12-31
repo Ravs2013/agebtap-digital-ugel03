@@ -74,7 +74,7 @@ export default function EKSelectorParticipante({
   return (
     <div style={{ ...S.tarjeta, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {/* Pestañas de filtrado rápido y resumen */}
-      <div style={{ display: 'flex', borderBottom: '1px solid #D6DCE8', background: '#F8FAFC' }}>
+      <div style={{ display: 'flex', borderBottom: '1px solid #DADADA', background: '#FAFAFA' }}>
         <button
           type="button"
           onClick={() => setTabEstado('todos')}
@@ -87,8 +87,8 @@ export default function EKSelectorParticipante({
             cursor: 'pointer',
             fontFamily: "'DM Sans', sans-serif",
             background: tabEstado === 'todos' ? '#FFFFFF' : 'transparent',
-            color: tabEstado === 'todos' ? '#122240' : '#64748B',
-            borderBottom: `3px solid ${tabEstado === 'todos' ? '#1B3A5C' : 'transparent'}`,
+            color: tabEstado === 'todos' ? '#3C3C3C' : '#6B6B6B',
+            borderBottom: `3px solid ${tabEstado === 'todos' ? '#4A4A4A' : 'transparent'}`,
             transition: 'all 0.15s ease'
           }}
         >
@@ -106,7 +106,7 @@ export default function EKSelectorParticipante({
             cursor: 'pointer',
             fontFamily: "'DM Sans', sans-serif",
             background: tabEstado === 'pendientes' ? '#FFFFFF' : 'transparent',
-            color: tabEstado === 'pendientes' ? '#B45309' : '#64748B',
+            color: tabEstado === 'pendientes' ? '#B45309' : '#6B6B6B',
             borderBottom: `3px solid ${tabEstado === 'pendientes' ? '#F59E0B' : 'transparent'}`,
             transition: 'all 0.15s ease'
           }}
@@ -125,7 +125,7 @@ export default function EKSelectorParticipante({
             cursor: 'pointer',
             fontFamily: "'DM Sans', sans-serif",
             background: tabEstado === 'calificados' ? '#FFFFFF' : 'transparent',
-            color: tabEstado === 'calificados' ? '#15803D' : '#64748B',
+            color: tabEstado === 'calificados' ? '#15803D' : '#6B6B6B',
             borderBottom: `3px solid ${tabEstado === 'calificados' ? '#15803D' : 'transparent'}`,
             transition: 'all 0.15s ease'
           }}
@@ -135,12 +135,12 @@ export default function EKSelectorParticipante({
       </div>
 
       {/* Caja de búsqueda rápida */}
-      <div style={{ padding: '12px 14px', borderBottom: '1px solid #D6DCE8', background: '#FFFFFF', position: 'relative' }}>
+      <div style={{ padding: '12px 14px', borderBottom: '1px solid #DADADA', background: '#FFFFFF', position: 'relative' }}>
         <input
           value={filtro}
           onChange={e => setFiltro(e.target.value)}
           placeholder="Buscar I. E., proyecto o pseudónimo..."
-          style={{ ...S.input, padding: '10px 36px 10px 14px', fontSize: 13, background: '#F8FAFC' }}
+          style={{ ...S.input, padding: '10px 36px 10px 14px', fontSize: 13, background: '#FAFAFA' }}
         />
         {filtro ? (
           <button
@@ -148,14 +148,14 @@ export default function EKSelectorParticipante({
             onClick={() => setFiltro('')}
             style={{
               position: 'absolute', right: 24, top: '50%', transform: 'translateY(-50%)',
-              background: 'none', border: 'none', cursor: 'pointer', color: '#64748B',
+              background: 'none', border: 'none', cursor: 'pointer', color: '#6B6B6B',
               display: 'flex', alignItems: 'center', justifyContent: 'center'
             }}
           >
             <Icon name="x" size={15} />
           </button>
         ) : (
-          <span style={{ position: 'absolute', right: 26, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }}>
+          <span style={{ position: 'absolute', right: 26, top: '50%', transform: 'translateY(-50%)', color: '#8F8F8F' }}>
             <Icon name="search" size={15} />
           </span>
         )}
@@ -181,7 +181,7 @@ export default function EKSelectorParticipante({
           const tieneEvaluacion = Boolean(miEval || isNSP || (esStaff && Object.values(est).some(Boolean)));
           const linea = getLinea(areaId || p.areaId, p.lineaId);
           const anexoNum = p.anexoClave || p.anexoEvaluacion || resolverAnexoPorDefecto(categoria || p.categoria, areaId || p.areaId);
-          const colorBorde = isNSP ? '#DC2626' : (isRegistrado ? '#15803D' : '#1B3A5C');
+          const colorBorde = isNSP ? '#DC2626' : (isRegistrado ? '#15803D' : '#4A4A4A');
 
           return (
             <div
@@ -189,7 +189,7 @@ export default function EKSelectorParticipante({
               onClick={() => onSeleccionar(p)}
               style={{
                 background: '#FFFFFF',
-                border: `1px solid ${isNSP ? '#FCA5A5' : isRegistrado ? '#BBF7D0' : '#D6DCE8'}`,
+                border: `1px solid ${isNSP ? '#FCA5A5' : isRegistrado ? '#BBF7D0' : '#DADADA'}`,
                 borderLeft: `5px solid ${colorBorde}`,
                 borderRadius: 8,
                 padding: 16,
@@ -198,28 +198,28 @@ export default function EKSelectorParticipante({
                 gap: 12,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
-                boxShadow: activo ? '0 4px 14px rgba(27, 58, 92, 0.14)' : '0 1px 4px rgba(15,23,42,0.04)'
+                boxShadow: activo ? '0 4px 14px rgba(74, 74, 74, 0.14)' : '0 1px 4px rgba(26, 26, 26,0.04)'
               }}
             >
               {/* Fila Superior: Nombre de la I.E. y Badge de Estado */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
                 <div style={{ flex: 1, minWidth: 220 }}>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: '#122240', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 14, fontWeight: 800, color: '#3C3C3C', lineHeight: 1.4 }}>
                     {p.institucion?.nombre || p.institucionNombre || 'I. E. no registrada'}
                   </div>
 
-                  <div style={{ fontSize: 12, color: '#1E293B', marginTop: 4, lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 12, color: '#2B2B2B', marginTop: 4, lineHeight: 1.4 }}>
                     <strong>Proyecto:</strong> {p.tituloProyecto || 'Sin título registrado'} &nbsp;·&nbsp;{' '}
-                    <span style={{ color: '#CA8A04', fontWeight: 700 }}>
+                    <span style={{ color: '#DC0413', fontWeight: 700 }}>
                       seudónimo: {p.pseudonimo || '—'}
                     </span>
                   </div>
 
-                  <div style={{ fontSize: 11, color: '#64748B', marginTop: 4, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <div style={{ fontSize: 11, color: '#6B6B6B', marginTop: 4, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                     <span>Código SICE: {p.codigoParticipante || p.codigo || '—'}</span>
                     {p.ordenPresentacion > 0 && <span>Orden: N.° {p.ordenPresentacion}</span>}
                     {linea && <span>Línea: {linea.nombre}</span>}
-                    <span style={{ fontWeight: 800, color: '#1E4D7B' }}>
+                    <span style={{ fontWeight: 800, color: '#585858' }}>
                       Anexo {anexoNum}{p.anexoOrigen === 'comision' ? ' · asignado por la comisión' : ''}
                     </span>
                     {esStaff && p.estadoAdmision === 'observado' && (
@@ -244,12 +244,12 @@ export default function EKSelectorParticipante({
                     </span>
                   )}
                   {!isNSP && isBorrador && (
-                    <span style={{ background: '#EFF6FF', color: '#1B3A5C', fontSize: 10.5, fontWeight: 800, padding: '4px 10px', borderRadius: 4, border: '1px solid #BFDBFE', whiteSpace: 'nowrap', display: 'inline-block' }}>
+                    <span style={{ background: '#F4F4F4', color: '#4A4A4A', fontSize: 10.5, fontWeight: 800, padding: '4px 10px', borderRadius: 4, border: '1px solid #D4D4D4', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       EN BORRADOR ({puntos != null ? `${puntos} pts` : '0 pts'})
                     </span>
                   )}
                   {!isNSP && !isRegistrado && !isBorrador && (
-                    <span style={{ background: '#F8FAFC', color: '#64748B', fontSize: 10.5, fontWeight: 800, padding: '4px 10px', borderRadius: 4, border: '1px solid #E2E8F0', whiteSpace: 'nowrap', display: 'inline-block' }}>
+                    <span style={{ background: '#FAFAFA', color: '#6B6B6B', fontSize: 10.5, fontWeight: 800, padding: '4px 10px', borderRadius: 4, border: '1px solid #E4E4E4', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       PENDIENTE DE EVALUAR
                     </span>
                   )}
@@ -257,18 +257,18 @@ export default function EKSelectorParticipante({
               </div>
 
               {/* Fila Inferior de Acciones y Casilleros de Jurados */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, paddingTop: 10, borderTop: '1px solid #F1F5F9' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, paddingTop: 10, borderTop: '1px solid #F2F2F2' }}>
                 {/* Casilleros de Jurados (Staff) o Privacidad a Ciegas (Jurado Oficial) */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   {esStaff ? (
                     <>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: '#64748B' }}>Jurados:</span>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#6B6B6B' }}>Jurados:</span>
                       <div style={{ display: 'flex', gap: 4 }}>
                         {SLOTS_JURADO.map(slot => {
                           const e = est[slot];
                           const esEste = slot === numeroJuradoActivo;
-                          const color = e === 'registrada' ? '#15803D' : (e === 'borrador' ? '#CA8A04' : '#E2E8F0');
-                          const textoColor = (e === 'registrada' || e === 'borrador') ? '#FFFFFF' : '#64748B';
+                          const color = e === 'registrada' ? '#15803D' : (e === 'borrador' ? '#DC0413' : '#E4E4E4');
+                          const textoColor = (e === 'registrada' || e === 'borrador') ? '#FFFFFF' : '#6B6B6B';
 
                           return (
                             <span
@@ -285,7 +285,7 @@ export default function EKSelectorParticipante({
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                border: esEste ? '2px solid #0C1929' : 'none'
+                                border: esEste ? '2px solid #2B2B2B' : 'none'
                               }}
                             >
                               {e === 'registrada' ? <Icon name="check" size={11} color="#FFFFFF" /> : slot}
@@ -296,15 +296,15 @@ export default function EKSelectorParticipante({
                     </>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: '#64748B' }}>Su estado:</span>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#6B6B6B' }}>Su estado:</span>
                       <span style={{
                         fontSize: 11,
                         fontWeight: 700,
                         padding: '2px 8px',
                         borderRadius: 4,
-                        background: isRegistrado ? '#F0FDF4' : (isBorrador ? '#EFF6FF' : '#F1F5F9'),
-                        color: isRegistrado ? '#15803D' : (isBorrador ? '#1B3A5C' : '#64748B'),
-                        border: `1px solid ${isRegistrado ? '#BBF7D0' : (isBorrador ? '#BFDBFE' : '#E2E8F0')}`
+                        background: isRegistrado ? '#F0FDF4' : (isBorrador ? '#F4F4F4' : '#F2F2F2'),
+                        color: isRegistrado ? '#15803D' : (isBorrador ? '#4A4A4A' : '#6B6B6B'),
+                        border: `1px solid ${isRegistrado ? '#BBF7D0' : (isBorrador ? '#D4D4D4' : '#E4E4E4')}`
                       }}>
                         {isRegistrado ? 'Calificación registrada' : (isBorrador ? 'Borrador en curso' : 'Pendiente de calificar')}
                       </span>
@@ -323,17 +323,17 @@ export default function EKSelectorParticipante({
                         gap: 4,
                         fontSize: 11,
                         fontWeight: 700,
-                        color: '#0284C7',
+                        color: '#585858',
                         textDecoration: 'none',
-                        background: '#F0F9FF',
-                        border: '1px solid #BAE6FD',
+                        background: '#F6F6F6',
+                        border: '1px solid #D4D4D4',
                         padding: '2px 7px',
                         borderRadius: 4,
                         marginLeft: 4
                       }}
                       title="Abrir evidencias en Google Drive"
                     >
-                      <Icon name="externalLink" size={11} color="#0284C7" /> Drive
+                      <Icon name="externalLink" size={11} color="#585858" /> Drive
                     </a>
                   )}
                 </div>
@@ -401,7 +401,7 @@ export default function EKSelectorParticipante({
                       onSeleccionar(p);
                     }}
                     style={{
-                      background: isNSP ? '#B91C1C' : isRegistrado ? '#15803D' : '#1B3A5C',
+                      background: isNSP ? '#B91C1C' : isRegistrado ? '#15803D' : '#4A4A4A',
                       color: '#FFFFFF',
                       border: 'none',
                       borderRadius: 6,
@@ -416,7 +416,7 @@ export default function EKSelectorParticipante({
                         ? '0 2px 6px rgba(185,28,28,0.25)'
                         : isRegistrado
                         ? '0 2px 6px rgba(21,128,61,0.25)'
-                        : '0 2px 6px rgba(27,58,92,0.25)'
+                        : '0 2px 6px rgba(74, 74, 74,0.25)'
                     }}
                   >
                     {isNSP ? 'Ver ficha' : isRegistrado ? 'Ver ficha' : `Evaluar con ${anexoNum}`}

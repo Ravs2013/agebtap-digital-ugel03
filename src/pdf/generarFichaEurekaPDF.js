@@ -4,7 +4,7 @@
    sellado la ficha sale con líneas en blanco y la marca de documento preliminar.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import {
   A4, anchoContenido, drawChromeEureka, medirChromeEureka, aplicarPiePaginasEureka, aplicarFuentesArial, cederHilo

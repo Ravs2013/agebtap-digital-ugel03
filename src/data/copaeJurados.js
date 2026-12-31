@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   JURADOS EVALUADORES OFICIALES — PRECONGRESO COPAE UGEL San Aurelio
+   JURADOS EVALUADORES OFICIALES — PRECONGRESO COPAE UGEL 03
    Credenciales para los 2 jurados oficiales
    ═══════════════════════════════════════════════════════════════ */
 
@@ -7,17 +7,17 @@ export const JURADOS_OFICIALES_COPAE = [
   {
     numeroJurado: 1,
     slot: 1,
-    correo: 'jurado1copae@ugel-sanaurelio.example',
+    correo: 'jurado1copae@ugel03.example',
     nombreCompleto: 'Jurado Evaluador N.° 1',
-    cargo: 'Jurado Evaluador 1 — Precongreso COPAE UGEL San Aurelio',
+    cargo: 'Jurado Evaluador 1 — Precongreso COPAE UGEL 03',
     dni: ''
   },
   {
     numeroJurado: 2,
     slot: 2,
-    correo: 'jurado2copae@ugel-sanaurelio.example',
+    correo: 'jurado2copae@ugel03.example',
     nombreCompleto: 'Jurado Evaluador N.° 2',
-    cargo: 'Jurado Evaluador 2 — Precongreso COPAE UGEL San Aurelio',
+    cargo: 'Jurado Evaluador 2 — Precongreso COPAE UGEL 03',
     dni: ''
   }
 ];
@@ -25,20 +25,20 @@ export const JURADOS_OFICIALES_COPAE = [
 export function esCorreoJuradoCOPAE(correo) {
   if (!correo || typeof correo !== 'string') return false;
   const c = correo.trim().toLowerCase();
-  return c === 'jurado1copae@ugel-sanaurelio.example' || c === 'jurado2copae@ugel-sanaurelio.example' || (c.startsWith('jurado') && c.includes('copae'));
+  return c === 'jurado1copae@ugel03.example' || c === 'jurado2copae@ugel03.example' || (c.startsWith('jurado') && c.includes('copae'));
 }
 
 export function descomponerCredencialCOPAE(correo) {
   if (!esCorreoJuradoCOPAE(correo)) return null;
   const c = correo.trim().toLowerCase();
-  const m = c.match(/^jurado([12])copae@ugel-sanaurelio\.example$/);
+  const m = c.match(/^jurado([12])copae@ugel03\.example$/);
   const numeroJurado = m ? Number(m[1]) : (c.includes('1') ? 1 : 2);
   const jurado = JURADOS_OFICIALES_COPAE.find(j => j.numeroJurado === numeroJurado) || {
     numeroJurado,
     slot: numeroJurado,
     correo: c,
     nombreCompleto: `Jurado Evaluador N.° ${numeroJurado}`,
-    cargo: `Jurado Evaluador ${numeroJurado} — Precongreso COPAE UGEL San Aurelio`,
+    cargo: `Jurado Evaluador ${numeroJurado} — Precongreso COPAE UGEL 03`,
     dni: ''
   };
   return jurado;

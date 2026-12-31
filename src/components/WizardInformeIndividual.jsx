@@ -22,14 +22,14 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { hoyISO } from '../utils/fechas';
 
 const C = {
-  navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF", blueBorder: "#DBEAFE",
+  blue: "#717171", blueBg: "#F4F4F4", blueBorder: "#E6E6E6",
   white: "#FFFFFF",
 };
 
@@ -100,7 +100,7 @@ async function extraerFichaConIA(images, tipoMonitoreo, programa, onProgress) {
   if (onProgress) onProgress("Iniciando extracción con Gemini 2.5 Pro...", 55);
   
   const prompt = programa === 'ETP'
-    ? `Eres un extractor de datos de fichas oficiales de monitoreo/acompañamiento pedagógico de la UGEL San Aurelio (CETPRO/ETP, Perú).
+    ? `Eres un extractor de datos de fichas oficiales de monitoreo/acompañamiento pedagógico de la UGEL 03 (CETPRO/ETP, Perú).
 Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código \`\`\`json) con el esquema detallado abajo. Si un campo no aparece o está vacío, usa null. No inventes valores.
 
 Esquema de salida JSON:
@@ -189,7 +189,7 @@ Esquema de salida JSON:
     "observador": { "nombre": string, "dni": string }
   }
 }`
-    : `Eres un extractor de datos de fichas oficiales de monitoreo/acompañamiento pedagógico de la UGEL San Aurelio (Perú).
+    : `Eres un extractor de datos de fichas oficiales de monitoreo/acompañamiento pedagógico de la UGEL 03 (Perú).
 Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código \`\`\`json) con el esquema detallado abajo. Si un campo no aparece, usa null. No inventes valores.
 Tipo de monitoreo: ${tipoMonitoreo} (${programa}).
 
@@ -291,7 +291,7 @@ Esquema de salida JSON:
 
 async function generarInformeIA(payload, onProgress) {
   const model = await getChatModel();
-  const prompt = `Eres un especialista pedagógico del Área de Gestión de la Educación Básica Alternativa y Técnico Productiva (AGEBATP) de la UGEL San Aurelio (Perú).
+  const prompt = `Eres un especialista pedagógico del Área de Gestión de la Educación Básica Alternativa y Técnico Productiva (AGEBATP) de la UGEL 03 (Perú).
 Genera un informe detallado e institucional en base a los siguientes datos de monitoreo pedagógico realizado a una Institución Educativa.
 Especialista: ${payload.especialista.nombre} (${payload.especialista.cargo})
 Institución: ${payload.acta.institucion}
@@ -329,7 +329,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código \`
     "Recomendación 2..."
   ]
 }
-Usa un lenguaje formal, técnico, administrativo, de acuerdo a las normas de la UGEL San Aurelio (MINEDU). Redacta íntegramente en español formal peruano; no incluyas palabras en inglés.`;
+Usa un lenguaje formal, técnico, administrativo, de acuerdo a las normas de la UGEL 03 (MINEDU). Redacta íntegramente en español formal peruano; no incluyas palabras en inglés.`;
 
   if (onProgress) onProgress("Iniciando generación con IA...", 10);
 
@@ -357,7 +357,7 @@ Usa un lenguaje formal, técnico, administrativo, de acuerdo a las normas de la 
 
 async function generarOficioIA(payload, onProgress) {
   const model = await getChatModel();
-  const prompt = `Eres un especialista del AGEBATP de la UGEL San Aurelio.
+  const prompt = `Eres un especialista del AGEBATP de la UGEL 03.
 Genera un Oficio de ${payload.tono} en base a los siguientes datos:
 Destinatario: ${payload.destinatario.nombre} (${payload.destinatario.cargo}) del ${payload.destinatario.institucion}
 Remitente: ${payload.remitente.nombre} (${payload.remitente.cargo})
@@ -374,7 +374,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código \`
   ],
   "despedida": "Hago propicia la ocasión para expresarle los sentimientos de mi especial consideración y estima."
 }
-Usa un tono formal, de acuerdo a las directivas de la UGEL San Aurelio (MINEDU). Redacta íntegramente en español formal peruano; no incluyas palabras en inglés.`;
+Usa un tono formal, de acuerdo a las directivas de la UGEL 03 (MINEDU). Redacta íntegramente en español formal peruano; no incluyas palabras en inglés.`;
 
   if (onProgress) onProgress("Iniciando generación de oficio...", 10);
 
@@ -413,15 +413,15 @@ function calcDuracion(hi, hf) {
 
 function ProgresoIA({ porcentaje, estado, detail }) {
   return (
-    <div style={{ margin: "16px 0", padding: "16px", borderRadius: 10, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, fontSize: 12, fontWeight: 700, color: "#1B3A5C" }}>
+    <div style={{ margin: "16px 0", padding: "16px", borderRadius: 10, background: "#FAFAFA", border: "1px solid #E4E4E4" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, fontSize: 12, fontWeight: 700, color: "#4A4A4A" }}>
         <span>{estado}</span>
         <span>{porcentaje}%</span>
       </div>
-      <div style={{ width: "100%", height: 8, background: "#E2E8F0", borderRadius: 4, overflow: "hidden" }}>
-        <div style={{ width: `${porcentaje}%`, height: "100%", background: "#2563A0", transition: "width 0.3s ease" }} />
+      <div style={{ width: "100%", height: 8, background: "#E4E4E4", borderRadius: 4, overflow: "hidden" }}>
+        <div style={{ width: `${porcentaje}%`, height: "100%", background: "#717171", transition: "width 0.3s ease" }} />
       </div>
-      {detail && <div style={{ marginTop: 6, fontSize: 11, color: "#64748B" }}>{detail}</div>}
+      {detail && <div style={{ marginTop: 6, fontSize: 11, color: "#6B6B6B" }}>{detail}</div>}
     </div>
   );
 }
@@ -643,7 +643,7 @@ export default function WizardInformeIndividual({ tipoMonitoreo = 'docente', onC
       datosGeneralesCETPRO: {
         nombreCETPRO: institucionNombre,
         codigoModular: codigoModular || '',
-        ugel: 'San Aurelio',
+        ugel: '03',
         rei: '',
         docenteNombre: '',
         docenteDNI: '',
@@ -2009,7 +2009,7 @@ export default function WizardInformeIndividual({ tipoMonitoreo = 'docente', onC
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(12, 25, 41, 0.75)',
+          backgroundColor: 'rgba(43, 43, 43, 0.75)',
           backdropFilter: 'blur(8px)',
           zIndex: 99999,
           display: 'flex',
@@ -2071,10 +2071,10 @@ export default function WizardInformeIndividual({ tipoMonitoreo = 'docente', onC
               <YAxis allowDecimals={false} />
               <Tooltip />
               <Legend wrapperStyle={{ paddingTop: 10 }} />
-              <Bar dataKey="Matriculados" fill="#2563A0" radius={[4,4,0,0]}>
+              <Bar dataKey="Matriculados" fill="#717171" radius={[4,4,0,0]}>
                 <LabelList dataKey="Matriculados" position="top" style={{ fontSize: 10 }} />
               </Bar>
-              <Bar dataKey="Presentes" fill="#15803D" radius={[4,4,0,0]}>
+              <Bar dataKey="Presentes" fill="#DC0413" radius={[4,4,0,0]}>
                 <LabelList dataKey="Presentes" position="top" style={{ fontSize: 10 }} />
               </Bar>
             </BarChart>
@@ -2120,7 +2120,7 @@ export default function WizardInformeIndividual({ tipoMonitoreo = 'docente', onC
               <Bar dataKey="Nivel II" stackId="a" fill="#B45309">
                 <LabelList dataKey="Nivel II" position="inside" formatter={(val) => val > 0 ? val : ''} style={{ fontSize: 9, fill: '#fff', fontWeight: 'bold' }} />
               </Bar>
-              <Bar dataKey="Nivel III" stackId="a" fill="#2563A0">
+              <Bar dataKey="Nivel III" stackId="a" fill="#717171">
                 <LabelList dataKey="Nivel III" position="inside" formatter={(val) => val > 0 ? val : ''} style={{ fontSize: 9, fill: '#fff', fontWeight: 'bold' }} />
               </Bar>
               <Bar dataKey="Nivel IV" stackId="a" fill="#15803D">
@@ -2133,7 +2133,7 @@ export default function WizardInformeIndividual({ tipoMonitoreo = 'docente', onC
         <div style={{
           position: 'fixed',
           top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: 'rgba(12, 25, 41, 0.75)',
+          backgroundColor: 'rgba(43, 43, 43, 0.75)',
           backdropFilter: 'blur(8px)',
           zIndex: 99999,
           display: 'flex',

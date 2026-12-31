@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   EUREKA 2026 — CONFIGURACIÓN DE DOMINIO — ETAPA UGEL San Aurelio
+   EUREKA 2026 — CONFIGURACIÓN DE DOMINIO — ETAPA UGEL 03
    XXXVI Feria Escolar Nacional de Ciencia y Tecnología Eureka
    Fuente: Bases Específicas 2026 — Anexo E — MINEDU
    ═══════════════════════════════════════════════════════════════ */
@@ -88,8 +88,8 @@ export const EUREKA_CONFIG = {
   edicion: 'XXXVI Feria Escolar Nacional de Ciencia y Tecnología Eureka',
   anio: 2026,
   etapa: 'UGEL',
-  dre: 'DRE SAN AURELIO',
-  ugel: 'UGEL San Aurelio',
+  dre: 'DRE LIMA METROPOLITANA',
+  ugel: 'UGEL 03',
   region: 'Lima',
   provincia: 'Lima',
   // PENDIENTE DE CONFIRMACIÓN POR LA COMISIÓN ORGANIZADORA (sección 20.2 del prompt maestro).
@@ -98,7 +98,7 @@ export const EUREKA_CONFIG = {
   fechaEvaluacion: '2026-09-11',
   horaActa: '17:00',
 
-  // Conforme a las bases (numeral 11) y decisión del comité organizador junto con la especialista de UGEL San Aurelio,
+  // Conforme a las bases (numeral 11) y decisión del comité organizador junto con la especialista de UGEL 03,
   // se establecen 4 jurados evaluadores por categoría/área, con 4 casilleros de evaluación y 4 firmas oficiales.
   // Toda tabla de UI y de PDF genera sus columnas e iteraciones sobre esta constante.
   numeroJuradosPorFicha: 4,

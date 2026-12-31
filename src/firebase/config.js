@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   Firebase Configuration — AGEBATP UGEL San Aurelio
+   Firebase Configuration — AGEBATP UGEL 03
    Lee todas las credenciales de variables de entorno (VITE_*)
    ════════════════════════════════════════════════════════════════ */
 

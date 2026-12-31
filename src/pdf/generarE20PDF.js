@@ -5,7 +5,7 @@
    puesto de cada área es seleccionado como ganador (numeral 4).
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import { A4, anchoContenido, drawChromeEureka, medirChromeEureka, aplicarPiePaginasEureka, aplicarFuentesArial, cederHilo } from './membreteEureka';
 import { AZUL, MARGEN, asegurarEspacio, tablaConCierre, dibujarFirmasJurado, alturaFirmasJurado } from './pdfDiseno';
 import { TEXTOS_LEGALES } from '../data/eurekaCatalogos';

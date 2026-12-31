@@ -414,7 +414,7 @@ export default function CYEFichaEvaluacion({
             Usted califica como <span style={{ color: C.goldLight }}>Jurado N.° {numeroJurado}</span>
           </div>
           {usuario?.nombreCompleto && (
-            <div style={{ fontSize: 11.5, color: '#CBD5E1', marginTop: 2 }}>{usuario.nombreCompleto}</div>
+            <div style={{ fontSize: 11.5, color: '#CFCFCF', marginTop: 2 }}>{usuario.nombreCompleto}</div>
           )}
         </div>
         {esStaff ? (
@@ -430,7 +430,7 @@ export default function CYEFichaEvaluacion({
                   style={{
                     minWidth: 64, padding: '6px 10px', borderRadius: 6, cursor: 'pointer',
                     background: activo ? C.gold : 'rgba(255,255,255,0.10)',
-                    color: activo ? C.navy1 : C.white,
+                    color: C.white,
                     border: `1px solid ${activo ? C.gold : 'rgba(255,255,255,0.25)'}`,
                     fontFamily: FUENTES.sans, textAlign: 'center'
                   }}
@@ -462,7 +462,7 @@ export default function CYEFichaEvaluacion({
       <div style={{ ...S.tarjeta, padding: '16px 18px', borderLeft: `5px solid ${C.navy3}` }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
           <span style={{ ...S.chip(C.navy3, C.white), fontFamily: FUENTES.mono }}>N.° {participante.numero || '—'}</span>
-          <span style={S.chip('#EFF6FF', '#1E40AF', '#BFDBFE')}>{cat?.nombre} · {resumenGradoSeccion(participante.integrantes) || cat?.grados}</span>
+          <span style={S.chip('#F4F4F4', '#4A4A4A', '#D4D4D4')}>{cat?.nombre} · {resumenGradoSeccion(participante.integrantes) || cat?.grados}</span>
           {participante.grupo && <span style={S.chip(C.g100, C.g700, C.g300)}>Grupo {participante.grupo}</span>}
           {esStaff && participante.estadoAdmision === 'observado' && (
             <span style={S.chip('#FFFBEB', C.amber, '#FDE68A')}>Observado</span>
@@ -487,9 +487,9 @@ export default function CYEFichaEvaluacion({
               target="_blank"
               rel="noreferrer"
               style={{
-                background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)', color: C.white, padding: '11px 18px',
+                background: 'linear-gradient(135deg, #585858 0%, #4A4A4A 100%)', color: C.white, padding: '11px 18px',
                 borderRadius: 8, fontSize: 13.5, fontWeight: 800, textDecoration: 'none',
-                display: 'inline-flex', alignItems: 'center', gap: 8, boxShadow: '0 2px 8px rgba(2,132,199,0.25)'
+                display: 'inline-flex', alignItems: 'center', gap: 8, boxShadow: '0 2px 8px rgba(88, 88, 88,0.25)'
               }}
             >
               <Icon name="folderOpen" size={17} color={C.white} />
@@ -672,7 +672,7 @@ export default function CYEFichaEvaluacion({
       <div style={{
         position: 'sticky', bottom: 0, background: C.white, borderTop: `2px solid ${C.border}`,
         padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 8, zIndex: 30,
-        boxShadow: '0 -4px 16px rgba(15,23,42,0.10)', borderRadius: '8px 8px 0 0'
+        boxShadow: '0 -4px 16px rgba(26, 26, 26,0.10)', borderRadius: '8px 8px 0 0'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, color: C.g500, gap: 8, flexWrap: 'wrap' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -771,13 +771,13 @@ export default function CYEFichaEvaluacion({
                 disabled={guardando}
                 style={{
                   ...btn('contorno'),
-                  borderColor: '#BAE6FD',
-                  color: '#0284C7',
-                  background: '#F0F9FF'
+                  borderColor: '#D4D4D4',
+                  color: '#585858',
+                  background: '#F6F6F6'
                 }}
                 title="Revertir la incomparecencia para habilitar la calificación del proyecto"
               >
-                <Icon name="refresh" size={13} color="#0284C7" /> Revertir NSP
+                <Icon name="refresh" size={13} color="#585858" /> Revertir NSP
               </button>
             )}
             {registrada && !noSePresento && !bloqueadoPorSellado && (
@@ -820,7 +820,7 @@ export default function CYEFichaEvaluacion({
       {/* Modal de confirmación para Incomparecencia (NSP) */}
       {showNSPModal && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.65)',
+          position: 'fixed', inset: 0, background: 'rgba(26, 26, 26, 0.65)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999,
           backdropFilter: 'blur(3px)', padding: 16
         }}>

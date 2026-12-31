@@ -154,7 +154,7 @@ export default function COPAEModule() {
             style={{
               padding: '12px 18px',
               borderRadius: 8,
-              backgroundColor: t.tipo === 'success' ? '#065F46' : (t.tipo === 'error' ? '#991B1B' : '#1E3A8A'),
+              backgroundColor: t.tipo === 'success' ? '#065F46' : (t.tipo === 'error' ? '#991B1B' : '#3C3C3C'),
               color: '#FFFFFF',
               boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
               fontSize: 13,
@@ -174,7 +174,7 @@ export default function COPAEModule() {
         style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 14,
-          border: '1px solid #E2E8F0',
+          border: '1px solid #E4E4E4',
           boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
           padding: '20px 24px',
           marginBottom: 16,
@@ -191,21 +191,21 @@ export default function COPAEModule() {
               width: 52,
               height: 52,
               borderRadius: 12,
-              backgroundColor: '#1E3A8A',
+              backgroundColor: '#3C3C3C',
               color: '#FFFFFF',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 10px rgba(30, 58, 138, 0.25)'
+              boxShadow: '0 4px 10px rgba(60, 60, 60, 0.25)'
             }}
           >
-            <Icon name="award" size={28} color="#F59E0B" />
+            <Icon name="award" size={28} color="#FFFFFF" />
           </div>
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: '#0F172A', letterSpacing: -0.4 }}>
-                PRECONGRESO DE COPAE – UGEL San Aurelio
+              <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: '#1A1A1A', letterSpacing: -0.4 }}>
+                PRECONGRESO DE COPAE – UGEL 03
               </h1>
               <span
                 style={{
@@ -221,7 +221,7 @@ export default function COPAEModule() {
                 {COPAE_CONFIG.lema}
               </span>
             </div>
-            <p style={{ margin: '4px 0 0 0', fontSize: 13, color: '#64748B' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: 13, color: '#6B6B6B' }}>
               Consejo de Participación Escolar · Educación Básica Alternativa (EBA) · 19 CEBAs · 2 Jurados Evaluadores
             </p>
           </div>
@@ -259,14 +259,14 @@ export default function COPAEModule() {
               alignItems: 'center',
               gap: 6,
               padding: '9px 16px',
-              backgroundColor: '#1E3A8A',
+              backgroundColor: '#3C3C3C',
               color: '#FFFFFF',
               border: 'none',
               borderRadius: 8,
               fontSize: 12,
               fontWeight: 700,
               cursor: 'pointer',
-              boxShadow: '0 2px 4px rgba(30, 58, 138, 0.2)'
+              boxShadow: '0 2px 4px rgba(60, 60, 60, 0.2)'
             }}
           >
             <Icon name="download" size={16} />
@@ -282,9 +282,9 @@ export default function COPAEModule() {
               alignItems: 'center',
               gap: 6,
               padding: '9px 14px',
-              backgroundColor: '#F8FAFC',
-              color: '#334155',
-              border: '1px solid #CBD5E1',
+              backgroundColor: '#FAFAFA',
+              color: '#404040',
+              border: '1px solid #CFCFCF',
               borderRadius: 8,
               fontSize: 12,
               fontWeight: 600,
@@ -343,7 +343,7 @@ export default function COPAEModule() {
       <div
         style={{
           display: 'flex',
-          borderBottom: '2px solid #E2E8F0',
+          borderBottom: '2px solid #E4E4E4',
           marginBottom: 18,
           gap: 8
         }}
@@ -365,9 +365,9 @@ export default function COPAEModule() {
                 gap: 8,
                 padding: '10px 18px',
                 border: 'none',
-                borderBottom: `3px solid ${activa ? '#1E3A8A' : 'transparent'}`,
+                borderBottom: `3px solid ${activa ? '#3C3C3C' : 'transparent'}`,
                 backgroundColor: 'transparent',
-                color: activa ? '#1E3A8A' : '#64748B',
+                color: activa ? '#3C3C3C' : '#6B6B6B',
                 fontSize: 14,
                 fontWeight: activa ? 700 : 500,
                 cursor: 'pointer',
@@ -380,8 +380,8 @@ export default function COPAEModule() {
               {tab.id === 'fichas' && (
                 <span
                   style={{
-                    backgroundColor: activa ? '#DBEAFE' : '#F1F5F9',
-                    color: activa ? '#1E40AF' : '#64748B',
+                    backgroundColor: activa ? '#E6E6E6' : '#F2F2F2',
+                    color: activa ? '#4A4A4A' : '#6B6B6B',
                     fontSize: 11,
                     fontWeight: 700,
                     padding: '1px 6px',

@@ -1,26 +1,26 @@
 /* ═══════════════════════════════════════════════════════════════
    FERIA ESCOLAR NACIONAL DE CIENCIA Y TECNOLOGÍA EUREKA 2026
    Catálogos, paleta de color y textos legales del módulo
-   Etapa UGEL — UGEL San Aurelio — DRE San Aurelio
+   Etapa UGEL — UGEL 03 — DRELM
    ═══════════════════════════════════════════════════════════════ */
 
 /** Paleta institucional AGEBATP heredada. No modificar. */
 export const C = {
-  navy: '#0C1929',
-  navy2: '#122240',
-  navy3: '#1B3A5C',
-  azul: '#1E4D7B',
-  azulClaro: '#2E6DA4',
-  dorado: '#CA8A04',
+  navy: '#2B2B2B',
+  navy2: '#3C3C3C',
+  navy3: '#4A4A4A',
+  azul: '#585858',
+  azulClaro: '#717171',
+  dorado: '#DC0413',
   doradoClaro: '#EAB308',
-  gris900: '#111827',
-  gris700: '#374151',
-  gris500: '#6B7280',
-  gris300: '#D1D5DB',
-  gris200: '#E2E8F0',
-  gris100: '#F3F4F6',
-  gris50: '#F8FAFC',
-  border: '#D6DCE8',
+  gris900: '#1A1A1A',
+  gris700: '#404040',
+  gris500: '#6B6B6B',
+  gris300: '#CFCFCF',
+  gris200: '#E4E4E4',
+  gris100: '#F2F2F2',
+  gris50: '#FAFAFA',
+  border: '#DADADA',
   blanco: '#FFFFFF',
   exito: '#15803D',
   alerta: '#B45309',
@@ -31,33 +31,33 @@ export const C = {
 export const CE = {
   // Los nombres se conservan por compatibilidad; los valores siguen la paleta azul
   // institucional de Juegos Florales y Crea y Emprende.
-  verdeEureka: '#1B3A5C',
-  verdeOscuro: '#122240',
-  verdeHalo: '#BFDBFE',
-  verdeFondo: '#EFF6FF',
-  verdeBorde: '#BFDBFE',
+  verdeEureka: '#4A4A4A',
+  verdeOscuro: '#3C3C3C',
+  verdeHalo: '#D4D4D4',
+  verdeFondo: '#F4F4F4',
+  verdeBorde: '#D4D4D4',
   marronTexto: '#3D3128',
-  acentoMorado: '#9B1B7C',
+  acentoMorado: '#8C1D2B',
   acentoNaranja: '#E8663C',
   acentoRojo: '#D6453B',
   acentoAmbar: '#F0B429',
-  acentoAzul: '#2B7BC4'
+  acentoAzul: '#717171'
 };
 
 /** Equivalentes RGB para jsPDF (setFillColor / setTextColor). */
 export const RGB = {
   // Paleta azul institucional en los PDF (sin verde), como en los demás módulos.
-  verdeEureka: [27, 58, 92],
-  verdeOscuro: [18, 34, 64],
-  verdeHalo: [219, 234, 254],
-  verdeFondo: [241, 245, 249],
-  navy: [12, 25, 41],
-  navy2: [18, 34, 64],
-  navy3: [27, 58, 92],
-  gris700: [55, 65, 81],
-  gris500: [107, 114, 128],
-  gris300: [209, 213, 219],
-  gris100: [243, 244, 246],
+  verdeEureka: [74, 74, 74],
+  verdeOscuro: [60, 60, 60],
+  verdeHalo: [230, 230, 230],
+  verdeFondo: [242, 242, 242],
+  navy: [43, 43, 43],
+  navy2: [60, 60, 60],
+  navy3: [74, 74, 74],
+  gris700: [64, 64, 64],
+  gris500: [107, 107, 107],
+  gris300: [207, 207, 207],
+  gris100: [242, 242, 242],
   blanco: [255, 255, 255],
   error: [185, 28, 28],
   alerta: [180, 83, 9],
@@ -106,7 +106,7 @@ export const TEXTOS_LEGALES = {
     'Empate detectado en el {puesto}.° puesto. Conforme al numeral 11 de las bases, el jurado calificador debe resolverlo antes de emitir el acta.',
 
   pieInstitucional:
-    'Bases Específicas EUREKA 2026 — XXXVI Feria Escolar Nacional de Ciencia y Tecnología — Etapa UGEL — UGEL San Aurelio'
+    'Bases Específicas EUREKA 2026 — XXXVI Feria Escolar Nacional de Ciencia y Tecnología — Etapa UGEL — UGEL 03'
 };
 
 /** Motivos del reclamo del Anexo E21 (Ficha Única de Reclamos). */

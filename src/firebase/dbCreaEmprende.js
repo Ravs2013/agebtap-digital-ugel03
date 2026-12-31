@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   FIRESTORE — CONCURSO NACIONAL CREA Y EMPRENDE 2026 (Etapa UGEL San Aurelio)
+   FIRESTORE — CONCURSO NACIONAL CREA Y EMPRENDE 2026 (Etapa UGEL 03)
 
    Colecciones:
      cyeParticipantes     {id}                          proyectos importados del SICE
@@ -370,7 +370,7 @@ export function subscribeCYEJurados(cb) {
 }
 
 /**
- * Registra un jurado nuevo y, si se pide, crea su credencial grupo{G}jurado{N}@ugel-sanaurelio.example.
+ * Registra un jurado nuevo y, si se pide, crea su credencial grupo{G}jurado{N}@ugel03.example.
  * La cuenta se crea en una instancia secundaria de Firebase: la sesión de la especialista
  * no se cierra. El documento usuarios/{uid} lo escribe la propia cuenta nueva (las reglas
  * vigentes permiten que cada usuario escriba su documento); si falla, se intenta con la

@@ -19,14 +19,14 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { hoyISO, fechaLocal } from '../utils/fechas';
 
 const C = {
-  navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF", blueBorder: "#DBEAFE",
+  blue: "#717171", blueBg: "#F4F4F4", blueBorder: "#E6E6E6",
   white: "#FFFFFF",
 };
 
@@ -77,7 +77,7 @@ async function extraerFichaDirectorConIA(images, onProgress) {
   const model = await getVisionModel("gemini-2.5-pro");
   if (onProgress) onProgress("Iniciando extracción con Gemini 2.5 Pro...", 55);
 
-  const prompt = `Eres un extractor de datos de fichas oficiales de monitoreo/acompañamiento a la gestión directiva de la UGEL San Aurelio (CETPRO/ETP, Perú).
+  const prompt = `Eres un extractor de datos de fichas oficiales de monitoreo/acompañamiento a la gestión directiva de la UGEL 03 (CETPRO/ETP, Perú).
 Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código) con el esquema detallado abajo. Si un campo no aparece o está vacío, usa null. No inventes valores.
 
 Esquema de salida JSON:
@@ -163,7 +163,7 @@ Nota para Aspecto 02: Los ítems 13 y 21 tienen tablas de conteo de certificados
 
 async function generarInformeDirectorIA(payload, onProgress) {
   const model = await getChatModel();
-  const prompt = `Actúas como ESPECIALISTA SENIOR de Educación Técnico-Productiva (ETP) de la UGEL San Aurelio (Perú), experto en monitoreo a la gestión, redacción y argumentación de informes de gestión pública. Redacta el contenido del Informe Consolidado de Monitoreo a la Gestión en ESPAÑOL formal (Perú), con tildes y ñ, sin anglicismos, sin emojis, y SIN inventar datos: usa EXCLUSIVAMENTE los indicadores del payload.
+  const prompt = `Actúas como ESPECIALISTA SENIOR de Educación Técnico-Productiva (ETP) de la UGEL 03 (Perú), experto en monitoreo a la gestión, redacción y argumentación de informes de gestión pública. Redacta el contenido del Informe Consolidado de Monitoreo a la Gestión en ESPAÑOL formal (Perú), con tildes y ñ, sin anglicismos, sin emojis, y SIN inventar datos: usa EXCLUSIVAMENTE los indicadores del payload.
 
 Especialista: ${payload.especialista.nombre} (${payload.especialista.cargo})
 Fecha del Informe: ${payload.fechaInforme}
@@ -239,15 +239,15 @@ Redacta íntegramente en español formal peruano; no uses palabras en inglés.`;
 
 function ProgresoIA({ porcentaje, estado, detail }) {
   return (
-    <div style={{ margin: "16px 0", padding: "16px", borderRadius: 10, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, fontSize: 12, fontWeight: 700, color: "#1B3A5C" }}>
+    <div style={{ margin: "16px 0", padding: "16px", borderRadius: 10, background: "#FAFAFA", border: "1px solid #E4E4E4" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, fontSize: 12, fontWeight: 700, color: "#4A4A4A" }}>
         <span>{estado}</span>
         <span>{porcentaje}%</span>
       </div>
-      <div style={{ width: "100%", height: 8, background: "#E2E8F0", borderRadius: 4, overflow: "hidden" }}>
-        <div style={{ width: `${porcentaje}%`, height: "100%", background: "#CA8A04", transition: "width 0.3s ease" }} />
+      <div style={{ width: "100%", height: 8, background: "#E4E4E4", borderRadius: 4, overflow: "hidden" }}>
+        <div style={{ width: `${porcentaje}%`, height: "100%", background: "#DC0413", transition: "width 0.3s ease" }} />
       </div>
-      {detail && <div style={{ marginTop: 6, fontSize: 11, color: "#64748B" }}>{detail}</div>}
+      {detail && <div style={{ marginTop: 6, fontSize: 11, color: "#6B6B6B" }}>{detail}</div>}
     </div>
   );
 }
@@ -308,7 +308,7 @@ export default function WizardInformeDirector({ onClose, onSaved, initialData = 
         codigoModular: '',
         nombre: '',
         distrito: '',
-        ugel: 'San Aurelio',
+        ugel: '03',
         rei: '',
         fecha: fecha,
         nVisita: 1,
@@ -464,7 +464,7 @@ export default function WizardInformeDirector({ onClose, onSaved, initialData = 
               codigoModular: parsed.cetpro?.codigoModular || '',
               nombre: parsed.cetpro?.nombre || '',
               distrito: parsed.cetpro?.distrito || '',
-              ugel: parsed.cetpro?.ugel || 'San Aurelio',
+              ugel: parsed.cetpro?.ugel || '03',
               rei: parsed.cetpro?.rei || '',
               fecha: parsed.cetpro?.fecha || fecha,
               nVisita: parsed.cetpro?.nVisita || 1,
@@ -1153,7 +1153,7 @@ export default function WizardInformeDirector({ onClose, onSaved, initialData = 
                         <XAxis type="number" domain={[0, 100]} unit="%" />
                         <YAxis dataKey="code" type="category" tick={{ fontSize: 10 }} width={60} />
                         <Tooltip formatter={(value, name, props) => [`${value}%`, props.payload.name]} />
-                        <Bar dataKey="cumplimiento" fill="#CA8A04" name="% Cumplimiento" isAnimationActive={false}>
+                        <Bar dataKey="cumplimiento" fill="#DC0413" name="% Cumplimiento" isAnimationActive={false}>
                           <LabelList dataKey="cumplimiento" position="right" formatter={(v) => `${v}%`} style={{ fontSize: 10, fill: '#333', fontWeight: 'bold' }} />
                         </Bar>
                       </BarChart>
@@ -1194,7 +1194,7 @@ export default function WizardInformeDirector({ onClose, onSaved, initialData = 
                             <XAxis type="number" domain={[0, 100]} unit="%" />
                             <YAxis dataKey="code" type="category" tick={{ fontSize: 9 }} width={55} />
                             <Tooltip formatter={(value, name, props) => [`${value}%`, props.payload.name]} />
-                            <Bar dataKey="cumplimiento" fill="#2563A0" name="% Cumplimiento" isAnimationActive={false}>
+                            <Bar dataKey="cumplimiento" fill="#717171" name="% Cumplimiento" isAnimationActive={false}>
                               <LabelList dataKey="cumplimiento" position="right" formatter={(v) => `${v}%`} style={{ fontSize: 9, fill: '#333', fontWeight: 'bold' }} />
                             </Bar>
                           </BarChart>
@@ -1374,7 +1374,7 @@ export default function WizardInformeDirector({ onClose, onSaved, initialData = 
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(12, 25, 41, 0.75)',
+          backgroundColor: 'rgba(43, 43, 43, 0.75)',
           backdropFilter: 'blur(8px)',
           zIndex: 99999,
           display: 'flex',

@@ -3,13 +3,13 @@ import Icon from './Icon';
 import FirmaDigital from './FirmaDigital';
 
 const C = {
-  navy1: "#0C1929", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB", amberBorder: "#FDE68A",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF",
+  blue: "#717171", blueBg: "#F4F4F4",
   white: "#FFFFFF",
 };
 

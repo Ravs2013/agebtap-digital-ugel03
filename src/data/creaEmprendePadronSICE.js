@@ -1,5 +1,5 @@
 /* CREA Y EMPRENDE: padrón de proyectos
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Datos de ejemplo. */
 
 export const PROYECTOS_SICE_CYE = [
   {
@@ -12,13 +12,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Jabones de avena",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T10:00:00",
     "integrantes": [
       {
@@ -60,13 +60,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Sur",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Bolsos de tela reciclada",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T10:00:00",
     "integrantes": [
       {
@@ -108,13 +108,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Mermelada de sauco",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T10:00:00",
     "integrantes": [
       {
@@ -156,13 +156,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Velas aromáticas",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T10:00:00",
     "integrantes": [
       {
@@ -204,13 +204,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Macetas de papel",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T10:00:00",
     "integrantes": [
       {
@@ -252,13 +252,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Agendas ilustradas",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-04T10:00:00",
     "integrantes": [
       {
@@ -300,13 +300,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Sur",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Snacks de quinua",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T10:00:00",
     "integrantes": [
       {
@@ -348,13 +348,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Lámparas de botella",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T10:00:00",
     "integrantes": [
       {
@@ -396,13 +396,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Títeres para contar",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T10:00:00",
     "integrantes": [
       {
@@ -444,13 +444,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Tintes naturales",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T10:00:00",
     "integrantes": [
       {
@@ -492,13 +492,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Galletas de kiwicha",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T10:00:00",
     "integrantes": [
       {
@@ -540,13 +540,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Juegos de madera",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T10:00:00",
     "integrantes": [
       {
@@ -588,13 +588,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Agendas ilustradas",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T10:00:00",
     "integrantes": [
       {
@@ -636,13 +636,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Snacks de quinua",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-05T10:00:00",
     "integrantes": [
       {
@@ -684,13 +684,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Sur",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Lámparas de botella",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T10:00:00",
     "integrantes": [
       {
@@ -732,13 +732,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Títeres para contar",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-06T10:00:00",
     "integrantes": [
       {
@@ -780,13 +780,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Tintes naturales",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T10:00:00",
     "integrantes": [
       {
@@ -828,13 +828,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Sur",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Galletas de kiwicha",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T10:00:00",
     "integrantes": [
       {
@@ -876,13 +876,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Juegos de madera",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T10:00:00",
     "integrantes": [
       {
@@ -924,13 +924,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Compost en casa",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T10:00:00",
     "integrantes": [
       {
@@ -972,13 +972,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Cuadernos cosidos",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-03T10:00:00",
     "integrantes": [
       {
@@ -1020,13 +1020,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Pulseras con historia",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-04T10:00:00",
     "integrantes": [
       {
@@ -1068,13 +1068,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Champú sólido",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T10:00:00",
     "integrantes": [
       {
@@ -1116,13 +1116,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Jabones de avena",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T10:00:00",
     "integrantes": [
       {
@@ -1164,13 +1164,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Sur",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Bolsos de tela reciclada",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T10:00:00",
     "integrantes": [
       {
@@ -1212,13 +1212,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Sur",
       "modalidad": "Educación Básica Regular",
       "nivel": "Secundaria",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Mermelada de sauco",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T10:00:00",
     "integrantes": [
       {
@@ -1260,13 +1260,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Central",
       "modalidad": "EDUCACIÓN BÁSICA ALTERNATIVA",
       "nivel": "Básica Alternativa - Avanzado",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Juegos de madera",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-07T10:00:00",
     "integrantes": [
       {
@@ -1300,13 +1300,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito Norte",
       "modalidad": "EDUCACIÓN BÁSICA ALTERNATIVA",
       "nivel": "Básica Alternativa - Avanzado",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Compost en casa",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-02T10:00:00",
     "integrantes": [
       {
@@ -1340,13 +1340,13 @@ export const PROYECTOS_SICE_CYE = [
       "distrito": "Distrito del Mar",
       "modalidad": "EDUCACIÓN BÁSICA ALTERNATIVA",
       "nivel": "Básica Alternativa - Avanzado",
-      "ugel": "UGEL San Aurelio",
-      "dre": "DRE SAN AURELIO"
+      "ugel": "UGEL 03",
+      "dre": "DRE LIMA METROPOLITANA"
     },
     "puestoIE": 1,
     "tituloProyecto": "Cuadernos cosidos",
     "tematica": "Emprendimiento escolar de ejemplo",
-    "enlaceWeb": "https://ugel-sanaurelio.example/proyecto",
+    "enlaceWeb": "https://ugel03.example/proyecto",
     "fechaRegistro": "2026-09-01T10:00:00",
     "integrantes": [
       {

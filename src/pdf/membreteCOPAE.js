@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRECONGRESO DE COPAE – UGEL San Aurelio — MEMBRETE, ENCABEZADO Y PIE DE PÁGINA (PDF)
+   PRECONGRESO DE COPAE – UGEL 03 — MEMBRETE, ENCABEZADO Y PIE DE PÁGINA (PDF)
    Membrete oficial: public/membrete-copae.png (2703 x 313 px)
    ═══════════════════════════════════════════════════════════════ */
 
@@ -12,22 +12,22 @@ export const A4 = { ancho: 210, alto: 297 };
 const A4_APAISADO = { ancho: 297, alto: 210 };
 
 export const RGB_COPAE = {
-  navy1: [12, 25, 41],
-  navy2: [18, 34, 64],
-  navy3: [27, 58, 92],
-  dorado: [202, 138, 4],
-  gris800: [30, 41, 59],
-  gris700: [51, 65, 85],
-  gris500: [100, 116, 139],
-  gris300: [203, 213, 225],
-  gris200: [226, 232, 240],
-  gris100: [241, 245, 249],
-  gris50: [248, 250, 252],
+  navy1: [43, 43, 43],
+  navy2: [60, 60, 60],
+  navy3: [74, 74, 74],
+  dorado: [220, 4, 19],
+  gris800: [43, 43, 43],
+  gris700: [64, 64, 64],
+  gris500: [107, 107, 107],
+  gris300: [207, 207, 207],
+  gris200: [228, 228, 228],
+  gris100: [242, 242, 242],
+  gris50: [250, 250, 250],
   blanco: [255, 255, 255],
   verde: [21, 128, 61],
   verdeBg: [220, 252, 231],
-  azul: [29, 78, 216],
-  azulBg: [219, 234, 254],
+  azul: [74, 74, 74],
+  azulBg: [230, 230, 230],
   ambar: [180, 83, 9],
   rojo: [185, 28, 28]
 };
@@ -130,7 +130,7 @@ export function aplicarPieCOPAE(doc, { preliminar = false } = {}) {
     doc.setFont('Arial', 'italic');
     doc.setFontSize(7);
     doc.setTextColor(...RGB_COPAE.gris500);
-    doc.text('Precongreso de COPAE — UGEL San Aurelio / AGEBATP — «Mi voz, mi propuesta»', M.left, y + 4);
+    doc.text('Precongreso de COPAE — UGEL 03 / AGEBATP — «Mi voz, mi propuesta»', M.left, y + 4);
     doc.text(`Página ${i} de ${total}`, ancho - M.right, y + 4, { align: 'right' });
 
     if (preliminar) {

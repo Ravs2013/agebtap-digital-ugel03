@@ -4,15 +4,15 @@ import { useAuth } from "../context/AuthContext";
 import AccesosDirectos from "../local/AccesosDirectos";
 
 /* ═══════════════════════════════════════════════════════════
-   PALETA GUBERNAMENTAL UGEL San Aurelio — AGEBATP
+   PALETA GUBERNAMENTAL UGEL 03 — AGEBATP
    ═══════════════════════════════════════════════════════════ */
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-    gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC",
-    bg: "#F5F6FA",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+    gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA",
+    bg: "#F5F5F5",
     red: "#B91C1C", amber: "#B45309", green: "#15803D",
     white: "#FFFFFF",
 };
@@ -100,14 +100,14 @@ export default function LoginScreen() {
             <aside className="acceso-marca">
                 <div className="acceso-entidad">
                     <img src="/logo.png" alt="" width="56" height="56" />
-                    <div>UGEL San Aurelio<span>Unidad de Gestión Educativa Local</span></div>
+                    <div>UGEL 03<span>Unidad de Gestión Educativa Local</span></div>
                 </div>
                 <div>
                     <h1>Planificador AGEBATP</h1>
                     <p className="acceso-lema">Planificación, monitoreo pedagógico y concursos escolares en una sola plataforma.</p>
                     <ul>
                         {MODULOS.map((m) => (
-                            <li key={m.titulo}><Icon name={m.icono} size={20} color="#FDE68A" /><div><strong>{m.titulo}</strong><span>{m.detalle}</span></div></li>
+                            <li key={m.titulo}><Icon name={m.icono} size={20} color="#FFFFFF" /><div><strong>{m.titulo}</strong><span>{m.detalle}</span></div></li>
                         ))}
                     </ul>
                 </div>
@@ -126,7 +126,7 @@ export default function LoginScreen() {
                                 <div style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }}>
                                     <Icon name="mail" size={18} color={C.g400} />
                                 </div>
-                                <input type="text" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === "Enter" && submitLogin()} placeholder="correo@ugel-sanaurelio.example o usuario" style={inp()} onFocus={e => e.target.style.borderColor = C.navy4} onBlur={e => e.target.style.borderColor = C.g300} />
+                                <input type="text" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === "Enter" && submitLogin()} placeholder="correo@ugel03.example o usuario" style={inp()} onFocus={e => e.target.style.borderColor = C.navy4} onBlur={e => e.target.style.borderColor = C.g300} />
                             </div>
                         </div>
                         <div style={{ marginBottom: 22 }}>
@@ -149,7 +149,7 @@ export default function LoginScreen() {
                             </div>
                         )}
 
-                        <button onClick={submitLogin} disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 8, border: "none", cursor: loading ? "wait" : "pointer", background: C.navy4, color: C.white, fontSize: "0.92rem", fontWeight: 600, fontFamily: "'DM Sans'", boxShadow: "0 4px 12px rgba(30,77,123,0.3)", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: loading ? 0.7 : 1 }}>
+                        <button onClick={submitLogin} disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 8, border: "none", cursor: loading ? "wait" : "pointer", background: C.gold2, color: C.white, fontSize: "0.92rem", fontWeight: 600, fontFamily: "'DM Sans'", boxShadow: "0 4px 12px rgba(88, 88, 88,0.3)", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: loading ? 0.7 : 1 }}>
                             {loading ? "Verificando..." : "Ingresar"}
                         </button>
                         <p style={{ textAlign: "center", marginTop: 22, color: C.g500, fontSize: "0.85rem", fontFamily: "'DM Sans'" }}>¿No tiene cuenta? <span onClick={() => { setMode("register"); setErrorObj(null); }} style={{ color: C.navy4, cursor: "pointer", fontWeight: 700 }}>Registrarse</span></p>
@@ -186,7 +186,7 @@ export default function LoginScreen() {
                             </div>
                         )}
 
-                        <button onClick={submitRegister} disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 8, border: "none", cursor: loading ? "wait" : "pointer", background: C.navy4, color: C.white, fontSize: "0.9rem", fontWeight: 600, fontFamily: "'DM Sans'", boxShadow: "0 4px 12px rgba(30,77,123,0.3)", opacity: loading ? 0.7 : 1 }}>
+                        <button onClick={submitRegister} disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 8, border: "none", cursor: loading ? "wait" : "pointer", background: C.navy4, color: C.white, fontSize: "0.9rem", fontWeight: 600, fontFamily: "'DM Sans'", boxShadow: "0 4px 12px rgba(88, 88, 88,0.3)", opacity: loading ? 0.7 : 1 }}>
                             {loading ? "Creando..." : "Crear Cuenta"}
                         </button>
                         <p style={{ textAlign: "center", marginTop: 16, color: C.g500, fontSize: "0.85rem", fontFamily: "'DM Sans'" }}>¿Ya tiene cuenta? <span onClick={() => { setMode("login"); setErrorObj(null); }} style={{ color: C.navy4, cursor: "pointer", fontWeight: 700 }}>Iniciar Sesión</span></p>

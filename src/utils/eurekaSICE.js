@@ -114,8 +114,8 @@ const ALIAS_COLUMNAS = {
 /**
  * Localiza la fila de encabezado sin depender de un indice fijo.
  *
- * El preambulo de SICE es la trampa: trae filas como ["DRE", ": DRE San Aurelio",
- * "UGEL", ": UGEL San Aurelio Cercado"], que aciertan dos tokens y se harian pasar por el
+ * El preambulo de SICE es la trampa: trae filas como ["DRE", ": DRELM",
+ * "UGEL", ": UGEL 03 Cercado"], que aciertan dos tokens y se harian pasar por el
  * encabezado. Lo que las delata es el valor con dos puntos delante, que es como SICE
  * imprime los filtros del reporte y que un encabezado real nunca tiene.
  */
@@ -360,8 +360,8 @@ export function parsearReporteSICE(aoaRows = []) {
         nombre: institucionNombre,
         codigoModular: celda(fila, columnas, 'codigoModular'),
         tipoGestion: celda(fila, columnas, 'tipoGestion'),
-        ugel: celda(fila, columnas, 'ugel') || 'UGEL San Aurelio',
-        dre: celda(fila, columnas, 'dre') || 'DRE SAN AURELIO',
+        ugel: celda(fila, columnas, 'ugel') || 'UGEL 03',
+        dre: celda(fila, columnas, 'dre') || 'DRE LIMA METROPOLITANA',
         region: celda(fila, columnas, 'region') || 'Lima',
         provincia: celda(fila, columnas, 'provincia') || 'Lima',
         distrito: celda(fila, columnas, 'distrito')

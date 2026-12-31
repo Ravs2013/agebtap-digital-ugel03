@@ -12,7 +12,7 @@
    reales: no hay forma de saberlos por adelantado con tablas de altura variable.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import {
   M, A4, A4_APAISADO, anchoContenido, drawChromeEureka, aplicarPiePaginasEureka,
   aplicarFuentesArial, cederHilo

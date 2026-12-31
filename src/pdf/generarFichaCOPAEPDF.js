@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRECONGRESO DE COPAE – UGEL San Aurelio — GENERACIÓN OFICIAL DE PDFs
+   PRECONGRESO DE COPAE – UGEL 03 — GENERACIÓN OFICIAL DE PDFs
    1. Ficha Individual de Evaluación (Instrumento oficial)
    2. Consolidado del Jurado (Todos los 19 puestos, Ganador, Top 7)
    3. Descargas masivas: Todas las Fichas y Paquete Completo
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import {
   M, A4, anchoContenido, drawChromeCOPAE, aplicarPieCOPAE, aplicarFuentesArial,
@@ -80,7 +80,7 @@ export async function generarFichaIndividualCOPAEPDF({
     orientacion: 'portrait',
     banner,
     titulo: 'INSTRUMENTO DE EVALUACIÓN',
-    subtitulo: 'PRECONGRESO DE COPAE – UGEL San Aurelio',
+    subtitulo: 'PRECONGRESO DE COPAE – UGEL 03',
     lema: '«Mi voz, mi propuesta»'
   });
 
@@ -303,7 +303,8 @@ export async function generarFichaIndividualCOPAEPDF({
 export async function generarConsolidadoCOPAEPDF({
   filas = [],
   observacionFinal = '',
-  panel = null
+  panel = null,
+  conPie = true
 }) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
   aplicarFuentesArial(doc);
@@ -320,7 +321,7 @@ export async function generarConsolidadoCOPAEPDF({
     orientacion: 'portrait',
     banner,
     titulo: 'II. CONSOLIDADO DEL JURADO',
-    subtitulo: 'PRECONGRESO DE COPAE – UGEL San Aurelio',
+    subtitulo: 'PRECONGRESO DE COPAE – UGEL 03',
     lema: '«Mi voz, mi propuesta»'
   });
 
@@ -451,7 +452,7 @@ export async function generarConsolidadoCOPAEPDF({
     numeroJurado: 2
   });
 
-  aplicarPieCOPAE(doc, { preliminar });
+  if (conPie) aplicarPieCOPAE(doc, { preliminar });
   return doc;
 }
 
@@ -497,7 +498,7 @@ export async function generarTodasFichasCOPAEPDF({
         orientacion: 'portrait',
         banner,
         titulo: `INSTRUMENTO DE EVALUACIÓN — JURADO ${slot}`,
-        subtitulo: 'PRECONGRESO DE COPAE – UGEL San Aurelio',
+        subtitulo: 'PRECONGRESO DE COPAE – UGEL 03',
         lema: '«Mi voz, mi propuesta»'
       });
 
@@ -667,7 +668,8 @@ export async function generarPaqueteCompletoCOPAEPDF({
   const doc = await generarConsolidadoCOPAEPDF({
     filas: filasConsolidado,
     observacionFinal,
-    panel
+    panel,
+    conPie: false
   });
 
   const banner = await obtenerMembreteCOPAE();
@@ -696,7 +698,7 @@ export async function generarPaqueteCompletoCOPAEPDF({
         orientacion: 'portrait',
         banner,
         titulo: `INSTRUMENTO DE EVALUACIÓN — JURADO ${slot}`,
-        subtitulo: 'PRECONGRESO DE COPAE – UGEL San Aurelio',
+        subtitulo: 'PRECONGRESO DE COPAE – UGEL 03',
         lema: '«Mi voz, mi propuesta»'
       });
 

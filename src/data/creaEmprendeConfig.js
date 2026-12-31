@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    CONCURSO NACIONAL CREA Y EMPRENDE 2026 — CONFIGURACIÓN DE DOMINIO
-   Etapa UGEL — UGEL San Aurelio — DRE San Aurelio
+   Etapa UGEL — UGEL 03 — DRELM
    Fuente: Bases Específicas 2026 — Anexo D y Cronograma específico CYE
    Decisiones de la Comisión Organizadora incorporadas (setiembre 2026).
    ═══════════════════════════════════════════════════════════════ */
@@ -10,8 +10,8 @@ export const CYE_CONFIG = {
   concurso: 'Concurso Nacional Crea y Emprende',
   anio: 2026,
   etapa: 'UGEL',
-  dre: 'DRE SAN AURELIO',
-  ugel: 'UGEL San Aurelio',
+  dre: 'DRE LIMA METROPOLITANA',
+  ugel: 'UGEL 03',
   region: 'Lima',
   provincia: 'Lima',
   distrito: 'Distrito Central',
@@ -32,7 +32,7 @@ export const CYE_CONFIG = {
   filtrarProyectosPorGrupo: true,
 
   alcanceFirmaPorDefecto: 'CATEGORIA',
-  dominioCredenciales: '@ugel-sanaurelio.example',
+  dominioCredenciales: '@ugel03.example',
 
   // Aprobado por la comisión: el equipo que no se presenta a la Expoferia queda fuera del orden de mérito.
   inasistenciaExcluyeDelPodio: true,
@@ -93,7 +93,7 @@ export const ESTADOS_ADMISION = {
 
 export const TEXTOS_LEGALES_CYE = {
   transicionActa: 'Efectúa la calificación, en coherencia con las bases, procediéndose a declarar lo siguiente:',
-  pieInstitucional: 'Bases Específicas 2026 — Concurso Nacional Crea y Emprende — Etapa UGEL — UGEL San Aurelio',
+  pieInstitucional: 'Bases Específicas 2026 — Concurso Nacional Crea y Emprende — Etapa UGEL — UGEL 03',
   pieDocumentoPreliminar: 'DOCUMENTO PRELIMINAR — SIN SUSCRIPCIÓN DEL JURADO CALIFICADOR',
   avisoPanelPendiente: 'El Panel de Firmas Oficial aún no ha sido sellado.'
 };

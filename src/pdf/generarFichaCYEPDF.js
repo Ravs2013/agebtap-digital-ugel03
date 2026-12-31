@@ -5,7 +5,7 @@
    de las rúbricas se imprimen sin marcas. La firma se resuelve contra el Panel de Firmas.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import {
   M, A4, anchoContenido, drawChromeCYE, medirChromeCYE, aplicarPiePaginasCYE, aplicarFuentesArial,

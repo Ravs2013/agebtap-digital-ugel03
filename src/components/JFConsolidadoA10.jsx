@@ -227,7 +227,7 @@ export default function JFConsolidadoA10({ user, onToast, onGenerarA11, initialD
         disciplinaId,
         disciplinaLabel: discInfo?.label || disciplinaId,
         categoria,
-        lugar: discInfo?.sedeId === "puerto" ? "Auditorio I. E. Puerto Nuevo" : discInfo?.sedeId === "horizontes" ? "Auditorio I. E. Los Horizontes" : "UGEL San Aurelio",
+        lugar: discInfo?.sedeId === "puerto" ? "Auditorio I. E. Puerto Nuevo" : discInfo?.sedeId === "horizontes" ? "Auditorio I. E. Los Horizontes" : "UGEL 03",
         region: "Lima",
         provincia: "Lima",
         distrito,
@@ -479,7 +479,7 @@ export default function JFConsolidadoA10({ user, onToast, onGenerarA11, initialD
   };
 
   return (
-    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1100, margin: '0 auto', boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1100, margin: '0 auto', boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
       {/* Selector de Disciplina y Categoría */}
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 14, background: C.g50, border: `1px solid ${C.border}`, borderRadius: 6, padding: 16, marginBottom: 20 }}>
         <div>
@@ -825,16 +825,16 @@ export default function JFConsolidadoA10({ user, onToast, onGenerarA11, initialD
           <button onClick={handleExportarExcel} style={{ background: C.green, color: C.white, border: 'none', borderRadius: 6, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Icon name="download" size={14} /> Exportar Excel
           </button>
-          <button onClick={handleExportarPDF} style={{ background: C.gold, color: C.navy1, border: 'none', borderRadius: 6, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button onClick={handleExportarPDF} style={{ background: C.gold, color: C.white, border: 'none', borderRadius: 6, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Icon name="fileText" size={14} /> Descargar A10 Cat. {categoria} (PDF)
           </button>
           <button
             onClick={handleDescargarTodoA10PDF}
             disabled={cargandoTodoA10}
             style={{
-              background: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)',
+              background: 'linear-gradient(135deg, #3C3C3C 0%, #4A4A4A 100%)',
               color: C.white,
-              border: '1px solid #3B82F6',
+              border: '1px solid #858585',
               borderRadius: 6,
               padding: '8px 14px',
               fontSize: 12,
@@ -843,7 +843,7 @@ export default function JFConsolidadoA10({ user, onToast, onGenerarA11, initialD
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              boxShadow: '0 2px 6px rgba(29, 78, 216, 0.25)',
+              boxShadow: '0 2px 6px rgba(74, 74, 74, 0.25)',
               opacity: cargandoTodoA10 ? 0.75 : 1
             }}
             title={`Descargar un único archivo PDF consolidando los Formatos A10 de TODAS las categorías (${categoriasHabilitadas.join(', ')}) de ${discInfo?.label}`}

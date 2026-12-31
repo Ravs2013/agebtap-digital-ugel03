@@ -1,5 +1,5 @@
 /* MONITOREO INSTITUCIONAL EBA: dimensiones, ítems y fichas
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Datos de ejemplo. */
 
 export const DIMENSIONES_INSTITUCIONALES = [
   {
@@ -403,25 +403,25 @@ export const ITEMS_MONITOREO_INSTITUCIONAL = [
     "numero": 25,
     "dimensionId": "dim_h",
     "dimension": "H. Espacios Institucionales y Bienes Inmuebles",
-    "texto": "¿El local escolar cuenta con espacios arrendados a terceros con copia del contrato remitido a la UGEL San Aurelio?",
+    "texto": "¿El local escolar cuenta con espacios arrendados a terceros con copia del contrato remitido a la UGEL 03?",
     "opciones": [
       "Sí",
       "No"
     ],
-    "evidencia": "Copia de contratos de arrendamiento y oficio de remisión a UGEL San Aurelio"
+    "evidencia": "Copia de contratos de arrendamiento y oficio de remisión a UGEL 03"
   },
   {
     "id": "item_26",
     "numero": 26,
     "dimensionId": "dim_h",
     "dimension": "H. Espacios Institucionales y Bienes Inmuebles",
-    "texto": "¿El CEBA cuenta con espacios o ambientes en litigio o situación judicial informados a la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con espacios o ambientes en litigio o situación judicial informados a la UGEL 03?",
     "opciones": [
       "Sí",
       "No",
       "No corresponde"
     ],
-    "evidencia": "Expedientes judiciales o informes remitidos a Procuraduría / UGEL San Aurelio"
+    "evidencia": "Expedientes judiciales o informes remitidos a Procuraduría / UGEL 03"
   },
   {
     "id": "item_27",
@@ -516,7 +516,7 @@ export const ITEMS_MONITOREO_INSTITUCIONAL = [
     "numero": 34,
     "dimensionId": "dim_l",
     "dimension": "L. Gestión Patrimonial",
-    "texto": "¿El CEBA cuenta con el inventario físico y la constancia de registro de bienes muebles patrimoniales ante la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con el inventario físico y la constancia de registro de bienes muebles patrimoniales ante la UGEL 03?",
     "opciones": [
       "Sí",
       "No",
@@ -534,20 +534,20 @@ export const ITEMS_MONITOREO_INSTITUCIONAL = [
       "Sí",
       "No"
     ],
-    "evidencia": "Oficio de solicitud de baja de textos en desuso remitido a UGEL San Aurelio"
+    "evidencia": "Oficio de solicitud de baja de textos en desuso remitido a UGEL 03"
   },
   {
     "id": "item_36",
     "numero": 36,
     "dimensionId": "dim_m",
     "dimension": "M. Gestión de Recursos Propios y Actividades Productivas",
-    "texto": "¿El CEBA cuenta con contratos de concesión o cesión en uso de espacios aprobados y visados por la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con contratos de concesión o cesión en uso de espacios aprobados y visados por la UGEL 03?",
     "opciones": [
       "Sí",
       "No",
       "No corresponde"
     ],
-    "evidencia": "Contratos visados por comisión de recursos propios y UGEL San Aurelio"
+    "evidencia": "Contratos visados por comisión de recursos propios y UGEL 03"
   },
   {
     "id": "item_37",
@@ -580,7 +580,7 @@ export const ITEMS_MONITOREO_INSTITUCIONAL = [
     "numero": "39a",
     "dimensionId": "dim_m",
     "dimension": "M. Gestión de Recursos Propios y Actividades Productivas",
-    "texto": "¿El CEBA cuenta con el Libro Caja y Bancos al día con rendición de cuentas trimestral ante el CONEI y la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con el Libro Caja y Bancos al día con rendición de cuentas trimestral ante el CONEI y la UGEL 03?",
     "opciones": [
       "Sí",
       "No",
@@ -605,7 +605,7 @@ export const ITEMS_MONITOREO_INSTITUCIONAL = [
     "numero": 40,
     "dimensionId": "dim_n",
     "dimension": "N. Asistencia y Permanencia del Personal",
-    "texto": "¿El CEBA cuenta con el Rol de Vacaciones del personal docente y administrativo aprobado mediante RD y remitido a la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con el Rol de Vacaciones del personal docente y administrativo aprobado mediante RD y remitido a la UGEL 03?",
     "opciones": [
       "Sí",
       "No"
@@ -646,7 +646,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "HORIZONTE AZUL",
     "nombreCorto": "Horizonte Azul",
     "fechaVisita": "11/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "6",
     "horaVisita": "18:30",
     "director": {
@@ -654,7 +654,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000175",
       "celular": "900000200",
-      "correo": "ceba1@ugel-sanaurelio.example"
+      "correo": "ceba1@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 2,
@@ -678,7 +678,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "ELENA CAMPOS REY",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -741,7 +741,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "SEMILLAS DEL SABER",
     "nombreCorto": "Semillas del Saber",
     "fechaVisita": "08/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "3",
     "horaVisita": "18:30",
     "director": {
@@ -749,7 +749,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "DESIGNADA",
       "dni": "99000176",
       "celular": "900000201",
-      "correo": "ceba2@ugel-sanaurelio.example"
+      "correo": "ceba2@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 4,
@@ -773,7 +773,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "No",
@@ -836,7 +836,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "PUERTO NUEVO",
     "nombreCorto": "Puerto Nuevo",
     "fechaVisita": "09/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "6",
     "horaVisita": "18:30",
     "director": {
@@ -844,7 +844,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "DESIGNADA",
       "dni": "99000177",
       "celular": "900000202",
-      "correo": "ceba3@ugel-sanaurelio.example"
+      "correo": "ceba3@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 5,
@@ -868,7 +868,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -931,7 +931,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "LOS HORIZONTES",
     "nombreCorto": "Los Horizontes",
     "fechaVisita": "06/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "6",
     "horaVisita": "18:30",
     "director": {
@@ -939,7 +939,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000178",
       "celular": "900000203",
-      "correo": "ceba4@ugel-sanaurelio.example"
+      "correo": "ceba4@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 3,
@@ -963,7 +963,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "IRENE LUCÍA VEGA MOLINA",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1026,7 +1026,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "NUEVA AURORA",
     "nombreCorto": "Nueva Aurora",
     "fechaVisita": "12/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "3",
     "horaVisita": "18:30",
     "director": {
@@ -1034,7 +1034,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000179",
       "celular": "900000204",
-      "correo": "ceba5@ugel-sanaurelio.example"
+      "correo": "ceba5@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 5,
@@ -1058,7 +1058,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1121,7 +1121,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "CAMINO REAL",
     "nombreCorto": "Camino Real",
     "fechaVisita": "07/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "1",
     "horaVisita": "18:30",
     "director": {
@@ -1129,7 +1129,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000180",
       "celular": "900000205",
-      "correo": "ceba6@ugel-sanaurelio.example"
+      "correo": "ceba6@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 4,
@@ -1153,7 +1153,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "ELENA CAMPOS REY",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1216,7 +1216,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "VALLE SERENO",
     "nombreCorto": "Valle Sereno",
     "fechaVisita": "13/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "6",
     "horaVisita": "18:30",
     "director": {
@@ -1224,7 +1224,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000181",
       "celular": "900000206",
-      "correo": "ceba7@ugel-sanaurelio.example"
+      "correo": "ceba7@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 4,
@@ -1248,7 +1248,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1311,7 +1311,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "LUZ DEL NORTE",
     "nombreCorto": "Luz del Norte",
     "fechaVisita": "13/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "5",
     "horaVisita": "18:30",
     "director": {
@@ -1319,7 +1319,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000182",
       "celular": "900000207",
-      "correo": "ceba8@ugel-sanaurelio.example"
+      "correo": "ceba8@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 6,
@@ -1343,7 +1343,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1406,7 +1406,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "PUENTES DEL FUTURO",
     "nombreCorto": "Puentes del Futuro",
     "fechaVisita": "10/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "5",
     "horaVisita": "18:30",
     "director": {
@@ -1414,7 +1414,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000183",
       "celular": "900000208",
-      "correo": "ceba9@ugel-sanaurelio.example"
+      "correo": "ceba9@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 5,
@@ -1438,7 +1438,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "ELENA CAMPOS REY",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1501,7 +1501,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "MIRADOR DEL SUR",
     "nombreCorto": "Mirador del Sur",
     "fechaVisita": "08/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "2",
     "horaVisita": "18:30",
     "director": {
@@ -1509,7 +1509,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000184",
       "celular": "900000209",
-      "correo": "ceba10@ugel-sanaurelio.example"
+      "correo": "ceba10@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 4,
@@ -1533,7 +1533,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "IRENE LUCÍA VEGA MOLINA",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1596,7 +1596,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "BOSQUE CLARO",
     "nombreCorto": "Bosque Claro",
     "fechaVisita": "12/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "2",
     "horaVisita": "18:30",
     "director": {
@@ -1604,7 +1604,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000185",
       "celular": "900000210",
-      "correo": "ceba11@ugel-sanaurelio.example"
+      "correo": "ceba11@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 6,
@@ -1628,7 +1628,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "ELENA CAMPOS REY",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "No corresponde",
@@ -1691,7 +1691,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "RUMBO ABIERTO",
     "nombreCorto": "Rumbo Abierto",
     "fechaVisita": "06/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "4",
     "horaVisita": "18:30",
     "director": {
@@ -1699,7 +1699,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "DESIGNADA",
       "dni": "99000186",
       "celular": "900000211",
-      "correo": "ceba12@ugel-sanaurelio.example"
+      "correo": "ceba12@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 4,
@@ -1723,7 +1723,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "ELENA CAMPOS REY",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "No",
@@ -1786,7 +1786,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "TIERRA FÉRTIL",
     "nombreCorto": "Tierra Fértil",
     "fechaVisita": "14/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "6",
     "horaVisita": "18:30",
     "director": {
@@ -1794,7 +1794,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "DESIGNADA",
       "dni": "99000187",
       "celular": "900000212",
-      "correo": "ceba13@ugel-sanaurelio.example"
+      "correo": "ceba13@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 2,
@@ -1818,7 +1818,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1881,7 +1881,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "MAR DE LETRAS",
     "nombreCorto": "Mar de Letras",
     "fechaVisita": "05/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "2",
     "horaVisita": "18:30",
     "director": {
@@ -1889,7 +1889,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "DESIGNADA",
       "dni": "99000188",
       "celular": "900000213",
-      "correo": "ceba14@ugel-sanaurelio.example"
+      "correo": "ceba14@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 4,
@@ -1913,7 +1913,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "ELENA CAMPOS REY",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -1976,7 +1976,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "CIELO ANDINO",
     "nombreCorto": "Cielo Andino",
     "fechaVisita": "13/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "1",
     "horaVisita": "18:30",
     "director": {
@@ -1984,7 +1984,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "DESIGNADA",
       "dni": "99000189",
       "celular": "900000214",
-      "correo": "ceba15@ugel-sanaurelio.example"
+      "correo": "ceba15@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 3,
@@ -2008,7 +2008,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -2071,7 +2071,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "VENTANA AL MUNDO",
     "nombreCorto": "Ventana al Mundo",
     "fechaVisita": "07/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "5",
     "horaVisita": "18:30",
     "director": {
@@ -2079,7 +2079,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000190",
       "celular": "900000215",
-      "correo": "ceba16@ugel-sanaurelio.example"
+      "correo": "ceba16@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 5,
@@ -2103,7 +2103,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "LAURA SOFÍA MEDINA PRADO",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -2166,7 +2166,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     "nombre": "ALBA NUEVA",
     "nombreCorto": "Alba Nueva",
     "fechaVisita": "10/10/2026",
-    "ugel": "San Aurelio",
+    "ugel": "03",
     "rei": "3",
     "horaVisita": "18:30",
     "director": {
@@ -2174,7 +2174,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
       "condicion": "ENCARGADO",
       "dni": "99000191",
       "celular": "900000216",
-      "correo": "ceba17@ugel-sanaurelio.example"
+      "correo": "ceba17@ugel03.example"
     },
     "secciones": {
       "inicialIntermedio": 3,
@@ -2198,7 +2198,7 @@ export const FICHAS_INSTITUCIONALES_EBA_2026 = [
     },
     "monitor": {
       "nombres": "IRENE LUCÍA VEGA MOLINA",
-      "cargo": "Especialista AGEBATP / UGEL San Aurelio"
+      "cargo": "Especialista AGEBATP / UGEL 03"
     },
     "respuestas": {
       "item_03": "Sí",
@@ -2485,7 +2485,7 @@ export const RANKING_ITEMS_CRITICOS_2026 = [
     "id": "item_39a",
     "numero": "39a",
     "dimension": "M. Gestión de Recursos Propios y Actividades Productivas",
-    "texto": "¿El CEBA cuenta con el Libro Caja y Bancos al día con rendición de cuentas trimestral ante el CONEI y la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con el Libro Caja y Bancos al día con rendición de cuentas trimestral ante el CONEI y la UGEL 03?",
     "si": 9,
     "no": 6,
     "noCorresponde": 2,
@@ -2595,7 +2595,7 @@ export const RANKING_ITEMS_CRITICOS_2026 = [
     "id": "item_26",
     "numero": "26",
     "dimension": "H. Espacios Institucionales y Bienes Inmuebles",
-    "texto": "¿El CEBA cuenta con espacios o ambientes en litigio o situación judicial informados a la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con espacios o ambientes en litigio o situación judicial informados a la UGEL 03?",
     "si": 11,
     "no": 4,
     "noCorresponde": 2,
@@ -2606,7 +2606,7 @@ export const RANKING_ITEMS_CRITICOS_2026 = [
     "id": "item_36",
     "numero": "36",
     "dimension": "M. Gestión de Recursos Propios y Actividades Productivas",
-    "texto": "¿El CEBA cuenta con contratos de concesión o cesión en uso de espacios aprobados y visados por la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con contratos de concesión o cesión en uso de espacios aprobados y visados por la UGEL 03?",
     "si": 12,
     "no": 4,
     "noCorresponde": 1,
@@ -2672,7 +2672,7 @@ export const RANKING_ITEMS_CRITICOS_2026 = [
     "id": "item_40",
     "numero": "40",
     "dimension": "N. Asistencia y Permanencia del Personal",
-    "texto": "¿El CEBA cuenta con el Rol de Vacaciones del personal docente y administrativo aprobado mediante RD y remitido a la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con el Rol de Vacaciones del personal docente y administrativo aprobado mediante RD y remitido a la UGEL 03?",
     "si": 13,
     "no": 4,
     "noCorresponde": 0,
@@ -2760,7 +2760,7 @@ export const RANKING_ITEMS_CRITICOS_2026 = [
     "id": "item_25",
     "numero": "25",
     "dimension": "H. Espacios Institucionales y Bienes Inmuebles",
-    "texto": "¿El local escolar cuenta con espacios arrendados a terceros con copia del contrato remitido a la UGEL San Aurelio?",
+    "texto": "¿El local escolar cuenta con espacios arrendados a terceros con copia del contrato remitido a la UGEL 03?",
     "si": 14,
     "no": 3,
     "noCorresponde": 0,
@@ -2914,7 +2914,7 @@ export const RANKING_ITEMS_CRITICOS_2026 = [
     "id": "item_34",
     "numero": "34",
     "dimension": "L. Gestión Patrimonial",
-    "texto": "¿El CEBA cuenta con el inventario físico y la constancia de registro de bienes muebles patrimoniales ante la UGEL San Aurelio?",
+    "texto": "¿El CEBA cuenta con el inventario físico y la constancia de registro de bienes muebles patrimoniales ante la UGEL 03?",
     "si": 15,
     "no": 0,
     "noCorresponde": 2,

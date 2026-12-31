@@ -333,8 +333,8 @@ export default function JFFichaEvaluacion({
           urlTrabajo: snap.urlTrabajo || '',
           institucionNombre: snap.institucion?.nombre || snap.institucionNombre || '',
           codigoModular: snap.institucion?.codigoModular || snap.codigoModular || '',
-          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL San Aurelio',
-          dre: snap.institucion?.dre || snap.dre || 'DRE SAN AURELIO',
+          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL 03',
+          dre: snap.institucion?.dre || snap.dre || 'DRE LIMA METROPOLITANA',
           categoria,
           disciplinaLabel: rubrica?.disciplina || '',
           estudiantes: snap.estudiantes || [],
@@ -358,7 +358,7 @@ export default function JFFichaEvaluacion({
         acreditacion,
         pdfEscaneadoUrl: pdfEscaneadoUrl || null,
         fecha: contexto?.fecha || hoyISO(),
-        lugar: contexto?.lugar || "UGEL San Aurelio",
+        lugar: contexto?.lugar || "UGEL 03",
         estado: "borrador"
       };
 
@@ -413,8 +413,8 @@ export default function JFFichaEvaluacion({
           urlTrabajo: snap.urlTrabajo || '',
           institucionNombre: snap.institucion?.nombre || snap.institucionNombre || snap.iiee || '',
           codigoModular: snap.institucion?.codigoModular || snap.codigoModular || '',
-          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL San Aurelio',
-          dre: snap.institucion?.dre || snap.dre || 'DRE SAN AURELIO',
+          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL 03',
+          dre: snap.institucion?.dre || snap.dre || 'DRE LIMA METROPOLITANA',
           categoria,
           disciplinaLabel: rubrica?.disciplina || '',
           estudiantes: snap.estudiantes || [],
@@ -437,7 +437,7 @@ export default function JFFichaEvaluacion({
         observacionesJurado: obsFinal,
         acreditacion,
         fecha: contexto?.fecha || hoyISO(),
-        lugar: contexto?.lugar || "UGEL San Aurelio",
+        lugar: contexto?.lugar || "UGEL 03",
         estado: "firmada",
         incomparecencia: false,
         extemporaneo: true,
@@ -544,8 +544,8 @@ export default function JFFichaEvaluacion({
           urlTrabajo: snap.urlTrabajo || snap.enlace || '',
           institucionNombre: ieNombre,
           codigoModular: snap.institucion?.codigoModular || snap.codigoModular || '',
-          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL San Aurelio',
-          dre: snap.institucion?.dre || snap.dre || 'DRE SAN AURELIO',
+          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL 03',
+          dre: snap.institucion?.dre || snap.dre || 'DRE LIMA METROPOLITANA',
           categoria,
           disciplinaLabel: rubrica?.disciplina || '',
           estudiantes: snap.estudiantes || [],
@@ -569,7 +569,7 @@ export default function JFFichaEvaluacion({
         acreditacion,
         pdfEscaneadoUrl: pdfEscaneadoUrl || null,
         fecha: contexto?.fecha || hoyISO(),
-        lugar: contexto?.lugar || "UGEL San Aurelio",
+        lugar: contexto?.lugar || "UGEL 03",
         estado: "firmada",
         incomparecencia: false,
         firmadaEn: new Date().toISOString()
@@ -629,8 +629,8 @@ export default function JFFichaEvaluacion({
           urlTrabajo: snap.urlTrabajo || '',
           institucionNombre: snap.institucion?.nombre || snap.institucionNombre || snap.iiee || '',
           codigoModular: snap.institucion?.codigoModular || snap.codigoModular || '',
-          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL San Aurelio',
-          dre: snap.institucion?.dre || snap.dre || 'DRE SAN AURELIO',
+          ugel: snap.institucion?.ugel || snap.ugel || 'UGEL 03',
+          dre: snap.institucion?.dre || snap.dre || 'DRE LIMA METROPOLITANA',
           categoria,
           disciplinaLabel: rubrica?.disciplina || '',
           estudiantes: snap.estudiantes || [],
@@ -653,7 +653,7 @@ export default function JFFichaEvaluacion({
         observacionesJurado: obsFinal,
         acreditacion,
         fecha: contexto?.fecha || hoyISO(),
-        lugar: contexto?.lugar || "UGEL San Aurelio",
+        lugar: contexto?.lugar || "UGEL 03",
         estado: "firmada",
         incomparecencia: true,
         firmadaEn: new Date().toISOString()
@@ -744,7 +744,7 @@ export default function JFFichaEvaluacion({
       incomparecencia: evaluacionInicial?.incomparecencia || false,
       etapa: "UGEL",
       fecha: contexto?.fecha || hoyISO(),
-      lugar: contexto?.lugar || "UGEL San Aurelio"
+      lugar: contexto?.lugar || "UGEL 03"
     };
     generarFichaJFPDF(evalSnapshot, rubrica, banner);
   };
@@ -752,7 +752,7 @@ export default function JFFichaEvaluacion({
   const readOnly = estado === "firmada";
 
   return (
-    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1000, margin: '0 auto', boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+    <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 24, maxWidth: 1000, margin: '0 auto', boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
       {/* Banner de solo lectura si está firmada */}
       {readOnly && (
         <div style={{ background: C.g100, border: `1px solid ${C.border}`, borderRadius: 6, padding: '10px 16px', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -819,7 +819,7 @@ export default function JFFichaEvaluacion({
       {/* Datos Generales Destacados en el Orden Especificado por Addendum 2 */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, background: C.g50, border: `1px solid ${C.border}`, borderRadius: 6, padding: 16, marginBottom: 20 }}>
         {/* 1. INSTITUCIÓN EDUCATIVA */}
-        <div style={{ gridColumn: '1 / -1', background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '10px 14px', borderRadius: 6 }}>
+        <div style={{ gridColumn: '1 / -1', background: '#F4F4F4', border: '1px solid #D4D4D4', padding: '10px 14px', borderRadius: 6 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: C.g500, textTransform: 'uppercase' }}>INSTITUCIÓN EDUCATIVA</div>
             {snap.origen === 'manual' && (
@@ -874,7 +874,7 @@ export default function JFFichaEvaluacion({
         </div>
 
         <div style={{ fontSize: 12, color: C.g800 }}>
-          <strong>Etapa:</strong> {contexto?.etapa || 'UGEL'} · <strong>DRE:</strong> {contexto?.dre || 'DRE SAN AURELIO'} · <strong>UGEL:</strong> {contexto?.ugel || 'UGEL San Aurelio'}
+          <strong>Etapa:</strong> {contexto?.etapa || 'UGEL'} · <strong>DRE:</strong> {contexto?.dre || 'DRE LIMA METROPOLITANA'} · <strong>UGEL:</strong> {contexto?.ugel || 'UGEL 03'}
         </div>
         <div style={{ fontSize: 12, color: C.g800 }}>
           <strong>Código SICE:</strong> <span style={{ fontFamily: "'JetBrains Mono'", fontWeight: 700 }}>{snap.codigoParticipante || snap.codigo || '—'}</span>
@@ -947,7 +947,7 @@ export default function JFFichaEvaluacion({
       {!rubrica?.presencial && (
         <div style={{ marginBottom: 20 }}>
           {rubrica?.requiereURL && (
-            <div style={{ background: '#F0F9FF', border: '1px solid #BAE6FD', padding: 12, borderRadius: 6, marginBottom: 10 }}>
+            <div style={{ background: '#F6F6F6', border: '1px solid #D4D4D4', padding: 12, borderRadius: 6, marginBottom: 10 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: C.navy4, marginBottom: 4 }}>ENLACE DEL TRABAJO O RECURSO MULTIMEDIA:</div>
               {snap.urlTrabajo ? (
                 <a href={snap.urlTrabajo} target="_blank" rel="noopener noreferrer" style={{ color: C.navy4, fontWeight: 700, fontSize: 13, textDecoration: 'underline', wordBreak: 'break-all' }}>
@@ -1415,7 +1415,7 @@ export default function JFFichaEvaluacion({
         flexDirection: 'column',
         gap: 10,
         zIndex: 20,
-        boxShadow: '0 -4px 16px rgba(15,23,42,0.1)'
+        boxShadow: '0 -4px 16px rgba(26, 26, 26,0.1)'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, color: C.g500 }}>
           <span>{ultimoGuardado ? `Guardado a las ${ultimoGuardado}` : 'Cambios sin guardar'}</span>
@@ -1465,7 +1465,7 @@ export default function JFFichaEvaluacion({
               <button
                 type="button"
                 onClick={() => setShowFirmarModal(true)}
-                style={{ flex: '1 1 auto', minWidth: 150, background: C.navy3, color: C.white, border: 'none', borderRadius: 6, padding: '10px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'center', boxShadow: '0 2px 6px rgba(12,25,41,0.15)' }}
+                style={{ flex: '1 1 auto', minWidth: 150, background: C.navy3, color: C.white, border: 'none', borderRadius: 6, padding: '10px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'center', boxShadow: '0 2px 6px rgba(43, 43, 43,0.15)' }}
               >
                 Cerrar o firmar ficha
               </button>
@@ -1494,7 +1494,7 @@ export default function JFFichaEvaluacion({
             </button>
           )}
 
-          <button type="button" onClick={handleDescargarPDF} style={{ flex: '1 1 auto', minWidth: 120, background: C.gold, color: C.navy1, border: 'none', borderRadius: 6, padding: '10px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'center' }}>
+          <button type="button" onClick={handleDescargarPDF} style={{ flex: '1 1 auto', minWidth: 120, background: C.gold, color: C.white, border: 'none', borderRadius: 6, padding: '10px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'center' }}>
             Descargar PDF
           </button>
         </div>
@@ -1502,7 +1502,7 @@ export default function JFFichaEvaluacion({
 
       {/* Modal de Confirmación de Firma / Cierre */}
       {showFirmarModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
           <div style={{ background: C.white, padding: 24, borderRadius: 8, maxWidth: 480, width: '100%', boxShadow: '0 10px 30px rgba(0,0,0,0.3)' }}>
             <h3 style={{ margin: 0, fontSize: 16, color: C.navy2 }}>¿Cerrar ficha de evaluación?</h3>
 
@@ -1514,7 +1514,7 @@ export default function JFFichaEvaluacion({
             )}
 
             {!firmaDataUrl && (
-              <div style={{ background: '#F0F9FF', border: '1px solid #BAE6FD', padding: '10px 12px', borderRadius: 6, margin: '12px 0', fontSize: 12, color: C.navy4, lineHeight: 1.4 }}>
+              <div style={{ background: '#F6F6F6', border: '1px solid #D4D4D4', padding: '10px 12px', borderRadius: 6, margin: '12px 0', fontSize: 12, color: C.navy4, lineHeight: 1.4 }}>
                 <strong>Nota sobre firma:</strong> No ha dibujado firma digital en pantalla. La ficha se cerrará dejando la línea vacía para **firma manuscrita en físico** en la ficha PDF.
               </div>
             )}
@@ -1537,7 +1537,7 @@ export default function JFFichaEvaluacion({
 
       {/* Modal de Confirmación de Incomparecencia (NSP) */}
       {showIncomparecenciaModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
           <div style={{ background: C.white, padding: 24, borderRadius: 8, maxWidth: 450, width: '100%', boxShadow: '0 10px 30px rgba(0,0,0,0.3)' }}>
             <h3 style={{ margin: 0, fontSize: 16, color: C.red }}>¿Marcar Incomparecencia (NSP)?</h3>
             <p style={{ fontSize: 12, color: C.g800, margin: '12px 0', lineHeight: 1.5 }}>
@@ -1557,7 +1557,7 @@ export default function JFFichaEvaluacion({
 
       {/* Modal de Confirmación de Extemporáneo (Fuera de Hora) */}
       {showExtemporaneoModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
           <div style={{ background: C.white, padding: 24, borderRadius: 8, maxWidth: 450, width: '100%', boxShadow: '0 10px 30px rgba(0,0,0,0.3)' }}>
             <h3 style={{ margin: 0, fontSize: 16, color: C.amber }}>¿Marcar EXTEMPORÁNEO (Puntaje 0)?</h3>
             <p style={{ fontSize: 12, color: C.g800, margin: '12px 0', lineHeight: 1.5 }}>
@@ -1577,7 +1577,7 @@ export default function JFFichaEvaluacion({
 
       {/* Modal de Reapertura de Ficha (Admin) */}
       {showReabrirModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.7)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(4px)' }}>
           <div style={{ background: C.white, padding: 24, borderRadius: 8, maxWidth: 450, width: '100%', boxShadow: '0 10px 30px rgba(0,0,0,0.3)' }}>
             <h3 style={{ margin: 0, fontSize: 16, color: C.amber }}>Reabrir Ficha Firmada</h3>
             <p style={{ fontSize: 12, color: C.g800, margin: '10px 0' }}>

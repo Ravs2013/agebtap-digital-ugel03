@@ -1,22 +1,22 @@
 <div align="center">
 
-<img src="public/logo-192.png" alt="Emblema de la UGEL San Aurelio" width="96" />
+<img src="public/logo-192.png" alt="UGEL 03, AGEBATP" width="96" />
 
 # Planificador AGEBATP
 
-Plataforma web para un área de gestión educativa: planificación mensual, monitoreo pedagógico con informes asistidos por IA, directorios institucionales y concursos escolares.
+Plataforma web del Área de Gestión de la Educación Básica Alternativa y Técnico-Productiva (AGEBATP) de la UGEL 03: planificación mensual, monitoreo pedagógico con informes asistidos por IA, directorios institucionales y concursos escolares.
 
-![React 18](https://img.shields.io/badge/React-18-1B3A5C?logo=react&logoColor=white)
-![Vite 6](https://img.shields.io/badge/Vite-6-1B3A5C?logo=vite&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Functions-CA8A04?logo=firebase&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-informes%20y%20fichas-1E4D7B?logo=googlegemini&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-instalable-1E4D7B)
+[![React 18](https://img.shields.io/badge/React-18-DC0413?logo=react&logoColor=white)](https://es.react.dev/)
+[![Vite 6](https://img.shields.io/badge/Vite-6-DC0413?logo=vite&logoColor=white)](https://es.vite.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Functions-585858?logo=firebase&logoColor=white)](https://firebase.google.com/docs)
+[![Gemini](https://img.shields.io/badge/Gemini-informes%20y%20fichas-DC0413?logo=googlegemini&logoColor=white)](#informes-de-monitoreo-asistidos-por-ia)
+[![PWA](https://img.shields.io/badge/PWA-instalable-585858)](https://developer.mozilla.org/es/docs/Web/Progressive_web_apps)
 
 </div>
 
 ![Monitoreo pedagógico docente](docs/capturas/monitoreo.png)
 
-> Este repositorio es una versión de portafolio de un sistema desarrollado para un área de gestión educativa pública. La UGEL San Aurelio, las personas, las instituciones y los datos son ficticios. Los documentos de muestra no tienen valor oficial.
+> Las capturas y los documentos usan datos de ejemplo para proteger la información personal.
 
 ## Qué resuelve
 
@@ -101,7 +101,7 @@ La pantalla de acceso ofrece una entrada directa para cada rol. Para ver los inf
 ```mermaid
 flowchart LR
     U[Personal, direcciones y jurados] --> W[Aplicación web<br/>React y Vite]
-    W --> M[(Datos ficticios<br/>en memoria)]
+    W --> M[(Datos de ejemplo<br/>en memoria)]
     W --> D[PDF y Excel<br/>en el navegador]
     W -. con clave .-> G[Gemini<br/>lectura de fichas y redacción]
     W -. VITE_DATOS_LOCALES=false .-> F[Firebase<br/>Authentication, Firestore, Storage y Functions]
@@ -121,9 +121,9 @@ Para usar un proyecto propio de Firebase, copie `.env.example` como `.env`, pong
 src/
   components/   Pantallas, agrupadas por módulo
   context/      Sesión y roles
-  data/         Rúbricas, catálogos y padrones ficticios
+  data/         Rúbricas, catálogos y padrones de ejemplo
   firebase/     Configuración y acceso a datos
-  local/        Cuentas, datos ficticios y sustituto de Firebase
+  local/        Cuentas, datos de ejemplo y sustituto de Firebase
   pdf/          Generadores de fichas, actas, informes y oficios
   utils/        Cálculos, fechas y lectura de archivos
 functions/      Función que guarda evidencias
@@ -133,6 +133,6 @@ docs/           Capturas y documentos de muestra
 
 ## Autoría
 
-Desarrollado por Ricardo Alejandro Viera Suarez.
+Desarrollado por Ricardo Alejandro Viera Suarez para el AGEBATP de la UGEL 03.
 
 Los PDF usan un subconjunto de las fuentes Liberation, con licencia [SIL Open Font License](licencias/liberation-fonts.txt).

@@ -1,6 +1,6 @@
 /* CREA Y EMPRENDE: jurados y credenciales
-   Usuario: cyecat{a|b|c}.g{grupo}.j{número}@ugel-sanaurelio.example
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Usuario: cyecat{a|b|c}.g{grupo}.j{número}@ugel03.example
+   Datos de ejemplo. */
 
 import { CYE_CONFIG } from './creaEmprendeConfig';
 
@@ -43,8 +43,8 @@ const JURADOS_CYE = [
   jurado('C', 1, 3, 'Huerta Faro', 'Fabián Ulises', '99000115', 'Directora', 'Institución de ejemplo')
 ];
 
-const PATRON_CREDENCIAL_CYE = /^(?:cye\.?)?cat([abc])\.?g(\d+)\.?j(\d+)@ugel-sanaurelio\.example$/i;
-const PATRON_CREDENCIAL_CYE_LEGACY = /^grupo(\d+)jurado(\d+)@ugel-sanaurelio\.example$/i;
+const PATRON_CREDENCIAL_CYE = /^(?:cye\.?)?cat([abc])\.?g(\d+)\.?j(\d+)@ugel03\.example$/i;
+const PATRON_CREDENCIAL_CYE_LEGACY = /^grupo(\d+)jurado(\d+)@ugel03\.example$/i;
 
 export function esCorreoJuradoCYE(correo) {
   const c = String(correo || '').trim().toLowerCase();

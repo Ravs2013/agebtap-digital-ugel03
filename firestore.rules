@@ -213,7 +213,7 @@ service cloud.firestore {
     }
 
     // ═══════════════════════════════════════════════════════════════
-    // Módulo Crea y Emprende 2026 (Etapa UGEL San Aurelio)
+    // Módulo Crea y Emprende 2026 (Etapa UGEL 03)
     // Solo la comisión y los jurados leen: los usuarios públicos no ven datos de estudiantes.
     // Con el panel de firmas sellado, un no administrador ya no altera un puntaje.
     // ═══════════════════════════════════════════════════════════════
@@ -292,7 +292,7 @@ service cloud.firestore {
     }
 
     // ═══════════════════════════════════════════════════════════════
-    // Módulo COPAE 2026 — Precongreso UGEL San Aurelio «Mi voz, mi propuesta»
+    // Módulo COPAE 2026 — Precongreso UGEL 03 «Mi voz, mi propuesta»
     // ═══════════════════════════════════════════════════════════════
     match /copaeParticipantes/{id} {
       allow read: if isStaff() || isJurado();

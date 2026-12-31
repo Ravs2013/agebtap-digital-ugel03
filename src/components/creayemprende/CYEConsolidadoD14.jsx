@@ -11,7 +11,7 @@ import { firmantesOrdenadosCYE } from '../../utils/creaEmprendeFirmas';
 import { obtenerMembreteCYE } from '../../pdf/membreteCreaEmprende';
 import { generarD14PDF } from '../../pdf/generarDocumentosCYEPDF';
 
-const FONDO_PUESTO = { 1: '#FEF9C3', 2: '#F1F5F9', 3: '#FFEDD5' };
+const FONDO_PUESTO = { 1: '#FEF9C3', 2: '#F2F2F2', 3: '#FFEDD5' };
 
 /** Anexo D14 — Formato consolidado de evaluación de la categoría. */
 export default function CYEConsolidadoD14({ categoria, participantes = [], evaluaciones = [], consolidado, panel, usuario, esStaff, esAdmin, onAbrirPanel, onToast }) {
@@ -188,7 +188,7 @@ export default function CYEConsolidadoD14({ categoria, participantes = [], evalu
                   {td(<>
                     <span style={{ fontWeight: 700, color: C.navy2 }}>{f.tituloProyecto}</span>
                     {f.noSePresento && <span style={{ ...S.chip('#FEF2F2', C.red, '#FECACA'), marginLeft: 6 }}>No se presentó</span>}
-                    {f.dirimido && <span style={{ ...S.chip('#EFF6FF', '#1E40AF', '#BFDBFE'), marginLeft: 6 }}>Dirimido</span>}
+                    {f.dirimido && <span style={{ ...S.chip('#F4F4F4', '#4A4A4A', '#D4D4D4'), marginLeft: 6 }}>Dirimido</span>}
                   </>)}
                   {td(f.institucion, { fontSize: 11.5 })}
                   {SLOTS_JURADO.map(s => <td key={s} style={{ ...S.td, textAlign: 'center', fontFamily: FUENTES.mono }}>{f[`jurado${s}`] ?? '—'}</td>)}

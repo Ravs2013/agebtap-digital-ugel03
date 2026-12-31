@@ -66,7 +66,7 @@ export function ModalCambioAnexo({ participante, evaluacionesProyecto = [], usua
         key={o.clave}
         style={{
           display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 12px', marginBottom: 6, borderRadius: 8,
-          border: `1.5px solid ${activa ? C.navy3 : C.border}`, background: activa ? '#EFF6FF' : C.white,
+          border: `1.5px solid ${activa ? C.navy3 : C.border}`, background: activa ? '#F4F4F4' : C.white,
           cursor: vigente ? 'default' : 'pointer', opacity: vigente ? 0.75 : 1
         }}
       >

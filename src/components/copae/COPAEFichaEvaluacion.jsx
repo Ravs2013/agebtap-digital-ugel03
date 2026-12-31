@@ -7,7 +7,7 @@ import { saveCOPAEEvaluacion, deleteCOPAEEvaluacion } from '../../firebase/dbCOP
 import { generarFichaIndividualCOPAEPDF } from '../../pdf/generarFichaCOPAEPDF';
 
 /**
- * INSTRUMENTO DE EVALUACIÓN OFICIAL — PRECONGRESO DE COPAE – UGEL San Aurelio
+ * INSTRUMENTO DE EVALUACIÓN OFICIAL — PRECONGRESO DE COPAE – UGEL 03
  * «Mi voz, mi propuesta»
  */
 export default function COPAEFichaEvaluacion({
@@ -158,7 +158,7 @@ export default function COPAEFichaEvaluacion({
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: 12,
-        border: '1px solid #E2E8F0',
+        border: '1px solid #E4E4E4',
         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
         overflow: 'hidden'
       }}
@@ -167,14 +167,14 @@ export default function COPAEFichaEvaluacion({
       <div
         style={{
           padding: '14px 20px',
-          backgroundColor: '#1E3A8A',
+          backgroundColor: '#3C3C3C',
           color: '#FFFFFF',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 12,
-          borderBottom: '3px solid #F59E0B'
+          borderBottom: '3px solid #DC0413'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -203,7 +203,7 @@ export default function COPAEFichaEvaluacion({
               {ceba.nombre}
             </h2>
             <div style={{ fontSize: 12, opacity: 0.85 }}>
-              {ceba.codigoModular ? `Cód. Modular: ${ceba.codigoModular}` : 'CEBA Participante'} · Precongreso COPAE UGEL San Aurelio
+              {ceba.codigoModular ? `Cód. Modular: ${ceba.codigoModular}` : 'CEBA Participante'} · Precongreso COPAE UGEL 03
             </div>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function COPAEFichaEvaluacion({
                     fontWeight: 700,
                     cursor: 'pointer',
                     backgroundColor: numeroJurado === slot ? '#FFFFFF' : 'transparent',
-                    color: numeroJurado === slot ? '#1E3A8A' : '#FFFFFF',
+                    color: numeroJurado === slot ? '#3C3C3C' : '#FFFFFF',
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -277,19 +277,19 @@ export default function COPAEFichaEvaluacion({
             textAlign: 'center',
             marginBottom: 20,
             paddingBottom: 16,
-            borderBottom: '2px solid #E2E8F0'
+            borderBottom: '2px solid #E4E4E4'
           }}
         >
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#64748B', letterSpacing: 1 }}>
-            UGEL San Aurelio · DRE San Aurelio · ÁREA DE GESTIÓN DE LA EDUCACIÓN BÁSICA ALTERNATIVA Y TÉCNICO-PRODUCTIVA
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#6B6B6B', letterSpacing: 1 }}>
+            UGEL 03 · DRELM · ÁREA DE GESTIÓN DE LA EDUCACIÓN BÁSICA ALTERNATIVA Y TÉCNICO-PRODUCTIVA
           </div>
-          <h1 style={{ margin: '6px 0 2px 0', fontSize: 19, fontWeight: 800, color: '#1E3A8A' }}>
+          <h1 style={{ margin: '6px 0 2px 0', fontSize: 19, fontWeight: 800, color: '#3C3C3C' }}>
             INSTRUMENTO DE EVALUACIÓN
           </h1>
-          <h3 style={{ margin: '0 0 4px 0', fontSize: 15, fontWeight: 700, color: '#0F172A' }}>
-            PRECONGRESO DE COPAE – UGEL San Aurelio
+          <h3 style={{ margin: '0 0 4px 0', fontSize: 15, fontWeight: 700, color: '#1A1A1A' }}>
+            PRECONGRESO DE COPAE – UGEL 03
           </h3>
-          <div style={{ fontStyle: 'italic', fontSize: 14, color: '#D97706', fontWeight: 600 }}>
+          <div style={{ fontStyle: 'italic', fontSize: 14, color: '#B00310', fontWeight: 600 }}>
             «Mi voz, mi propuesta»
           </div>
         </div>
@@ -301,23 +301,23 @@ export default function COPAEFichaEvaluacion({
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: 14,
             marginBottom: 24,
-            backgroundColor: '#F8FAFC',
+            backgroundColor: '#FAFAFA',
             padding: 16,
             borderRadius: 8,
-            border: '1px solid #CBD5E1'
+            border: '1px solid #CFCFCF'
           }}
         >
           <div>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#475569', marginBottom: 2 }}>
+            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#525252', marginBottom: 2 }}>
               INSTITUCIÓN EDUCATIVA (CEBA):
             </label>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A' }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: '#1A1A1A' }}>
               {ceba.nombre}
             </div>
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#475569', marginBottom: 2 }}>
+            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#525252', marginBottom: 2 }}>
               FECHA DE EVALUACIÓN:
             </label>
             <input
@@ -327,20 +327,20 @@ export default function COPAEFichaEvaluacion({
               style={{
                 padding: '6px 10px',
                 borderRadius: 6,
-                border: '1px solid #CBD5E1',
+                border: '1px solid #CFCFCF',
                 fontSize: 13,
                 fontWeight: 600,
-                color: '#334155',
+                color: '#404040',
                 width: 160
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#475569', marginBottom: 2 }}>
+            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#525252', marginBottom: 2 }}>
               JURADO EVALUADOR ASIGNADO:
             </label>
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#1E3A8A' }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#3C3C3C' }}>
               Jurado Evaluador N.° {numeroJurado}
               {firmante?.nombreCompleto && ` — ${firmante.nombreCompleto}`}
             </div>
@@ -357,10 +357,10 @@ export default function COPAEFichaEvaluacion({
               marginBottom: 12
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#1E3A8A' }}>
+            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#3C3C3C' }}>
               I. CRITERIOS DE EVALUACIÓN
             </h3>
-            <span style={{ fontSize: 12, color: '#64748B', fontStyle: 'italic' }}>
+            <span style={{ fontSize: 12, color: '#6B6B6B', fontStyle: 'italic' }}>
               Escala de valoración: 4 = Destacado | 3 = Logrado | 2 = En proceso | 1 = Inicio (Máx. 20 pts)
             </span>
           </div>
@@ -375,10 +375,10 @@ export default function COPAEFichaEvaluacion({
                   key={criterio.id}
                   style={{
                     backgroundColor: valorSeleccionado > 0 ? '#FFFFFF' : '#FAFAFA',
-                    border: `1.5px solid ${valorSeleccionado > 0 ? '#93C5FD' : '#E2E8F0'}`,
+                    border: `1.5px solid ${valorSeleccionado > 0 ? '#BDBDBD' : '#E4E4E4'}`,
                     borderRadius: 10,
                     padding: 14,
-                    boxShadow: valorSeleccionado > 0 ? '0 2px 6px rgba(59, 130, 246, 0.08)' : 'none'
+                    boxShadow: valorSeleccionado > 0 ? '0 2px 6px rgba(133, 133, 133, 0.08)' : 'none'
                   }}
                 >
                   <div
@@ -395,7 +395,7 @@ export default function COPAEFichaEvaluacion({
                           width: 26,
                           height: 26,
                           borderRadius: '50%',
-                          backgroundColor: valorSeleccionado > 0 ? '#1E3A8A' : '#64748B',
+                          backgroundColor: valorSeleccionado > 0 ? '#3C3C3C' : '#6B6B6B',
                           color: '#FFFFFF',
                           display: 'flex',
                           alignItems: 'center',
@@ -406,12 +406,12 @@ export default function COPAEFichaEvaluacion({
                       >
                         {criterio.numero}
                       </span>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: '#0F172A' }}>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: '#1A1A1A' }}>
                         {criterio.nombre}
                       </span>
                     </div>
 
-                    <div style={{ fontSize: 13, fontWeight: 700, color: valorSeleccionado > 0 ? '#1D4ED8' : '#94A3B8' }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: valorSeleccionado > 0 ? '#4A4A4A' : '#8F8F8F' }}>
                       {valorSeleccionado > 0 ? `${valorSeleccionado} pts` : 'Pendiente'}
                     </div>
                   </div>
@@ -436,7 +436,7 @@ export default function COPAEFichaEvaluacion({
                             textAlign: 'left',
                             padding: '10px 12px',
                             borderRadius: 8,
-                            border: `2px solid ${activo ? nivel.color : '#E2E8F0'}`,
+                            border: `2px solid ${activo ? nivel.color : '#E4E4E4'}`,
                             backgroundColor: activo ? nivel.bg : '#FFFFFF',
                             cursor: 'pointer',
                             display: 'flex',
@@ -447,14 +447,14 @@ export default function COPAEFichaEvaluacion({
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <span style={{ fontSize: 12, fontWeight: 700, color: activo ? nivel.color : '#334155' }}>
+                            <span style={{ fontSize: 12, fontWeight: 700, color: activo ? nivel.color : '#404040' }}>
                               {nivel.etiqueta}
                             </span>
                             {activo && (
                               <Icon name="check" size={14} color={nivel.color} />
                             )}
                           </div>
-                          <p style={{ margin: 0, fontSize: 11, color: '#475569', lineHeight: 1.35 }}>
+                          <p style={{ margin: 0, fontSize: 11, color: '#525252', lineHeight: 1.35 }}>
                             {criterio.descriptores[nivel.valor]}
                           </p>
                         </button>
@@ -470,8 +470,8 @@ export default function COPAEFichaEvaluacion({
         {/* Resumen de Puntaje Final */}
         <div
           style={{
-            backgroundColor: '#EFF6FF',
-            border: '2px solid #3B82F6',
+            backgroundColor: '#F4F4F4',
+            border: '2px solid #858585',
             borderRadius: 10,
             padding: '16px 20px',
             display: 'flex',
@@ -481,12 +481,12 @@ export default function COPAEFichaEvaluacion({
           }}
         >
           <div>
-            <div style={{ fontSize: 12, color: '#1E40AF', fontWeight: 600 }}>
+            <div style={{ fontSize: 12, color: '#4A4A4A', fontWeight: 600 }}>
               VALORACIÓN ACUMULADA — JURADO N.° {numeroJurado}
             </div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#1E3A8A' }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#3C3C3C' }}>
               Puntaje final del estudiante:{' '}
-              <span style={{ fontSize: 24, color: esNsp ? '#DC2626' : '#2563EB' }}>
+              <span style={{ fontSize: 24, color: esNsp ? '#DC2626' : '#585858' }}>
                 {puntajeTotal}
               </span>{' '}
               / {COPAE_CONFIG.puntajeMaximoPorJurado} puntos
@@ -517,7 +517,7 @@ export default function COPAEFichaEvaluacion({
 
         {/* Observaciones del Jurado */}
         <div style={{ marginBottom: 24 }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#334155', marginBottom: 6 }}>
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#404040', marginBottom: 6 }}>
             Observaciones del Jurado (opcional):
           </label>
           <textarea
@@ -529,7 +529,7 @@ export default function COPAEFichaEvaluacion({
               width: '100%',
               padding: '10px 14px',
               borderRadius: 8,
-              border: '1px solid #CBD5E1',
+              border: '1px solid #CFCFCF',
               fontSize: 13,
               fontFamily: 'inherit',
               resize: 'vertical'
@@ -540,8 +540,8 @@ export default function COPAEFichaEvaluacion({
         {/* Bloque de Firma Resuelta */}
         <div
           style={{
-            backgroundColor: '#F8FAFC',
-            border: '1px solid #E2E8F0',
+            backgroundColor: '#FAFAFA',
+            border: '1px solid #E4E4E4',
             borderRadius: 10,
             padding: 16,
             marginBottom: 24,
@@ -552,13 +552,13 @@ export default function COPAEFichaEvaluacion({
           }}
         >
           <div>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: '#6B6B6B', textTransform: 'uppercase' }}>
               Suscripción oficial del jurado
             </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A', marginTop: 2 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: '#1A1A1A', marginTop: 2 }}>
               {firmante?.nombreCompleto || `Jurado Evaluador N.° ${numeroJurado}`}
             </div>
-            <div style={{ fontSize: 12, color: '#64748B' }}>
+            <div style={{ fontSize: 12, color: '#6B6B6B' }}>
               {firmante?.dni ? `DNI N.° ${firmante.dni}` : 'DNI pendiente'} · {firmante?.cargo || 'Jurado Evaluador'}
             </div>
           </div>
@@ -592,7 +592,7 @@ export default function COPAEFichaEvaluacion({
             justifyContent: 'space-between',
             gap: 12,
             paddingTop: 16,
-            borderTop: '1px solid #E2E8F0'
+            borderTop: '1px solid #E4E4E4'
           }}
         >
           <div style={{ display: 'flex', gap: 10 }}>
@@ -619,9 +619,9 @@ export default function COPAEFichaEvaluacion({
               style={{
                 padding: '8px 14px',
                 borderRadius: 6,
-                border: '1px solid #E2E8F0',
+                border: '1px solid #E4E4E4',
                 backgroundColor: '#FFFFFF',
-                color: '#64748B',
+                color: '#6B6B6B',
                 fontSize: 12,
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -638,9 +638,9 @@ export default function COPAEFichaEvaluacion({
               style={{
                 padding: '9px 18px',
                 borderRadius: 8,
-                border: '1px solid #CBD5E1',
+                border: '1px solid #CFCFCF',
                 backgroundColor: '#FFFFFF',
-                color: '#334155',
+                color: '#404040',
                 fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -657,7 +657,7 @@ export default function COPAEFichaEvaluacion({
                 padding: '9px 24px',
                 borderRadius: 8,
                 border: 'none',
-                backgroundColor: '#1E3A8A',
+                backgroundColor: '#3C3C3C',
                 color: '#FFFFFF',
                 fontSize: 13,
                 fontWeight: 700,

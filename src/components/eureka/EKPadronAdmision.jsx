@@ -233,7 +233,7 @@ export default function EKPadronAdmision({ participantes = [], evaluaciones = []
                   <span style={S.chip(C.g100, C.g700, C.g300)}>{getArea(p.areaId)?.nombre || p.areaId}</span>
                   <ChipsAnexo participante={p} />
                   {p.noSePresento && <span style={S.chip('#FEF2F2', C.red, '#FECACA')}>No se presentó</span>}
-                  {fichas.length > 0 && <span style={S.chip('#EFF6FF', '#1E40AF', '#BFDBFE')}>{fichas.length} ficha(s)</span>}
+                  {fichas.length > 0 && <span style={S.chip('#F4F4F4', '#4A4A4A', '#D4D4D4')}>{fichas.length} ficha(s)</span>}
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: C.navy2 }}>
                   {p.institucion?.nombre} <span style={{ fontWeight: 400, color: C.g500, fontSize: 12 }}>({p.institucion?.codigoModular || 'sin código modular'})</span>
@@ -303,7 +303,7 @@ export default function EKPadronAdmision({ participantes = [], evaluaciones = []
             <div style={{ fontSize: 16, fontWeight: 800, color: C.navy2, marginBottom: 4 }}>Decisión de admisión</div>
             <div style={{ fontSize: 12.5, color: C.g700, marginBottom: 12 }}>{decision.proyecto.institucion?.nombre} — {decision.proyecto.tituloProyecto}</div>
             {OPCIONES_ADMISION.map(o => (
-              <label key={o.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 10px', border: `1px solid ${decision.opcion === o.id ? C.navy3 : C.border}`, borderRadius: 6, marginBottom: 6, cursor: 'pointer', background: decision.opcion === o.id ? '#EFF6FF' : C.white }}>
+              <label key={o.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 10px', border: `1px solid ${decision.opcion === o.id ? C.navy3 : C.border}`, borderRadius: 6, marginBottom: 6, cursor: 'pointer', background: decision.opcion === o.id ? '#F4F4F4' : C.white }}>
                 <input type="radio" checked={decision.opcion === o.id} onChange={() => setDecision(d => ({ ...d, opcion: o.id }))} style={{ marginTop: 3, accentColor: C.navy3 }} />
                 <span><strong style={{ fontSize: 13, color: C.navy2 }}>{o.etiqueta}</strong><div style={{ fontSize: 11.5, color: C.g500 }}>{o.detalle}</div></span>
               </label>

@@ -14,7 +14,7 @@ const VISUAL = {
   acuerdo: { etiqueta: 'Acuerdo', fondo: '#F0FDF4', texto: '#15803D', borde: '#BBF7D0' },
   revisar: { etiqueta: 'Revisar', fondo: '#FFFBEB', texto: '#B45309', borde: '#FDE68A' },
   discrepancia: { etiqueta: 'Discrepancia', fondo: '#FEF2F2', texto: '#B91C1C', borde: '#FECACA' },
-  sin_datos: { etiqueta: 'Sin datos', fondo: '#F8FAFC', texto: '#64748B', borde: '#E2E8F0' }
+  sin_datos: { etiqueta: 'Sin datos', fondo: '#FAFAFA', texto: '#6B6B6B', borde: '#E4E4E4' }
 };
 const VACIO = { D10: {}, D11: {}, D12: {} };
 const completo = (r, p = {}) => r.criterios.every(c => Number(p[c.id]) >= 1);
@@ -122,7 +122,7 @@ function FichaJurado({ participantes = [], fichas = [], config, usuario, categor
           soloLectura={enviada}
         />
       ))}
-      <div style={{ position: 'sticky', bottom: 0, background: C.white, borderTop: `2px solid ${C.border}`, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', boxShadow: '0 -4px 16px rgba(15,23,42,0.10)', borderRadius: '8px 8px 0 0' }}>
+      <div style={{ position: 'sticky', bottom: 0, background: C.white, borderTop: `2px solid ${C.border}`, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', boxShadow: '0 -4px 16px rgba(26, 26, 26,0.10)', borderRadius: '8px 8px 0 0' }}>
         <div>
           <div style={{ fontSize: 10, fontWeight: 800, color: C.g500 }}>PUNTAJE DE CALIBRACIÓN</div>
           <div style={{ fontFamily: FUENTES.mono, fontSize: 20, fontWeight: 800, color: C.g900 }}>{calculo.puntajeTotal}<span style={{ fontSize: 12, color: C.g500 }}> / {calculo.maximoTotal}</span></div>

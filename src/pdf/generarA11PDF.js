@@ -2,7 +2,7 @@
    GENERADOR PDF — D3 ANEXO A11 ACTA DE RESULTADOS JUEGOS FLORALES JFEN 2026
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { M, CONTENT_W, aplicarFuentesArial, drawChrome } from './membrete';
 import { mesEnLetras } from '../utils/juegosFloralesHelpers';
@@ -18,7 +18,7 @@ function dibujarUnicaActaA11(doc, acta, bannerDataURL) {
   // 2. Título Oficial
   doc.setFont('Arial', 'bold');
   doc.setFontSize(12);
-  doc.setTextColor(18, 34, 64);
+  doc.setTextColor(60, 60, 60);
   doc.text('ANEXO A11 — ACTA DE RESULTADOS', M.pageW / 2, y, { align: 'center' });
   y += 5;
 
@@ -44,7 +44,7 @@ function dibujarUnicaActaA11(doc, acta, bannerDataURL) {
   // 3. Párrafo Normativo Oficial
   doc.setFont('Arial', 'normal');
   doc.setFontSize(9.5);
-  doc.setTextColor(30, 41, 59);
+  doc.setTextColor(43, 43, 43);
 
   const parrafo = `En la región de ${region}, provincia de ${provincia}, distrito de ${distrito}, con fecha ${dia} de ${mesNombre} de ${anio}, a las ${hora} horas, durante el proceso de evaluación de los Juegos Florales Escolares Nacionales de la etapa ${etapa}, de la categoría ${cat}, de la disciplina ${disc} el Jurado Calificador, conformado por las siguientes personalidades:`;
 
@@ -81,8 +81,8 @@ function dibujarUnicaActaA11(doc, acta, bannerDataURL) {
     const row = [
       r.ordenMerito || `${r.puesto}.°`,
       r.institucion || '—',
-      r.ugel || 'UGEL San Aurelio',
-      r.dre || 'DRE SAN AURELIO',
+      r.ugel || 'UGEL 03',
+      r.dre || 'DRE LIMA METROPOLITANA',
       r.nombreTrabajo || 'Sin título registrado'
     ];
     if (inclPuntaje) {
@@ -112,7 +112,7 @@ function dibujarUnicaActaA11(doc, acta, bannerDataURL) {
     tableWidth: CONTENT_W,
     theme: 'grid',
     head: [headCols],
-    headStyles: { fillColor: [27, 58, 92], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.5, halign: 'center' },
+    headStyles: { fillColor: [74, 74, 74], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.5, halign: 'center' },
     styles: { font: 'Arial', fontSize: 8.5, cellPadding: 3, overflow: 'linebreak' },
     columnStyles: colWidths,
     body: tableBody
@@ -130,7 +130,7 @@ function dibujarUnicaActaA11(doc, acta, bannerDataURL) {
   // 6. Bloque de 3 Firmas al pie
   doc.setFont('Arial', 'bold');
   doc.setFontSize(8.5);
-  doc.setTextColor(18, 34, 64);
+  doc.setTextColor(60, 60, 60);
   doc.text('FIRMAS DEL JURADO CALIFICADOR', M.left, y);
   y += 6;
 
@@ -180,7 +180,7 @@ function aplicarPiePaginaA11(doc) {
     doc.setFontSize(7);
     doc.setTextColor(100, 100, 100);
     doc.text(
-      `Bases Específicas JFEN 2026 — RVM N.° 106-2026-MINEDU — Etapa UGEL, Comunicado 01 — UGEL San Aurelio`,
+      `Bases Específicas JFEN 2026 — RVM N.° 106-2026-MINEDU — Etapa UGEL, Comunicado 01 — UGEL 03`,
       M.pageW / 2,
       288,
       { align: 'center' }

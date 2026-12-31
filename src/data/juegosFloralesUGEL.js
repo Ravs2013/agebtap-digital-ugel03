@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    JUEGOS FLORALES ESCOLARES NACIONALES 2026 — ETAPA UGEL
-   Programación oficial UGEL San Aurelio
+   Programación oficial UGEL 03
    Fuente: COMUNICADO 01 — Etapa UGEL — Juegos Florales Escolares 2026
            Comisión Organizadora, 10 de agosto de 2026
    Bases:  RVM N.° 106-2026-MINEDU
@@ -23,7 +23,7 @@ const SEDES_UGEL = {
   },
   ugel: {
     id: "ugel",
-    nombre: "UGEL San Aurelio",
+    nombre: "UGEL 03",
     tipo: "no_presencial"
   }
 };
@@ -34,8 +34,8 @@ const EVENTO_UGEL = {
   anio: 2026,
   nombre: "Juegos Florales Escolares Nacionales 2026",
   ejeTematico: "Sentir, pensar y crear para convivir",
-  dre: "DRE SAN AURELIO",
-  ugel: "UGEL San Aurelio",
+  dre: "DRE LIMA METROPOLITANA",
+  ugel: "UGEL 03",
   region: "Lima",
   provincia: "Lima",
   baseLegal: "RVM N.° 106-2026-MINEDU",
@@ -47,7 +47,7 @@ const EVENTO_UGEL = {
 };
 
 /**
- * DISCIPLINAS HABILITADAS EN LA ETAPA UGEL San Aurelio
+ * DISCIPLINAS HABILITADAS EN LA ETAPA UGEL 03
  * `categorias` es la lista CERRADA de categorías que compiten en esta etapa.
  * El módulo NO debe ofrecer ninguna disciplina ni categoría fuera de esta tabla.
  */
@@ -133,7 +133,7 @@ export const DISCIPLINAS_UGEL = [
     disciplinaId: "pintura",
     label: "PINTURA",
     modalidad: "no_presencial",
-    // Conforme al numeral 9.3.2 de las bases y a los 10 participantes inscritos en SICE, la categoría D en pintura está habilitada en la etapa UGEL San Aurelio.
+    // Conforme al numeral 9.3.2 de las bases y a los 10 participantes inscritos en SICE, la categoría D en pintura está habilitada en la etapa UGEL 03.
     categorias: ["D", "E", "F", "G", "H"],
     fecha: "2026-08-12",
     fechaTexto: "12 de agosto de 2026",
@@ -275,7 +275,7 @@ export function getContextoEvaluacion(disciplinaId) {
   };
 }
 
-/** Todas las combinaciones disciplina + categoría de la etapa UGEL San Aurelio */
+/** Todas las combinaciones disciplina + categoría de la etapa UGEL 03 */
 export function getCombinacionesUGEL() {
   return DISCIPLINAS_UGEL.flatMap(d =>
     d.categorias.map(cat => ({

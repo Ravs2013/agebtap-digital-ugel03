@@ -119,7 +119,7 @@ export default function EKProgramacionTab({
 
         {!EUREKA_CONFIG.sede && (
           <div style={{ ...aviso('alerta'), marginTop: 14 }}>
-            La sede de la etapa UGEL San Aurelio está pendiente de confirmación por la comisión organizadora.
+            La sede de la etapa UGEL 03 está pendiente de confirmación por la comisión organizadora.
             Ese dato se imprime en el encabezado del Anexo E19 y en el texto legal del Anexo E20; hasta
             confirmarlo, el distrito configurado por defecto es {EUREKA_CONFIG.distrito}. Se ajusta en
             frontend/src/data/eurekaConfigUGEL.js.

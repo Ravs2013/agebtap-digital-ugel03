@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { M, CONTENT_W, BODY_BOTTOM, BODY_TOP_PAGE1, BODY_TOP_OTHER, aplicarFuentesArial, drawChrome, drawAnio, drawSignatureBlock } from './membrete';
 import { ANTECEDENTES_2026, ANALISIS_BOILERPLATE_2026 } from '../data/antecedentes2026';
@@ -111,7 +111,7 @@ export function generarInformePDF(informeData, bannerDataURL, qrDataURL, chartIm
   // 1. Título del Informe
   doc.setFont("Arial", "bold");
   doc.setFontSize(12);
-  const titleText = `INFORME N.° ${informeData.numero || '____'}-2026-UGEL-SA/AGEBATP`;
+  const titleText = `INFORME N.° ${informeData.numero || '____'}-2026-MINEDU/VMGI-DRELM-UGEL03/DIR-AGEBATP`;
   const titleLines = doc.splitTextToSize(titleText, CONTENT_W);
   doc.text(titleLines, M.pageW / 2, y, { align: 'center' });
   y += (titleLines.length * 5) + 3;
@@ -151,7 +151,7 @@ export function generarInformePDF(informeData, bannerDataURL, qrDataURL, chartIm
   drawHeaderField("De", informeData.remitente?.nombre || 'ESPECIALISTA AGEBATP', informeData.remitente?.cargo || 'Especialista de Educación Básica Alternativa');
   drawHeaderField("Asunto", null, null, informeData.asunto || 'Informe de Monitoreo Pedagógico');
   drawHeaderField("Referencia", null, null, informeData.referencia || 'Plan de Trabajo AGEBATP 2026');
-  drawHeaderField("Fecha", null, null, informeData.fecha || 'San Aurelio, 24 de junio de 2026');
+  drawHeaderField("Fecha", null, null, informeData.fecha || 'Lima, 24 de junio de 2026');
 
   // Divider line
   if (y > pageBottomLimit - 5) {
@@ -305,13 +305,13 @@ export function generarInformePDF(informeData, bannerDataURL, qrDataURL, chartIm
       y = startYOther;
     }
     
-    doc.setTextColor(5, 99, 193);
+    doc.setTextColor(220, 4, 19);
     doc.setFont("Arial", "bold");
     doc.textWithLink(informeData.linkEvidencias.texto || "Evidencias de Monitoreo", LM + 22.5, y, { url: informeData.linkEvidencias.url });
     
     // Underline evidence link
     const linkW = doc.getTextWidth(informeData.linkEvidencias.texto || "Evidencias de Monitoreo");
-    doc.setDrawColor(5, 99, 193);
+    doc.setDrawColor(220, 4, 19);
     doc.setLineWidth(0.12);
     doc.line(LM + 22.5, y + 0.5, LM + 22.5 + linkW, y + 0.5);
 
@@ -416,7 +416,7 @@ export function generarInformePDF(informeData, bannerDataURL, qrDataURL, chartIm
 
     doc.setFont("Arial", "italic");
     doc.setFontSize(9);
-    doc.text("Documento firmado digitalmente", M.pageW / 2, y, { align: "center" });
+    doc.text("Espacio para la firma digital", M.pageW / 2, y, { align: "center" });
     y += 2; // 2 mm space
 
     // Line of dots
@@ -445,7 +445,7 @@ export function generarInformePDF(informeData, bannerDataURL, qrDataURL, chartIm
 
     doc.setFont("Arial", "italic");
     doc.setFontSize(9);
-    doc.text("Documento firmado digitalmente", M.pageW / 2, y, { align: "center" });
+    doc.text("Espacio para la firma digital", M.pageW / 2, y, { align: "center" });
     y += 2; // 2 mm space
 
     // Line of dots

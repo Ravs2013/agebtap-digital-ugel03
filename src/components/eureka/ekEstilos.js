@@ -12,30 +12,30 @@ export { C, CE };
 export const S = {
   tarjeta: {
     background: '#FFFFFF',
-    border: '1px solid #D6DCE8',
+    border: '1px solid #DADADA',
     borderRadius: 8,
-    boxShadow: '0 2px 8px rgba(15,23,42,0.06)',
+    boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)',
     transition: 'all 0.2s ease'
   },
 
   seccion: {
     background: '#FFFFFF',
-    border: '1px solid #D6DCE8',
+    border: '1px solid #DADADA',
     borderRadius: 8,
     padding: '20px 22px',
     marginBottom: 20,
-    boxShadow: '0 1px 4px rgba(15,23,42,0.04)'
+    boxShadow: '0 1px 4px rgba(26, 26, 26,0.04)'
   },
 
   tituloSeccion: {
     fontSize: 14,
     fontWeight: 800,
-    color: '#122240',
+    color: '#3C3C3C',
     textTransform: 'uppercase',
     letterSpacing: 0.6,
     marginBottom: 14,
     paddingBottom: 10,
-    borderBottom: '2px solid #E2E8F0',
+    borderBottom: '2px solid #E4E4E4',
     display: 'flex',
     alignItems: 'center',
     gap: 8
@@ -45,7 +45,7 @@ export const S = {
     display: 'block',
     fontSize: 11,
     fontWeight: 700,
-    color: '#64748B',
+    color: '#6B6B6B',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 5
@@ -56,9 +56,9 @@ export const S = {
     padding: '9px 12px',
     fontSize: 13,
     fontWeight: 600,
-    color: '#122240',
+    color: '#3C3C3C',
     background: '#FFFFFF',
-    border: '1px solid #D6DCE8',
+    border: '1px solid #DADADA',
     borderRadius: 6,
     outline: 'none',
     boxSizing: 'border-box',
@@ -71,9 +71,9 @@ export const S = {
     padding: '10px 12px',
     fontSize: 13,
     lineHeight: 1.5,
-    color: '#1E293B',
+    color: '#2B2B2B',
     background: '#FFFFFF',
-    border: '1px solid #D6DCE8',
+    border: '1px solid #DADADA',
     borderRadius: 6,
     outline: 'none',
     boxSizing: 'border-box',
@@ -86,11 +86,11 @@ export const S = {
     width: '100%',
     borderCollapse: 'collapse',
     fontSize: 12,
-    border: '1px solid #D6DCE8'
+    border: '1px solid #DADADA'
   },
 
   th: {
-    background: '#1B3A5C', // Navy profundo idéntico a Juegos Florales (Imagen 2)
+    background: '#4A4A4A', // Navy profundo idéntico a Juegos Florales (Imagen 2)
     color: '#FFFFFF',
     fontSize: 12,
     fontWeight: 700,
@@ -98,14 +98,14 @@ export const S = {
     letterSpacing: 0.4,
     padding: '10px 12px',
     textAlign: 'left',
-    border: '1px solid #D6DCE8'
+    border: '1px solid #DADADA'
   },
 
   td: {
     padding: '10px 12px',
-    border: '1px solid #D6DCE8',
+    border: '1px solid #DADADA',
     verticalAlign: 'middle',
-    color: '#1E293B',
+    color: '#2B2B2B',
     fontSize: 12.5,
     lineHeight: 1.45
   },
@@ -143,27 +143,27 @@ export function btn(tipo = 'primario', extra = {}) {
     border: 'none'
   };
   const variantes = {
-    primario: { background: '#1B3A5C', color: '#FFFFFF', border: 'none', boxShadow: '0 2px 4px rgba(27,58,92,0.15)' },
-    secundario: { background: '#FFFFFF', color: '#122240', border: '1px solid #D6DCE8' },
-    institucional: { background: '#1E4D7B', color: '#FFFFFF', border: 'none' },
+    primario: { background: '#4A4A4A', color: '#FFFFFF', border: 'none', boxShadow: '0 2px 4px rgba(74, 74, 74,0.15)' },
+    secundario: { background: '#FFFFFF', color: '#3C3C3C', border: '1px solid #DADADA' },
+    institucional: { background: '#585858', color: '#FFFFFF', border: 'none' },
     exito: { background: '#15803D', color: '#FFFFFF', border: 'none', boxShadow: '0 2px 4px rgba(21,128,61,0.2)' },
-    dorado: { background: '#CA8A04', color: '#FFFFFF', border: 'none', boxShadow: '0 2px 4px rgba(202,138,4,0.2)' },
+    dorado: { background: '#DC0413', color: '#FFFFFF', border: 'none', boxShadow: '0 2px 4px rgba(220, 4, 19,0.2)' },
     real: {
-      background: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)',
+      background: 'linear-gradient(135deg, #3C3C3C 0%, #4A4A4A 100%)',
       color: '#FFFFFF',
-      border: '1px solid #3B82F6',
-      boxShadow: '0 2px 6px rgba(29, 78, 216, 0.25)'
+      border: '1px solid #858585',
+      boxShadow: '0 2px 6px rgba(74, 74, 74, 0.25)'
     },
     indigo: {
-      background: 'linear-gradient(135deg, #4338CA 0%, #3730A3 100%)',
+      background: 'linear-gradient(135deg, #585858 0%, #3C3C3C 100%)',
       color: '#FFFFFF',
-      border: '1px solid #6366F1',
-      boxShadow: '0 2px 6px rgba(67, 56, 202, 0.25)'
+      border: '1px solid #717171',
+      boxShadow: '0 2px 6px rgba(88, 88, 88, 0.25)'
     },
     peligroSuave: { background: '#FFF1F2', color: '#B91C1C', border: '1px solid #FECDD3' },
     peligro: { background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FCA5A5' },
     critico: { background: '#B91C1C', color: '#FFFFFF', border: 'none' },
-    plano: { background: 'transparent', color: '#64748B', border: 'none' }
+    plano: { background: 'transparent', color: '#6B6B6B', border: 'none' }
   };
   return { ...base, ...(variantes[tipo] || variantes.primario), ...extra };
 }
@@ -175,11 +175,11 @@ export function btnDeshabilitado(estilo) {
 /** Aviso de bloque: 'info' | 'exito' | 'alerta' | 'error' | 'eureka'. */
 export function aviso(tipo = 'info') {
   const mapa = {
-    info: { fondo: '#EFF6FF', borde: '#BFDBFE', texto: '#1E40AF', acento: '#3B82F6' },
+    info: { fondo: '#F4F4F4', borde: '#D4D4D4', texto: '#4A4A4A', acento: '#858585' },
     exito: { fondo: '#F0FDF4', borde: '#BBF7D0', texto: '#15803D', acento: '#22C55E' },
     alerta: { fondo: '#FFFBEB', borde: '#FDE68A', texto: '#B45309', acento: '#F59E0B' },
     error: { fondo: '#FEF2F2', borde: '#FECACA', texto: '#B91C1C', acento: '#EF4444' },
-    eureka: { fondo: '#EFF6FF', borde: '#BFDBFE', texto: '#122240', acento: '#1B3A5C' }
+    eureka: { fondo: '#F4F4F4', borde: '#D4D4D4', texto: '#3C3C3C', acento: '#4A4A4A' }
   };
   const c = mapa[tipo] || mapa.info;
   return {

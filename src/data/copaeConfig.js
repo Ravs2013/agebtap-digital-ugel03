@@ -1,17 +1,17 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRECONGRESO DE COPAE – UGEL San Aurelio «Mi voz, mi propuesta»
+   PRECONGRESO DE COPAE – UGEL 03 «Mi voz, mi propuesta»
    Configuración Oficial, Criterios de Evaluación y Padrón de CEBAs
    ═══════════════════════════════════════════════════════════════ */
 
 export const COPAE_CONFIG = {
   eventoId: 'copae-2026',
   titulo: 'INSTRUMENTO DE EVALUACIÓN',
-  subtitulo: 'PRECONGRESO DE COPAE – UGEL San Aurelio',
+  subtitulo: 'PRECONGRESO DE COPAE – UGEL 03',
   lema: '«Mi voz, mi propuesta»',
   denominacion: 'Consejo de Participación Escolar — EBA',
-  etapa: 'UGEL San Aurelio',
-  dre: 'DRE San Aurelio',
-  ugel: 'UGEL San Aurelio',
+  etapa: 'UGEL 03',
+  dre: 'DRELM',
+  ugel: 'UGEL 03',
   fechaPorDefecto: '30 - 09 - 2026',
   fechaIso: '2026-09-30',
   numeroJuradosPorFicha: 2,
@@ -26,7 +26,7 @@ export const SLOTS_JURADO_COPAE = [1, 2];
 
 export const NIVELES_VALORACION_COPAE = [
   { valor: 4, etiqueta: '4 – Destacado', corto: 'Destacado', color: '#15803D', bg: '#DCFCE7' },
-  { valor: 3, etiqueta: '3 – Logrado', corto: 'Logrado', color: '#1D4ED8', bg: '#DBEAFE' },
+  { valor: 3, etiqueta: '3 – Logrado', corto: 'Logrado', color: '#4A4A4A', bg: '#E6E6E6' },
   { valor: 2, etiqueta: '2 – En proceso', corto: 'En proceso', color: '#B45309', bg: '#FEF3C7' },
   { valor: 1, etiqueta: '1 – Inicio', corto: 'Inicio', color: '#B91C1C', bg: '#FEE2E2' }
 ];
@@ -90,7 +90,7 @@ export const CRITERIOS_EVALUACION_COPAE = [
 ];
 
 /**
- * Padrón inicial oficial de los 19 CEBAs participantes en el Precongreso COPAE UGEL San Aurelio
+ * Padrón inicial oficial de los 19 CEBAs participantes en el Precongreso COPAE UGEL 03
  */
 export const CEBAS_PARTICIPANTES_COPAE = [
   {

@@ -204,7 +204,7 @@ export async function saveJFEvaluacion(data) {
   const disciplinaId = data.disciplinaId;
   const categoria = data.categoria;
 
-  // Validación dura de alcance UGEL San Aurelio
+  // Validación dura de alcance UGEL 03
   if (disciplinaId && categoria && !esCombinacionValida(disciplinaId, categoria)) {
     const disc = getDisciplinaUGEL(disciplinaId);
     const discNombre = disc ? disc.label : disciplinaId;
@@ -537,8 +537,8 @@ export async function batchImportarPadronSICE(participantesList = [], { soloNuev
         institucion: {
           nombre: item.iiee || item.institucionNombre || item.institucion?.nombre || '',
           codigoModular: item.codigoModular || item.institucion?.codigoModular || '000000',
-          ugel: item.ugel || 'UGEL San Aurelio',
-          dre: item.dre || 'DRE SAN AURELIO',
+          ugel: item.ugel || 'UGEL 03',
+          dre: item.dre || 'DRE LIMA METROPOLITANA',
           region: 'Lima',
           provincia: 'Lima',
           distrito: 'Distrito Central'

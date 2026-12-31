@@ -1,24 +1,24 @@
 import React, { useState, useMemo } from "react";
 
 /* ═══════════════════════════════════════════════════════════
-   PALETA GUBERNAMENTAL UGEL San Aurelio — SUPERVISIÓN 2026
+   PALETA GUBERNAMENTAL UGEL 03 — SUPERVISIÓN 2026
    ═══════════════════════════════════════════════════════════ */
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
     greenBg: "#DCFCE7", greenText: "#15803D", greenBorder: "#86EFAC",
     redBg: "#FEE2E2", redText: "#B91C1C", redBorder: "#FCA5A5",
-    slateBg: "#F1F5F9", slateText: "#475569", slateBorder: "#CBD5E1",
+    slateBg: "#F2F2F2", slateText: "#525252", slateBorder: "#CFCFCF",
     amberBg: "#FEF3C7", amberText: "#B45309", amberBorder: "#FDE68A",
-    blueBg: "#EFF6FF", blueText: "#1E40AF", blueBorder: "#BFDBFE",
-    purpleBg: "#F5F3FF", purpleText: "#6D28D9", purpleBorder: "#DDD6FE",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC", white: "#FFFFFF",
+    blueBg: "#F4F4F4", blueText: "#4A4A4A", blueBorder: "#D4D4D4",
+    purpleBg: "#FBF2F3", purpleText: "#8C1D2B", purpleBorder: "#E8CDD0",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA", white: "#FFFFFF",
 };
 
 /**
  * Componente detallado para la Ficha de Recojo de Información
- * Segundo Semestre del Año Escolar 2026 — EBA (UGEL San Aurelio)
+ * Segundo Semestre del Año Escolar 2026 — EBA (UGEL 03)
  */
 export default function SupervisionCebaDetalle({ ceba }) {
     const [filtroRespuesta, setFiltroRespuesta] = useState("TODOS");
@@ -70,19 +70,19 @@ export default function SupervisionCebaDetalle({ ceba }) {
 
             {/* ── BANNER HERO INSTITUCIONAL ── */}
             <div style={{
-                background: "linear-gradient(135deg, #0C1929 0%, #1B3A5C 100%)",
+                background: "linear-gradient(135deg, #2B2B2B 0%, #4A4A4A 100%)",
                 borderRadius: 10,
                 padding: "20px 22px",
                 color: C.white,
-                boxShadow: "0 4px 14px rgba(12, 25, 41, 0.15)",
+                boxShadow: "0 4px 14px rgba(43, 43, 43, 0.15)",
                 position: "relative",
                 overflow: "hidden"
             }}>
                 <div style={{ position: "relative", zIndex: 2 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10, marginBottom: 8 }}>
                         <div>
-                            <div style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#93C5FD", marginBottom: 3 }}>
-                                Supervisión Especializada AGEBATP — UGEL San Aurelio
+                            <div style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#BDBDBD", marginBottom: 3 }}>
+                                Supervisión Especializada AGEBATP — UGEL 03
                             </div>
                             <h3 style={{ margin: 0, fontSize: "1.2rem", fontWeight: 700, fontFamily: "'DM Serif Display', serif", color: C.white }}>
                                 Ficha de Recojo de Información al Segundo Semestre 2026 — EBA
@@ -120,21 +120,21 @@ export default function SupervisionCebaDetalle({ ceba }) {
                         fontSize: "0.78rem"
                     }}>
                         <div>
-                            <span style={{ color: "#94A3B8", display: "block", fontSize: "0.68rem", textTransform: "uppercase", fontWeight: 600 }}>Fecha y Hora de Visita</span>
-                            <span style={{ fontWeight: 600, color: "#F8FAFC", fontFamily: "'JetBrains Mono', monospace" }}>
+                            <span style={{ color: "#8F8F8F", display: "block", fontSize: "0.68rem", textTransform: "uppercase", fontWeight: 600 }}>Fecha y Hora de Visita</span>
+                            <span style={{ fontWeight: 600, color: "#FAFAFA", fontFamily: "'JetBrains Mono', monospace" }}>
                                 {ceba?.fechaVisitaSupervision ? `${ceba.fechaVisitaSupervision.split("-").reverse().join("/")}` : "—"}
                                 {ceba?.horaVisitaSupervision ? ` · ${ceba.horaVisitaSupervision} hrs` : ""}
                             </span>
                         </div>
                         <div>
-                            <span style={{ color: "#94A3B8", display: "block", fontSize: "0.68rem", textTransform: "uppercase", fontWeight: 600 }}>Especialista Monitor(a)</span>
-                            <span style={{ fontWeight: 600, color: "#F8FAFC" }}>
-                                {ceba?.monitorSupervision || sup?.monitor || "Especialista UGEL San Aurelio"}
+                            <span style={{ color: "#8F8F8F", display: "block", fontSize: "0.68rem", textTransform: "uppercase", fontWeight: 600 }}>Especialista Monitor(a)</span>
+                            <span style={{ fontWeight: 600, color: "#FAFAFA" }}>
+                                {ceba?.monitorSupervision || sup?.monitor || "Especialista UGEL 03"}
                             </span>
                         </div>
                         <div>
-                            <span style={{ color: "#94A3B8", display: "block", fontSize: "0.68rem", textTransform: "uppercase", fontWeight: 600 }}>Director(a) y Condición</span>
-                            <span style={{ fontWeight: 600, color: "#F8FAFC" }}>
+                            <span style={{ color: "#8F8F8F", display: "block", fontSize: "0.68rem", textTransform: "uppercase", fontWeight: 600 }}>Director(a) y Condición</span>
+                            <span style={{ fontWeight: 600, color: "#FAFAFA" }}>
                                 {ceba?.nombres ? `${ceba.nombres} ${ceba.apellidoPaterno || ""}`.trim() : "Director registrado"}
                                 {ceba?.condicionDirector ? ` (${ceba.condicionDirector})` : ""}
                             </span>
@@ -161,7 +161,7 @@ export default function SupervisionCebaDetalle({ ceba }) {
                     {/* Inicial e Intermedio */}
                     <div style={{
                         background: C.white, border: `1px solid ${C.g200}`, borderRadius: 8, padding: 14,
-                        boxShadow: "0 1px 3px rgba(15,23,42,0.04)"
+                        boxShadow: "0 1px 3px rgba(26, 26, 26,0.04)"
                     }}>
                         <div style={{ fontSize: "0.68rem", fontWeight: 700, color: C.navy4, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>
                             Inicial e Intermedio
@@ -189,7 +189,7 @@ export default function SupervisionCebaDetalle({ ceba }) {
                     {/* Ciclo Avanzado */}
                     <div style={{
                         background: C.white, border: `1px solid ${C.g200}`, borderRadius: 8, padding: 14,
-                        boxShadow: "0 1px 3px rgba(15,23,42,0.04)"
+                        boxShadow: "0 1px 3px rgba(26, 26, 26,0.04)"
                     }}>
                         <div style={{ fontSize: "0.68rem", fontWeight: 700, color: C.navy4, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>
                             Ciclo Avanzado
@@ -252,7 +252,7 @@ export default function SupervisionCebaDetalle({ ceba }) {
                         <div style={{
                             width: `${Math.min(100, pctAsistencia)}%`,
                             height: "100%",
-                            background: pctAsistencia >= 90 ? "linear-gradient(90deg, #22C55E, #15803D)" : (pctAsistencia >= 75 ? "linear-gradient(90deg, #3B82F6, #1D4ED8)" : "linear-gradient(90deg, #F59E0B, #B45309)"),
+                            background: pctAsistencia >= 90 ? "linear-gradient(90deg, #22C55E, #15803D)" : (pctAsistencia >= 75 ? "linear-gradient(90deg, #858585, #4A4A4A)" : "linear-gradient(90deg, #F59E0B, #B45309)"),
                             borderRadius: 20,
                             transition: "width 0.6s ease"
                         }} />
@@ -278,14 +278,14 @@ export default function SupervisionCebaDetalle({ ceba }) {
                     
                     {/* % Cumplimiento */}
                     <div style={{
-                        background: "linear-gradient(135deg, #1E3A8A 0%, #172554 100%)",
+                        background: "linear-gradient(135deg, #3C3C3C 0%, #2B2B2B 100%)",
                         borderRadius: 8, padding: "12px 10px", textAlign: "center", color: C.white,
-                        boxShadow: "0 2px 8px rgba(30, 58, 138, 0.2)"
+                        boxShadow: "0 2px 8px rgba(60, 60, 60, 0.2)"
                     }}>
-                        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "1.45rem", fontWeight: 800, color: "#60A5FA" }}>
+                        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "1.45rem", fontWeight: 800, color: "#9A9A9A" }}>
                             {pctCumplimiento}%
                         </div>
-                        <div style={{ fontSize: "0.62rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "#DBEAFE" }}>
+                        <div style={{ fontSize: "0.62rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "#E6E6E6" }}>
                             Cumplimiento
                         </div>
                     </div>
@@ -397,7 +397,7 @@ export default function SupervisionCebaDetalle({ ceba }) {
                             border: `1px solid ${C.g200}`,
                             borderRadius: 8,
                             overflow: "hidden",
-                            boxShadow: "0 1px 3px rgba(15,23,42,0.03)"
+                            boxShadow: "0 1px 3px rgba(26, 26, 26,0.03)"
                         }}>
                             {/* Cabecera de Sección */}
                             <div style={{

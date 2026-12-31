@@ -5,7 +5,7 @@ import {
 } from "recharts";
 import html2canvas from "html2canvas";
 import * as XLSX from "xlsx";
-import jsPDF from "jspdf";
+import jsPDF from '../pdf/documento';
 import { subscribeMonitoreoSemanal, setMonitoreoSemanal, subscribeMonitoreoAcumulado, setMonitoreoAcumulado, subscribeEsinadSemanas, deleteEsinadSemanaAndSync, mergeEsinadSemana, recalcAndSaveMonitoreoAcumulado } from "../firebase/db";
 import { PERSONAL_ESINAD, semanaActual, parseEsinadExcelRows } from "../utils/esinadHelpers";
 import { anioDeSemana, aniosConDatos, valoresDelAnio } from "../utils/acumuladoAnual";
@@ -17,23 +17,23 @@ import InformesOficios from "./InformesOficios";
 
 
 /* ═══════════════════════════════════════════════════════════
-   PALETA GUBERNAMENTAL UGEL San Aurelio — AGEBATP
+   PALETA GUBERNAMENTAL UGEL 03 — AGEBATP
    ═══════════════════════════════════════════════════════════ */
 const C = {
-    navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-    gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-    g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-    g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-    g100: "#F1F5F9", g50: "#F8FAFC",
-    bg: "#F5F6FA",
+    navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+    gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+    g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+    g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+    g100: "#F2F2F2", g50: "#FAFAFA",
+    bg: "#F5F5F5",
     red: "#B91C1C", amber: "#B45309", green: "#15803D",
     white: "#FFFFFF",
     /* Produccion Real — colores de desglose */
-    realNavy: "#1E4D7B", indigo: "#4338CA", teal: "#0F766E", docAmber: "#B45309", slate: "#475569",
-    purple: "#7C3AED",
+    realNavy: "#585858", indigo: "#585858", teal: "#717171", docAmber: "#B45309", slate: "#525252",
+    purple: "#8C1D2B",
 };
 
-const DOC_COLORS = { informes: "#4338CA", oficios: "#0F766E", oficiosMultiples: "#B45309", memorandums: "#475569" };
+const DOC_COLORS = { informes: "#DC0413", oficios: "#4A4A4A", oficiosMultiples: "#8C1D2B", memorandums: "#9A9A9A" };
 
 /* ═══════════════════════════════════════════════════════════
    ICONOS SVG
@@ -1069,7 +1069,7 @@ export default function MonitoreoModule({ destino, puedePreparar, alLlegar }) {
 
             {/* ──── MODAL: REGISTRAR AVANCE SEMANAL ──── */}
             {showForm && (
-                <div style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.65)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, backdropFilter: "blur(4px)" }} onClick={() => setShowForm(false)}>
+                <div style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.65)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, backdropFilter: "blur(4px)" }} onClick={() => setShowForm(false)}>
                     <div style={{ background: C.white, borderRadius: 12, padding: 28, width: "95%", maxWidth: 900, maxHeight: "85vh", overflowY: "auto", boxShadow: "0 12px 40px rgba(0,0,0,0.2)", animation: "fadeIn 0.2s ease" }} onClick={e => e.stopPropagation()}>
                         <h3 style={{ color: C.navy1, fontSize: "1.25rem", margin: "0 0 6px", fontFamily: "'DM Serif Display',serif" }}>Registrar Avance Semanal</h3>
                         <p style={{ color: C.g500, fontSize: "0.82rem", margin: "0 0 20px", fontFamily: "'DM Sans'" }}>Ingrese los datos E-SINAD y la produccion real (documentos redactados) para cada persona.</p>
@@ -1114,7 +1114,7 @@ export default function MonitoreoModule({ destino, puedePreparar, alLlegar }) {
 
             {/* ──── MODAL: EDITAR ACUMULADO ──── */}
             {showEditAcumulado && (
-                <div style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.65)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, backdropFilter: "blur(4px)" }} onClick={() => setShowEditAcumulado(false)}>
+                <div style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.65)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, backdropFilter: "blur(4px)" }} onClick={() => setShowEditAcumulado(false)}>
                     <div style={{ background: C.white, borderRadius: 12, padding: 28, width: "95%", maxWidth: 900, maxHeight: "85vh", overflowY: "auto", boxShadow: "0 12px 40px rgba(0,0,0,0.2)", animation: "fadeIn 0.2s ease" }} onClick={e => e.stopPropagation()}>
                         <h3 style={{ color: C.navy1, fontSize: "1.25rem", margin: "0 0 6px", fontFamily: "'DM Serif Display',serif" }}>Actualizar Acumulado {anio}</h3>
                         <p style={{ color: C.g500, fontSize: "0.82rem", margin: "0 0 20px", fontFamily: "'DM Sans'" }}>Corrija o actualice los totales acumulados E-SINAD y produccion real de {anio}.</p>

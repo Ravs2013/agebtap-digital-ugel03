@@ -3,13 +3,13 @@ import Icon from './Icon';
 import FirmaDigital from './FirmaDigital';
 
 const C = {
-  navy1: "#0C1929", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB", amberBorder: "#FDE68A",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF",
+  blue: "#717171", blueBg: "#F4F4F4",
   white: "#FFFFFF",
 };
 
@@ -49,7 +49,7 @@ const S = {
 };
 
 const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
-const LEVEL_COLORS_MAP = { 1: '#B91C1C', 2: '#B45309', 3: '#2563A0', 4: '#15803D' };
+const LEVEL_COLORS_MAP = { 1: '#B91C1C', 2: '#B45309', 3: '#717171', 4: '#15803D' };
 
 const RUBRICAS_ETP_DEF = [
   {
@@ -206,7 +206,7 @@ export default function FichaDigitalFormETP({ data, onChange }) {
               </div>
               <div>
                 <label style={S.label}>UGEL</label>
-                <input value={dg.ugel || 'San Aurelio'} onChange={e => handleDGChange('ugel', e.target.value)} style={S.input} />
+                <input value={dg.ugel || '03'} onChange={e => handleDGChange('ugel', e.target.value)} style={S.input} />
               </div>
               <div>
                 <label style={S.label}>REI</label>
@@ -234,7 +234,7 @@ export default function FichaDigitalFormETP({ data, onChange }) {
               </div>
 
               <div style={{ gridColumn: 'span 2', borderTop: `1px solid ${C.g200}`, paddingTop: 12, marginTop: 4 }}>
-                <p style={{ ...S.label, marginBottom: 8 }}>Monitor (Especialista UGEL/DRE San Aurelio o Director)</p>
+                <p style={{ ...S.label, marginBottom: 8 }}>Monitor (Especialista UGEL/DRELM o Director)</p>
               </div>
               <div style={{ gridColumn: 'span 2' }}>
                 <label style={S.label}>Apellidos y Nombres del Monitor</label>
@@ -252,7 +252,7 @@ export default function FichaDigitalFormETP({ data, onChange }) {
                 <label style={S.label}>Instancia</label>
                 <select value={dg.instancia || ''} onChange={e => handleDGChange('instancia', e.target.value)} style={S.input}>
                   <option value="">Seleccione...</option>
-                  <option value="DRE San Aurelio">DRE San Aurelio</option>
+                  <option value="DRELM">DRELM</option>
                   <option value="UGEL">UGEL</option>
                   <option value="CETPRO">CETPRO</option>
                 </select>

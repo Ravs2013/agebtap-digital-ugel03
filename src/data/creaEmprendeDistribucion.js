@@ -1,5 +1,5 @@
 /* CREA Y EMPRENDE: distribución de proyectos por grupo de jurado
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Datos de ejemplo. */
 
 export const DISTRIBUCION_CYE = {
   "CYE26-A-9900101-P1": 1,

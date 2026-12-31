@@ -1,5 +1,5 @@
 /* EUREKA: jurados evaluadores
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Datos de ejemplo. */
 
 export const JURADOS_EVALUADORES_EUREKA = [
   {
@@ -8,8 +8,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Adela Ximena",
     "apellidos": "Girasol Huerta",
     "nombreCompleto": "Girasol Huerta, Adela Ximena",
-    "correo": "jurado.eureka1@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka1@ugel-sanaurelio.example",
+    "correo": "jurado.eureka1@ugel03.example",
+    "correoOriginal": "jurado.eureka1@ugel03.example",
     "celular": "900000100",
     "grupoAsignado": "A",
     "categoriasAsignadas": [
@@ -28,8 +28,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Leandro Ulises",
     "apellidos": "Duna Huerta",
     "nombreCompleto": "Duna Huerta, Leandro Ulises",
-    "correo": "jurado.eureka2@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka2@ugel-sanaurelio.example",
+    "correo": "jurado.eureka2@ugel03.example",
+    "correoOriginal": "jurado.eureka2@ugel03.example",
     "celular": "900000101",
     "grupoAsignado": "A",
     "categoriasAsignadas": [
@@ -48,8 +48,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Leandro Camila",
     "apellidos": "Sierra Nogal",
     "nombreCompleto": "Sierra Nogal, Leandro Camila",
-    "correo": "jurado.eureka3@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka3@ugel-sanaurelio.example",
+    "correo": "jurado.eureka3@ugel03.example",
+    "correoOriginal": "jurado.eureka3@ugel03.example",
     "celular": "900000102",
     "grupoAsignado": "A",
     "categoriasAsignadas": [
@@ -68,8 +68,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Vera Leandro",
     "apellidos": "Bosque Ribera",
     "nombreCompleto": "Bosque Ribera, Vera Leandro",
-    "correo": "jurado.eureka4@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka4@ugel-sanaurelio.example",
+    "correo": "jurado.eureka4@ugel03.example",
+    "correoOriginal": "jurado.eureka4@ugel03.example",
     "celular": "900000103",
     "grupoAsignado": "A",
     "categoriasAsignadas": [
@@ -88,8 +88,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Ximena Joel",
     "apellidos": "Quebrada Estrella",
     "nombreCompleto": "Quebrada Estrella, Ximena Joel",
-    "correo": "jurado.eureka5@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka5@ugel-sanaurelio.example",
+    "correo": "jurado.eureka5@ugel03.example",
+    "correoOriginal": "jurado.eureka5@ugel03.example",
     "celular": "900000104",
     "grupoAsignado": "B",
     "categoriasAsignadas": [
@@ -108,8 +108,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Darío Camila",
     "apellidos": "Nogal Girasol",
     "nombreCompleto": "Nogal Girasol, Darío Camila",
-    "correo": "jurado.eureka6@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka6@ugel-sanaurelio.example",
+    "correo": "jurado.eureka6@ugel03.example",
+    "correoOriginal": "jurado.eureka6@ugel03.example",
     "celular": "900000105",
     "grupoAsignado": "B",
     "categoriasAsignadas": [
@@ -128,8 +128,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Hugo Nicolás",
     "apellidos": "Olmo Nogal",
     "nombreCompleto": "Olmo Nogal, Hugo Nicolás",
-    "correo": "jurado.eureka7@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka7@ugel-sanaurelio.example",
+    "correo": "jurado.eureka7@ugel03.example",
+    "correoOriginal": "jurado.eureka7@ugel03.example",
     "celular": "900000106",
     "grupoAsignado": "B",
     "categoriasAsignadas": [
@@ -148,8 +148,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Renata Ulises",
     "apellidos": "Marea Nogal",
     "nombreCompleto": "Marea Nogal, Renata Ulises",
-    "correo": "jurado.eureka8@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka8@ugel-sanaurelio.example",
+    "correo": "jurado.eureka8@ugel03.example",
+    "correoOriginal": "jurado.eureka8@ugel03.example",
     "celular": "900000107",
     "grupoAsignado": "B",
     "categoriasAsignadas": [
@@ -168,8 +168,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Darío Vera",
     "apellidos": "Girasol Estrella",
     "nombreCompleto": "Girasol Estrella, Darío Vera",
-    "correo": "jurado.eureka9@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka9@ugel-sanaurelio.example",
+    "correo": "jurado.eureka9@ugel03.example",
+    "correoOriginal": "jurado.eureka9@ugel03.example",
     "celular": "900000108",
     "grupoAsignado": "C",
     "categoriasAsignadas": [
@@ -188,8 +188,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Darío Emilia",
     "apellidos": "Nogal Huerta",
     "nombreCompleto": "Nogal Huerta, Darío Emilia",
-    "correo": "jurado.eureka10@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka10@ugel-sanaurelio.example",
+    "correo": "jurado.eureka10@ugel03.example",
+    "correoOriginal": "jurado.eureka10@ugel03.example",
     "celular": "900000109",
     "grupoAsignado": "C",
     "categoriasAsignadas": [
@@ -208,8 +208,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Mara Olga",
     "apellidos": "Olmo Estrella",
     "nombreCompleto": "Olmo Estrella, Mara Olga",
-    "correo": "jurado.eureka11@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka11@ugel-sanaurelio.example",
+    "correo": "jurado.eureka11@ugel03.example",
+    "correoOriginal": "jurado.eureka11@ugel03.example",
     "celular": "900000110",
     "grupoAsignado": "C",
     "categoriasAsignadas": [
@@ -228,8 +228,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Darío Inés",
     "apellidos": "Laguna Estrella",
     "nombreCompleto": "Laguna Estrella, Darío Inés",
-    "correo": "jurado.eureka12@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka12@ugel-sanaurelio.example",
+    "correo": "jurado.eureka12@ugel03.example",
+    "correoOriginal": "jurado.eureka12@ugel03.example",
     "celular": "900000111",
     "grupoAsignado": "C",
     "categoriasAsignadas": [
@@ -248,8 +248,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Pablo Ximena",
     "apellidos": "Olmo Zafiro",
     "nombreCompleto": "Olmo Zafiro, Pablo Ximena",
-    "correo": "jurado.eureka13@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka13@ugel-sanaurelio.example",
+    "correo": "jurado.eureka13@ugel03.example",
+    "correoOriginal": "jurado.eureka13@ugel03.example",
     "celular": "900000112",
     "grupoAsignado": "D",
     "categoriasAsignadas": [
@@ -268,8 +268,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Kiara Gala",
     "apellidos": "Alba Marea",
     "nombreCompleto": "Alba Marea, Kiara Gala",
-    "correo": "jurado.eureka14@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka14@ugel-sanaurelio.example",
+    "correo": "jurado.eureka14@ugel03.example",
+    "correoOriginal": "jurado.eureka14@ugel03.example",
     "celular": "900000113",
     "grupoAsignado": "D",
     "categoriasAsignadas": [
@@ -288,8 +288,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Mara Gala",
     "apellidos": "Marea Zafiro",
     "nombreCompleto": "Marea Zafiro, Mara Gala",
-    "correo": "jurado.eureka15@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka15@ugel-sanaurelio.example",
+    "correo": "jurado.eureka15@ugel03.example",
+    "correoOriginal": "jurado.eureka15@ugel03.example",
     "celular": "900000114",
     "grupoAsignado": "D",
     "categoriasAsignadas": [
@@ -308,8 +308,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Bruno Camila",
     "apellidos": "Estrella Girasol",
     "nombreCompleto": "Estrella Girasol, Bruno Camila",
-    "correo": "jurado.eureka16@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka16@ugel-sanaurelio.example",
+    "correo": "jurado.eureka16@ugel03.example",
+    "correoOriginal": "jurado.eureka16@ugel03.example",
     "celular": "900000115",
     "grupoAsignado": "D",
     "categoriasAsignadas": [
@@ -328,8 +328,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Ulises Tamara",
     "apellidos": "Alba Estrella",
     "nombreCompleto": "Alba Estrella, Ulises Tamara",
-    "correo": "jurado.eureka17@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka17@ugel-sanaurelio.example",
+    "correo": "jurado.eureka17@ugel03.example",
+    "correoOriginal": "jurado.eureka17@ugel03.example",
     "celular": "900000116",
     "grupoAsignado": "E",
     "categoriasAsignadas": [
@@ -348,8 +348,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Joel Hugo",
     "apellidos": "Olmo Marea",
     "nombreCompleto": "Olmo Marea, Joel Hugo",
-    "correo": "jurado.eureka18@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka18@ugel-sanaurelio.example",
+    "correo": "jurado.eureka18@ugel03.example",
+    "correoOriginal": "jurado.eureka18@ugel03.example",
     "celular": "900000117",
     "grupoAsignado": "E",
     "categoriasAsignadas": [
@@ -368,8 +368,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Nicolás Mara",
     "apellidos": "Bosque Valle",
     "nombreCompleto": "Bosque Valle, Nicolás Mara",
-    "correo": "jurado.eureka19@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka19@ugel-sanaurelio.example",
+    "correo": "jurado.eureka19@ugel03.example",
+    "correoOriginal": "jurado.eureka19@ugel03.example",
     "celular": "900000118",
     "grupoAsignado": "E",
     "categoriasAsignadas": [
@@ -388,8 +388,8 @@ export const JURADOS_EVALUADORES_EUREKA = [
     "nombres": "Tamara Nicolás",
     "apellidos": "Valle Duna",
     "nombreCompleto": "Valle Duna, Tamara Nicolás",
-    "correo": "jurado.eureka20@ugel-sanaurelio.example",
-    "correoOriginal": "jurado.eureka20@ugel-sanaurelio.example",
+    "correo": "jurado.eureka20@ugel03.example",
+    "correoOriginal": "jurado.eureka20@ugel03.example",
     "celular": "900000119",
     "grupoAsignado": "E",
     "categoriasAsignadas": [

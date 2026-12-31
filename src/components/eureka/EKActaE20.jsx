@@ -225,16 +225,16 @@ export default function EKActaE20({
 
           <p style={{ margin: '0 0 16px' }}>{TEXTOS_LEGALES.transicionActaE20}</p>
 
-          <table style={{ ...S.tabla, background: C.blanco, marginBottom: 16, border: '1px solid #D6DCE8', borderCollapse: 'collapse', width: '100%' }}>
+          <table style={{ ...S.tabla, background: C.blanco, marginBottom: 16, border: '1px solid #DADADA', borderCollapse: 'collapse', width: '100%' }}>
             <thead>
-              <tr style={{ background: '#1B3A5C', color: '#FFFFFF' }}>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: 140, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Orden de mérito</th>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Institución Educativa</th>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: 95, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>UGEL</th>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: 130, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>DRE/GRE</th>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Nombre del proyecto</th>
+              <tr style={{ background: '#4A4A4A', color: '#FFFFFF' }}>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: 140, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Orden de mérito</th>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Institución Educativa</th>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: 95, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>UGEL</th>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: 130, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>DRE/GRE</th>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Nombre del proyecto</th>
                 {form.incluirPuntaje && (
-                  <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: 90, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Puntaje</th>
+                  <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: 90, color: '#FFFFFF', textAlign: 'center', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase' }}>Puntaje</th>
                 )}
               </tr>
             </thead>
@@ -251,16 +251,16 @@ export default function EKActaE20({
                 const esSegundo = r.puesto === 2;
                 const esTercero = r.puesto === 3;
                 const estiloPodio = esPrimero
-                  ? { fondo: '#FEF9C3', texto: '#854D0E', borde: '#FDE047', label: '1.er Puesto', badgeBg: '#CA8A04' }
+                  ? { fondo: '#FEF9C3', texto: '#854D0E', borde: '#FDE047', label: '1.er Puesto', badgeBg: '#DC0413' }
                   : esSegundo
-                  ? { fondo: '#F1F5F9', texto: '#334155', borde: '#CBD5E1', label: '2.° Puesto', badgeBg: '#64748B' }
+                  ? { fondo: '#F2F2F2', texto: '#404040', borde: '#CFCFCF', label: '2.° Puesto', badgeBg: '#6B6B6B' }
                   : esTercero
                   ? { fondo: '#FFEDD5', texto: '#9A3412', borde: '#FDBA74', label: '3.er Puesto', badgeBg: '#B45309' }
                   : null;
 
                 return (
                   <tr key={r.puesto} style={{ background: estiloPodio ? estiloPodio.fondo : C.blanco }}>
-                    <td style={{ ...S.td, fontWeight: 700, textAlign: 'center', fontSize: 13, border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, fontWeight: 700, textAlign: 'center', fontSize: 13, border: '1px solid #DADADA' }}>
                       {estiloPodio ? (
                         <span style={{
                           display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -275,12 +275,12 @@ export default function EKActaE20({
                         r.ordenMerito
                       )}
                     </td>
-                    <td style={{ ...S.td, fontSize: 13, fontWeight: 700, color: '#0F172A', border: '1px solid #D6DCE8' }}>{r.institucion}</td>
-                    <td style={{ ...S.td, textAlign: 'center', fontSize: 12.5, border: '1px solid #D6DCE8' }}>{r.ugel}</td>
-                    <td style={{ ...S.td, textAlign: 'center', fontSize: 12.5, border: '1px solid #D6DCE8' }}>{r.dre}</td>
-                    <td style={{ ...S.td, fontSize: 13, fontWeight: 600, color: '#1E293B', border: '1px solid #D6DCE8' }}>{r.nombreProyecto}</td>
+                    <td style={{ ...S.td, fontSize: 13, fontWeight: 700, color: '#1A1A1A', border: '1px solid #DADADA' }}>{r.institucion}</td>
+                    <td style={{ ...S.td, textAlign: 'center', fontSize: 12.5, border: '1px solid #DADADA' }}>{r.ugel}</td>
+                    <td style={{ ...S.td, textAlign: 'center', fontSize: 12.5, border: '1px solid #DADADA' }}>{r.dre}</td>
+                    <td style={{ ...S.td, fontSize: 13, fontWeight: 600, color: '#2B2B2B', border: '1px solid #DADADA' }}>{r.nombreProyecto}</td>
                     {form.incluirPuntaje && (
-                      <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, fontSize: 14, color: '#15803D', border: '1px solid #D6DCE8', fontFamily: "'JetBrains Mono', monospace" }}>
+                      <td style={{ ...S.td, textAlign: 'center', fontWeight: 800, fontSize: 14, color: '#15803D', border: '1px solid #DADADA', fontFamily: "'JetBrains Mono', monospace" }}>
                         {r.puntajeTotal ?? '—'}
                       </td>
                     )}
@@ -292,10 +292,10 @@ export default function EKActaE20({
 
           <div style={{
             margin: '16px 0 0', padding: 14, borderRadius: 6,
-            background: cat && cat.finalizaEnUGEL ? '#F0FDF4' : '#EFF6FF',
-            border: `1px solid ${cat && cat.finalizaEnUGEL ? '#86EFAC' : '#BFDBFE'}`,
+            background: cat && cat.finalizaEnUGEL ? '#F0FDF4' : '#F4F4F4',
+            border: `1px solid ${cat && cat.finalizaEnUGEL ? '#86EFAC' : '#D4D4D4'}`,
             fontWeight: 700, fontSize: 13,
-            color: cat && cat.finalizaEnUGEL ? '#166534' : '#1E40AF'
+            color: cat && cat.finalizaEnUGEL ? '#166534' : '#4A4A4A'
           }}>
             {construirParrafoClasificacion(acta)}
           </div>

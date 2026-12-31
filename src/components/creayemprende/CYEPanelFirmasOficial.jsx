@@ -177,7 +177,7 @@ export default function CYEPanelFirmasOficial({
             </div>
           </div>
           {sellado && (
-            <div style={{ fontSize: 11, color: '#CBD5E1', marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: '#CFCFCF', marginTop: 6 }}>
               Sellado el {panel.selladoEn ? new Date(panel.selladoEn).toLocaleString('es-PE') : '—'} por {panel.selladoPor?.correo || '—'}
             </div>
           )}

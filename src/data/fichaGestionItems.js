@@ -77,7 +77,7 @@ export const FICHA_GESTION_ITEMS = [
       },
       {
         num: "14",
-        texto: "Mantiene actualizado el registro institucional digital de certificados modulares (según el formato Excel sugerido por la DRE San Aurelio).",
+        texto: "Mantiene actualizado el registro institucional digital de certificados modulares (según el formato Excel sugerido por la DRELM).",
         evidencia: "Registro digital de certificados"
       },
       {
@@ -102,7 +102,7 @@ export const FICHA_GESTION_ITEMS = [
       },
       {
         num: "19",
-        texto: "Mantiene actualizado el registro institucional digital de títulos emitidos (según el formato Excel sugerido por la DRE San Aurelio).",
+        texto: "Mantiene actualizado el registro institucional digital de títulos emitidos (según el formato Excel sugerido por la DRELM).",
         evidencia: "Registro digital de títulos"
       },
       {
@@ -307,7 +307,7 @@ export const FICHA_GESTION_ITEMS = [
       },
       {
         num: "53",
-        texto: "Mantiene actualizado el registro institucional digital de certificados de Programas de Formación Continua (según el formato Excel sugerido por la DRE San Aurelio).",
+        texto: "Mantiene actualizado el registro institucional digital de certificados de Programas de Formación Continua (según el formato Excel sugerido por la DRELM).",
         evidencia: "Registro digital de certificados PFC"
       },
       {

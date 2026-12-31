@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial } from './membrete';
 import { FONT_CURSIVA } from './fuentesLibres';
@@ -177,7 +177,7 @@ export function generarFichaETPPDF(fichaData, bannerDataURL, options = {}) {
 
   // Table 1: CETPRO data (Unified into a single, compact table)
   const instVal = dg.instancia || '';
-  const instText = `${instVal === 'DRE San Aurelio' ? '●' : '○'} DRE San Aurelio     ${instVal === 'UGEL' ? '●' : '○'} UGEL     ${instVal === 'CETPRO' ? '●' : '○'} CETPRO`;
+  const instText = `${instVal === 'DRELM' ? '●' : '○'} DRELM     ${instVal === 'UGEL' ? '●' : '○'} UGEL     ${instVal === 'CETPRO' ? '●' : '○'} CETPRO`;
 
   // Color de relleno "Blanco, Fondo 1, Oscuro 15%" -> [217, 217, 217]
   const hStyle = { fillColor: [217, 217, 217], fontStyle: 'bold' };
@@ -189,7 +189,7 @@ export function generarFichaETPPDF(fichaData, bannerDataURL, options = {}) {
       { content: 'UGEL', styles: hStyle },
       { content: 'REI', styles: hStyle }
     ],
-    [dg.nombreCETPRO || '', dg.codigoModular || '', dg.ugel || 'San Aurelio', dg.rei || ''],
+    [dg.nombreCETPRO || '', dg.codigoModular || '', dg.ugel || '03', dg.rei || ''],
     [
       { content: 'Apellidos y Nombres del docente monitoreado', styles: hStyle },
       { content: 'DNI', styles: hStyle },
@@ -198,7 +198,7 @@ export function generarFichaETPPDF(fichaData, bannerDataURL, options = {}) {
     ],
     [dg.docenteNombre || '', '', dg.docenteTelefono || '', dg.docenteCorreo || ''],
     [
-      { content: 'Apellidos y Nombres del monitor (Especialista UGEL/DRE San Aurelio o Director)', styles: hStyle },
+      { content: 'Apellidos y Nombres del monitor (Especialista UGEL/DRELM o Director)', styles: hStyle },
       { content: 'DNI', styles: hStyle },
       { content: 'Teléfono', styles: hStyle },
       { content: 'Instancia', styles: hStyle }
@@ -841,7 +841,7 @@ const RUBRICAS_COMPLETAS_ETP = [
     ],
     descriptores: [
       "No alcanza las condiciones del nivel II.\n\nEn alguna ocasión, falta el respeto a uno o más estudiantes.\nO\nSi nota que hay faltas de respeto entre los estudiantes, no interviene.",
-      "El docente es siempre respetuoso con los estudiantes y si nota faltas de respeto entre ellos, interviene. Sin embargo, se muestra distante en su interacción con los estudiantes.\n\nAlways es respetuoso con los estudiantes, al no realizar alguna acción que los agreda, ofenda o discrimine.\nY\nSi nota que hay faltas de respeto entre los estudiantes, interviene. Es decir, dirige, limita o media ante una situación conflictiva en la que, por ejemplo, un estudiante se burla de otro o lo agrede verbalmente.\nY\nEn su interacción con los estudiantes, es frío e indiferente.",
+      "El docente es siempre respetuoso con los estudiantes y si nota faltas de respeto entre ellos, interviene. Sin embargo, se muestra distante en su interacción con los estudiantes.\n\nSiempre es respetuoso con los estudiantes, al no realizar alguna acción que los agreda, ofenda o discrimine.\nY\nSi nota que hay faltas de respeto entre los estudiantes, interviene. Es decir, dirige, limita o media ante una situación conflictiva en la que, por ejemplo, un estudiante se burla de otro o lo agrede verbalmente.\nY\nEn su interacción con los estudiantes, es frío e indiferente.",
       "El docente es siempre respetuoso con los estudiantes y si nota faltas de respeto entre ellos, interviene. Además, muestra cercanía en su interacción con los estudiantes.\n\nSiempre es respetuoso con los estudiantes, al no realizar alguna acción que los agreda, ofenda o discrimine.\nY\nSi nota que hay faltas de respeto entre los estudiantes, interviene. Es decir, dirige, limita o media ante una situación conflictiva en la que, por ejemplo, un estudiante se burla de otro o lo agrede verbalmente.\nY\nEn su interacción con los estudiantes, practica la escucha atenta y emplea recursos de comunicación (proximidad espacial, desplazamiento en el aula, gestos amables, tono de voz calmado, entre otros) apropiados a sus características. Si emplea el humor, este es respetuoso y favorece las relaciones positivas en el aula.",
       "El docente es siempre respetuoso con los estudiantes y si nota faltas de respeto entre ellos, interviene. Además, muestra consideración hacia la perspectiva de los estudiantes y cercanía en su interacción con ellos.\n\nSiempre es respetuoso con los estudiantes, al no realizar alguna acción que los agreda, ofenda o discrimine.\nY\nSi nota que hay faltas de respeto entre los estudiantes, interviene. Es decir, dirige, limita o media ante una situación conflictiva en la que, por ejemplo, un estudiante se burla de otro o lo agrede verbalmente.\nY\nMuestra consideración hacia la perspectiva de los estudiantes (es decir, respeta sus opiniones y puntos de vista, les pide su parecer y lo considera, evita imponerse, y tiene una actitud dialogante y abierta).\nY\nEn su interacción con los estudiantes, practica la escucha atenta y emplea recursos de comunicación (proximidad espacial, desplazamiento en el aula, gestos amables, tono de voz calmado, entre otros) apropiados a sus características. Si emplea el humor, este es respetuoso y favorece las relaciones positivas en el aula."
     ]

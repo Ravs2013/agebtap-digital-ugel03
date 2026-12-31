@@ -68,7 +68,7 @@ export const ALERTAS_PADRON = {
 
 export const CONFIANZA_ANEXO = {
   alta: { etiqueta: 'Confianza alta', fondo: '#F0FDF4', texto: '#15803D', borde: '#BBF7D0' },
-  media: { etiqueta: 'Confianza media', fondo: '#EFF6FF', texto: '#1E40AF', borde: '#BFDBFE' },
+  media: { etiqueta: 'Confianza media', fondo: '#F4F4F4', texto: '#4A4A4A', borde: '#D4D4D4' },
   baja: { etiqueta: 'Confianza baja: revisar informe', fondo: '#FFFBEB', texto: '#B45309', borde: '#FDE68A' }
 };
 

@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { M, CONTENT_W, BODY_BOTTOM, aplicarFuentesArial, drawChrome } from './membrete';
 import { FICHA_GESTION_ITEMS } from '../data/fichaGestionItems';
@@ -74,7 +74,7 @@ export function generarFichaGestionPDF(fichaData, bannerDataURL) {
     ['Código Modular', cetpro.codigoModular || '', 'Fecha', `Día: ${dia}  Mes: ${mes}  Año: ${anio}`],
     ['Nombre del CETPRO', cetpro.nombre || '', 'N° de Visita', cetpro.nVisita || '1'],
     ['Distrito', cetpro.distrito || '', 'Hora', `Inicio: ${cetpro.horaInicio || '09:00'}  Término: ${cetpro.horaTermino || '12:00'}`],
-    ['UGEL', cetpro.ugel || 'San Aurelio', 'REI', cetpro.rei || ''],
+    ['UGEL', cetpro.ugel || '03', 'REI', cetpro.rei || ''],
     ['Oferta formativa del CETPRO', { content: ofText, colSpan: 3 }]
   ];
 

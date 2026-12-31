@@ -46,7 +46,7 @@ const SUB_PESTANAS = [
 const CLASE_TOAST = { success: 'success', error: 'error', info: 'info' };
 
 /**
- * CONCURSO NACIONAL CREA Y EMPRENDE 2026 — Etapa UGEL San Aurelio.
+ * CONCURSO NACIONAL CREA Y EMPRENDE 2026 — Etapa UGEL 03.
  * Contenedor del módulo: mismo encabezado, barra de subpestañas y bandeja de Juegos Florales;
  * panel de firmas y descargas masivas de Eureka.
  */
@@ -325,8 +325,8 @@ export default function CreaEmprendeModule() {
             <h1 style={{ fontFamily: FUENTES.serif, fontSize: 22, margin: 0, letterSpacing: 0.3, fontWeight: 400 }}>
               Concurso Nacional Crea y Emprende 2026
             </h1>
-            <div style={{ fontSize: 11, color: C.gold, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 2 }}>
-              Etapa UGEL San Aurelio · Evaluación: 16 de setiembre · Bases Específicas 2026, Anexo D
+            <div style={{ fontSize: 11, color: '#E4E4E4', fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 2 }}>
+              Etapa UGEL 03 · Evaluación: 16 de setiembre · Bases Específicas 2026, Anexo D
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -335,25 +335,25 @@ export default function CreaEmprendeModule() {
                 type="button"
                 onClick={() => setPanelAbierto(true)}
                 style={{
-                  background: C.gold, border: `1px solid ${C.gold}`, color: C.navy1,
+                  background: C.gold, border: `1px solid ${C.gold}`, color: C.white,
                   borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700,
                   cursor: 'pointer', fontFamily: FUENTES.sans, display: 'inline-flex', alignItems: 'center', gap: 6
                 }}
               >
-                <Icon name="shield" size={14} color={C.navy1} /> Panel de Firmas
+                <Icon name="shield" size={14} color="#FFFFFF" /> Panel de Firmas
               </button>
             )}
             <button
               type="button"
               onClick={() => setMostrarBases(v => !v)}
-              style={{ background: 'transparent', border: `1px solid ${C.gold}`, color: C.gold, borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: FUENTES.sans, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.45)', color: '#FFFFFF', borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: FUENTES.sans, display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              Disposiciones de las bases <Icon name={mostrarBases ? 'chevronUp' : 'chevronDown'} size={14} color={C.gold} />
+              Disposiciones de las bases <Icon name={mostrarBases ? 'chevronUp' : 'chevronDown'} size={14} color="#FFFFFF" />
             </button>
           </div>
         </div>
         {mostrarBases && (
-          <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: 14, marginTop: 14, fontSize: 12, color: '#E2E8F0', lineHeight: 1.6 }}>
+          <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: 14, marginTop: 14, fontSize: 12, color: '#E4E4E4', lineHeight: 1.6 }}>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {DISPOSICIONES_BASES_CYE.map((d, i) => <li key={i} style={{ marginBottom: 4 }}>{d}</li>)}
             </ul>
@@ -396,7 +396,7 @@ export default function CreaEmprendeModule() {
 
         {/* ───── FICHAS DE EVALUACIÓN ───── */}
         {subTab === 'fichas' && !seleccionado && (
-          <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 'clamp(12px, 3vw, 24px)', boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+          <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 'clamp(12px, 3vw, 24px)', boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, background: C.g50, border: `1px solid ${C.border}`, borderRadius: 8, padding: 16, marginBottom: 20 }}>
               <div>
                 <label style={S.etiqueta}>Categoría habilitada</label>

@@ -231,7 +231,7 @@ export default function CYEPadronAdmision({ participantes = [], evaluaciones = [
             <div style={{ fontSize: 16, fontWeight: 800, color: C.navy2, marginBottom: 4 }}>Decisión de la comisión</div>
             <div style={{ fontSize: 12.5, color: C.g700, marginBottom: 12 }}>{decision.proyecto.institucion?.nombre} — {decision.proyecto.tituloProyecto}</div>
             {OPCIONES_DECISION.map(o => (
-              <label key={o.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 10px', border: `1px solid ${decision.opcion === o.id ? C.navy3 : C.border}`, borderRadius: 6, marginBottom: 6, cursor: 'pointer', background: decision.opcion === o.id ? '#EFF6FF' : C.white }}>
+              <label key={o.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 10px', border: `1px solid ${decision.opcion === o.id ? C.navy3 : C.border}`, borderRadius: 6, marginBottom: 6, cursor: 'pointer', background: decision.opcion === o.id ? '#F4F4F4' : C.white }}>
                 <input type="radio" checked={decision.opcion === o.id} onChange={() => setDecision(d => ({ ...d, opcion: o.id }))} style={{ marginTop: 3, accentColor: C.navy3 }} />
                 <span><strong style={{ fontSize: 13, color: C.navy2 }}>{o.etiqueta}</strong><div style={{ fontSize: 11.5, color: C.g500 }}>{o.detalle}</div></span>
               </label>

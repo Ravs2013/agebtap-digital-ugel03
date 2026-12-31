@@ -6,25 +6,25 @@ import Icon from './Icon';
    CONSTANTS & PALETA
    ═══════════════════════════════════════════════════════ */
 const C = {
-    navy1: '#0C1929', navy2: '#122240', navy3: '#1B3A5C', navy4: '#1E4D7B', navy5: '#2563A0',
-    gold1: '#CA8A04', gold2: '#D4A017',
+    navy1: '#2B2B2B', navy2: '#3C3C3C', navy3: '#4A4A4A', navy4: '#585858', navy5: '#717171',
+    gold1: '#DC0413', gold2: '#DC0413',
     green: '#15803D', red: '#B91C1C', amber: '#B45309',
-    white: '#FFFFFF', g50: '#F8FAFC', g100: '#F1F5F9', g200: '#D6DCE8', g300: '#CBD5E1',
-    g400: '#94A3B8', g500: '#64748B', g600: '#475569',
-    indigo: '#4338CA', teal: '#0F766E', docAmber: '#B45309', slate: '#475569',
+    white: '#FFFFFF', g50: '#FAFAFA', g100: '#F2F2F2', g200: '#DADADA', g300: '#CFCFCF',
+    g400: '#8F8F8F', g500: '#6B6B6B', g600: '#525252',
+    indigo: '#585858', teal: '#717171', docAmber: '#B45309', slate: '#525252',
 };
 
-const DOC_BORDER = { Informes: '#4338CA', Oficios: '#0F766E', 'Of. Multiples': '#B45309', Memorandums: '#475569' };
+const DOC_BORDER = { Informes: '#DC0413', Oficios: '#4A4A4A', 'Of. Multiples': '#8C1D2B', Memorandums: '#9A9A9A' };
 
 const TIPO_BADGE = {
-    ETP: { bg: '#FEF9C3', color: '#A16207', border: '#FDE68A' },
-    EBA: { bg: '#DBEAFE', color: '#1E4D7B', border: '#BFDBFE' },
-    '-': { bg: '#F1F5F9', color: '#475569', border: '#E2E8F0' },
+    ETP: { bg: '#FDECEE', color: '#B00310', border: '#E8CDD0' },
+    EBA: { bg: '#E6E6E6', color: '#585858', border: '#D4D4D4' },
+    '-': { bg: '#F2F2F2', color: '#525252', border: '#E4E4E4' },
 };
 
 /* Unique color per person id — visually distinct */
 const PERSON_COLORS = {
-    1: '#1E4D7B', 2: '#7C3AED', 3: '#0F766E', 4: '#B45309', 5: '#DC2626', 6: '#0891B2',
+    1: '#4A4A4A', 2: '#8C1D2B', 3: '#8F8F8F', 4: '#DC0413', 5: '#5C1019', 6: '#717171',
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -117,7 +117,7 @@ export default function EsinadExpedientes() {
 
     /* Styles */
     const card = { background: C.white, borderRadius: 10, border: `1px solid ${C.g200}`, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' };
-    const inputS = { padding: '9px 14px', borderRadius: 6, border: `1px solid ${C.g200}`, background: C.white, color: '#1E293B', fontFamily: "'DM Sans'", fontSize: 13, outline: 'none' };
+    const inputS = { padding: '9px 14px', borderRadius: 6, border: `1px solid ${C.g200}`, background: C.white, color: '#2B2B2B', fontFamily: "'DM Sans'", fontSize: 13, outline: 'none' };
 
     /* Empty state */
     if (loading) {
@@ -315,7 +315,7 @@ export default function EsinadExpedientes() {
             {/* Detail Modal */}
             {selectedDoc && (
                 <div
-                    style={{ position: 'fixed', inset: 0, background: 'rgba(12,25,41,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(3px)' }}
+                    style={{ position: 'fixed', inset: 0, background: 'rgba(43, 43, 43,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, backdropFilter: 'blur(3px)' }}
                     onClick={() => setSelectedDoc(null)}
                 >
                     <div

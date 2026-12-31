@@ -13,14 +13,14 @@
       la hoja siguiente junto con ese bloque: la firma nunca queda sola en una hoja.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial } from './membrete';
 
 export const AZUL = {
-  navy1: [12, 25, 41], navy2: [18, 34, 64], navy3: [27, 58, 92], azul: [30, 77, 123],
-  claro: [219, 234, 254], fondo: [241, 245, 249], fondoSuave: [248, 250, 252],
-  borde: [203, 213, 225], texto: [30, 41, 59], gris700: [51, 65, 85], gris: [100, 116, 139],
+  navy1: [43, 43, 43], navy2: [60, 60, 60], navy3: [74, 74, 74], azul: [88, 88, 88],
+  claro: [230, 230, 230], fondo: [242, 242, 242], fondoSuave: [250, 250, 250],
+  borde: [207, 207, 207], texto: [43, 43, 43], gris700: [64, 64, 64], gris: [107, 107, 107],
   blanco: [255, 255, 255], rojo: [185, 28, 28], rojoFondo: [254, 242, 242], ambar: [180, 83, 9]
 };
 

@@ -7,7 +7,7 @@ import { panelVacioCOPAE, resolverPanelFirmasCOPAE, validarDNICOPAE } from '../.
 const PALABRA_CONFIRMACION = 'SELLAR';
 
 /**
- * PANEL DE FIRMAS OFICIAL — PRECONGRESO COPAE UGEL San Aurelio (2 JURADOS)
+ * PANEL DE FIRMAS OFICIAL — PRECONGRESO COPAE UGEL 03 (2 JURADOS)
  *
  * Registra y sella centralizadamente las firmas de los 2 jurados evaluadores.
  * Una vez sellado, sus datos y trazos gobiernan automáticamente todas las fichas
@@ -132,7 +132,7 @@ export default function COPAEPanelFirmas({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.75)',
+        backgroundColor: 'rgba(26, 26, 26, 0.75)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -160,12 +160,12 @@ export default function COPAEPanelFirmas({
         <div
           style={{
             padding: '18px 24px',
-            backgroundColor: '#1E3A8A',
+            backgroundColor: '#3C3C3C',
             color: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '3px solid #F59E0B'
+            borderBottom: '3px solid #DC0413'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -180,14 +180,14 @@ export default function COPAEPanelFirmas({
                 justifyContent: 'center'
               }}
             >
-              <Icon name="award" size={22} color="#F59E0B" />
+              <Icon name="award" size={22} color="#FFFFFF" />
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, letterSpacing: -0.3 }}>
                 Panel de Firmas Oficial — COPAE 2026
               </h2>
               <p style={{ margin: '2px 0 0 0', fontSize: 12, opacity: 0.9 }}>
-                Precongreso de COPAE – UGEL San Aurelio «Mi voz, mi propuesta» · 2 Jurados Evaluadores
+                Precongreso de COPAE – UGEL 03 «Mi voz, mi propuesta» · 2 Jurados Evaluadores
               </p>
             </div>
           </div>
@@ -290,7 +290,7 @@ export default function COPAEPanelFirmas({
                 style={{
                   padding: '6px 12px',
                   borderRadius: 6,
-                  border: '1px solid #D1D5DB',
+                  border: '1px solid #CFCFCF',
                   background: '#FFFFFF',
                   fontSize: 12,
                   cursor: 'pointer'
@@ -335,8 +335,8 @@ export default function COPAEPanelFirmas({
                 <div
                   key={slot}
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
+                    backgroundColor: '#FAFAFA',
+                    border: '1px solid #E4E4E4',
                     borderRadius: 10,
                     padding: 16,
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
@@ -349,13 +349,13 @@ export default function COPAEPanelFirmas({
                       justifyContent: 'space-between',
                       marginBottom: 12,
                       paddingBottom: 8,
-                      borderBottom: '2px solid #E2E8F0'
+                      borderBottom: '2px solid #E4E4E4'
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span
                         style={{
-                          backgroundColor: '#1E3A8A',
+                          backgroundColor: '#3C3C3C',
                           color: '#FFFFFF',
                           fontWeight: 700,
                           fontSize: 12,
@@ -365,7 +365,7 @@ export default function COPAEPanelFirmas({
                       >
                         JURADO {slot}
                       </span>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: '#334155' }}>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: '#404040' }}>
                         Evaluador Oficial
                       </span>
                     </div>
@@ -378,7 +378,7 @@ export default function COPAEPanelFirmas({
 
                   {/* Nombre Completo */}
                   <div style={{ marginBottom: 10 }}>
-                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#475569', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#525252', marginBottom: 4 }}>
                       Nombre Completo y Apellidos:
                     </label>
                     <input
@@ -392,15 +392,15 @@ export default function COPAEPanelFirmas({
                         padding: '8px 10px',
                         fontSize: 13,
                         borderRadius: 6,
-                        border: '1px solid #CBD5E1',
-                        backgroundColor: esSellado ? '#F1F5F9' : '#FFFFFF'
+                        border: '1px solid #CFCFCF',
+                        backgroundColor: esSellado ? '#F2F2F2' : '#FFFFFF'
                       }}
                     />
                   </div>
 
                   {/* DNI */}
                   <div style={{ marginBottom: 10 }}>
-                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#475569', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#525252', marginBottom: 4 }}>
                       Documento Nacional de Identidad (DNI):
                     </label>
                     <input
@@ -418,8 +418,8 @@ export default function COPAEPanelFirmas({
                         padding: '8px 10px',
                         fontSize: 13,
                         borderRadius: 6,
-                        border: `1px solid ${f.dni && !dniValido ? '#EF4444' : '#CBD5E1'}`,
-                        backgroundColor: esSellado ? '#F1F5F9' : '#FFFFFF'
+                        border: `1px solid ${f.dni && !dniValido ? '#EF4444' : '#CFCFCF'}`,
+                        backgroundColor: esSellado ? '#F2F2F2' : '#FFFFFF'
                       }}
                     />
                     {f.dni && !dniValido && (
@@ -431,28 +431,28 @@ export default function COPAEPanelFirmas({
 
                   {/* Cargo */}
                   <div style={{ marginBottom: 12 }}>
-                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#475569', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#525252', marginBottom: 4 }}>
                       Cargo institucional:
                     </label>
                     <input
                       type="text"
                       disabled={esSellado}
-                      value={f.cargo || `Jurado Evaluador ${slot} — Precongreso COPAE UGEL San Aurelio`}
+                      value={f.cargo || `Jurado Evaluador ${slot} — Precongreso COPAE UGEL 03`}
                       onChange={e => handleActualizarFirmante(slot, 'cargo', e.target.value)}
                       style={{
                         width: '100%',
                         padding: '8px 10px',
                         fontSize: 12,
                         borderRadius: 6,
-                        border: '1px solid #CBD5E1',
-                        backgroundColor: esSellado ? '#F1F5F9' : '#FFFFFF'
+                        border: '1px solid #CFCFCF',
+                        backgroundColor: esSellado ? '#F2F2F2' : '#FFFFFF'
                       }}
                     />
                   </div>
 
                   {/* Firma Digital */}
                   <div>
-                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#475569', marginBottom: 6 }}>
+                    <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#525252', marginBottom: 6 }}>
                       Trazo de Firma Digital:
                     </label>
                     {esSellado ? (
@@ -460,7 +460,7 @@ export default function COPAEPanelFirmas({
                         style={{
                           height: 120,
                           backgroundColor: '#FFFFFF',
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid #E4E4E4',
                           borderRadius: 6,
                           display: 'flex',
                           alignItems: 'center',
@@ -475,7 +475,7 @@ export default function COPAEPanelFirmas({
                             style={{ maxHeight: 90, maxWidth: '90%', objectFit: 'contain' }}
                           />
                         ) : (
-                          <span style={{ fontSize: 12, color: '#94A3B8' }}>Sin firma registrada</span>
+                          <span style={{ fontSize: 12, color: '#8F8F8F' }}>Sin firma registrada</span>
                         )}
                       </div>
                     ) : (
@@ -545,8 +545,8 @@ export default function COPAEPanelFirmas({
                   style={{
                     padding: '8px 14px',
                     backgroundColor: '#FFFFFF',
-                    color: '#475569',
-                    border: '1px solid #CBD5E1',
+                    color: '#525252',
+                    border: '1px solid #CFCFCF',
                     borderRadius: 6,
                     fontSize: 13,
                     cursor: 'pointer'
@@ -563,14 +563,14 @@ export default function COPAEPanelFirmas({
         <div
           style={{
             padding: '14px 24px',
-            backgroundColor: '#F8FAFC',
-            borderTop: '1px solid #E2E8F0',
+            backgroundColor: '#FAFAFA',
+            borderTop: '1px solid #E4E4E4',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between'
           }}
         >
-          <div style={{ fontSize: 12, color: '#64748B' }}>
+          <div style={{ fontSize: 12, color: '#6B6B6B' }}>
             {esSellado ? 'Panel sellado por la comisión evaluadora.' : 'Modifique y guarde el borrador o selle el panel.'}
           </div>
 
@@ -580,9 +580,9 @@ export default function COPAEPanelFirmas({
               style={{
                 padding: '9px 18px',
                 borderRadius: 8,
-                border: '1px solid #CBD5E1',
+                border: '1px solid #CFCFCF',
                 backgroundColor: '#FFFFFF',
-                color: '#334155',
+                color: '#404040',
                 fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -599,9 +599,9 @@ export default function COPAEPanelFirmas({
                   style={{
                     padding: '9px 18px',
                     borderRadius: 8,
-                    border: '1px solid #CBD5E1',
-                    backgroundColor: '#F1F5F9',
-                    color: '#1E293B',
+                    border: '1px solid #CFCFCF',
+                    backgroundColor: '#F2F2F2',
+                    color: '#2B2B2B',
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -618,7 +618,7 @@ export default function COPAEPanelFirmas({
                       padding: '9px 20px',
                       borderRadius: 8,
                       border: 'none',
-                      backgroundColor: '#1E3A8A',
+                      backgroundColor: '#3C3C3C',
                       color: '#FFFFFF',
                       fontSize: 13,
                       fontWeight: 700,

@@ -84,7 +84,8 @@ export function drawChrome(doc, { conMembreteCompleto = false, banner, expedient
   if (banner) {
     try {
       const format = typeof banner === 'string' && banner.startsWith('data:image/png') ? 'PNG' : 'JPEG';
-      doc.addImage(banner, format, M.left, 8, CONTENT_W, CONTENT_W / 8.6, 'membrete', 'FAST');
+      const { width, height } = doc.getImageProperties(banner);
+      doc.addImage(banner, format, M.left, 8, CONTENT_W, (CONTENT_W * height) / width, 'membrete', 'FAST');
     } catch (e) {
       console.warn("Error drawing banner in PDF:", e);
     }
@@ -99,8 +100,7 @@ export function drawChrome(doc, { conMembreteCompleto = false, banner, expedient
   doc.setTextColor(110, 110, 110);
 
   const fr1 = "Documento generado por el Planificador AGEBATP a partir de los registros de monitoreo.";
-  const fr2a = "Consulte su contenido con el número de expediente y la clave en ";
-  const url1 = "https://ugel-sanaurelio.example";
+  const fr2 = "Área de Gestión de la Educación Básica Alternativa y Técnico Productiva";
 
   const anchorY = 256; // raised to stay above footer line
 
@@ -108,22 +108,8 @@ export function drawChrome(doc, { conMembreteCompleto = false, banner, expedient
   doc.text(fr1, 9, anchorY, { angle: 90 });
 
   // Column 2 (x=13)
-  doc.text(fr2a, 13, anchorY, { angle: 90 });
+  doc.text(fr2, 13, anchorY, { angle: 90 });
 
-  // Blue, bold, underlined, clickable URL at the end of Column 2
-  const prefijoLength = doc.getTextWidth(fr2a);
-  const yUrl = anchorY - prefijoLength;
-  const urlLength = doc.getTextWidth(url1);
-
-  doc.setFont("Arial", "bolditalic");
-  doc.setTextColor(5, 99, 193); // #0563C1 azul
-  doc.textWithLink(url1, 13, yUrl, { url: url1, angle: 90 });
-
-  // Draw manual underline under URL
-  doc.setDrawColor(5, 99, 193);
-  doc.setLineWidth(0.12);
-  doc.line(13.8, yUrl, 13.8, yUrl - urlLength);
-  
   doc.restoreGraphicsState(); // Restore state
 
   // 3) E-SINAD Footer
@@ -141,33 +127,28 @@ function dibujarPieEsinad(doc, { expediente = '', clave = '' } = {}) {
 
   // 2) Marco del QR = 4 esquinas (el QR se pega a mano)
   marcoEsquinasQR(doc, 5.2, 263.4, 29.5, 4);
-  doc.setFont("Arial", "normal"); doc.setFontSize(6); doc.setTextColor(130, 130, 130);
-  doc.text(["Código QR", "de verificación"], 19.95, 277.5, { align: "center" });
 
   // 3) EXPEDIENTE / CLAVE (Arial 7 negrita, negro)
   doc.setTextColor(0, 0, 0);
   doc.setFont("Arial", "bold"); doc.setFontSize(7);
-  doc.text(`EXPEDIENTE: ${expediente ? `SA2026-INT-${expediente}` : 'por asignar'}`, 41.6, 264);
+  doc.text(`EXPEDIENTE: ${expediente ? `MUESTRA-${expediente}` : 'por asignar'}`, 41.6, 264);
   doc.text(`CLAVE: ${clave || 'por asignar'}`, 98.3, 264);
 
   // 4) Texto legal (Arial MT 7, JUSTIFICADO, ancho 89 mm -> 5 líneas)
   doc.setFont("Arial", "normal"); doc.setFontSize(7);
-  const legal = "La UGEL San Aurelio es una entidad ficticia. Las personas, las instituciones y los datos de este documento de muestra también lo son. No tiene valor oficial.";
+  const legal = "Documento de muestra elaborado con datos de ejemplo para proteger la información personal. No reemplaza al documento oficial que se tramita por mesa de partes.";
   doc.text(legal, 41.6, 269, { maxWidth: 89, align: "justify", lineHeightFactor: 1.25 });
-
-  // 5) URL esinad (Arial 6.5 negrita)
-  doc.setFont("Arial", "bold"); doc.setFontSize(6.5);
-  const esinadUrl = "https://ugel-sanaurelio.example/consulta";
-  doc.textWithLink(esinadUrl, 41.6, 285, { url: esinadUrl });
 
   // 6) Bloque derecho: www.ugel (rojo, centrado vertical) | barra roja | dirección (negro)
   doc.setFont("Arial", "bold"); doc.setFontSize(7); doc.setTextColor(...RED);
-  doc.text("ugel-sanaurelio.example", 132, 276.6, { baseline: "middle" });
+  doc.text("www.ugel03.gob.pe", 135, 276.6, { baseline: "middle" });
   doc.setDrawColor(...RED); doc.setLineWidth(0.6);
   doc.line(162, 270.9, 162, 282.3);
   doc.setTextColor(0, 0, 0); doc.setFont("Arial", "normal"); doc.setFontSize(6.5);
-  doc.text("Av. Los Ceibos 250", 165, 272.5);
-  doc.text("Mesa de partes virtual", 165, 275.5);
+  doc.text("Av. Iquitos 918 La Victoria, Lima 13", 165, 272.5);
+  doc.text("T: (01) 427-3210 / (01) 426-2627", 165, 275.5);
+  doc.text("(01) 561-9184 / (01) 426-1562", 165, 278.5);
+  doc.text("(01) 206-6666", 165, 281.5);
   doc.setFont("Arial", "normal");
   doc.setFontSize(10.5);
   doc.setTextColor(0, 0, 0);
@@ -194,8 +175,8 @@ export function drawSignatureBlock(doc, name, cargo, yStart) {
   
   let line1 = cleanName.toUpperCase();
   let line2 = cleanCargo;
-  let line3 = "AGEBATP – UGEL SAN AURELIO";
-  let line4 = "Unidad de Gestión Educativa Local San Aurelio";
+  let line3 = "AGEBATP – UGEL N° 03";
+  let line4 = "Unidad de Gestión Educativa Local N° 03";
   
   const isEBA = cleanCargo.toLowerCase().includes("eba") || cleanName.toLowerCase().includes("elena") || cleanName.toLowerCase().includes("marta") || cleanName.toLowerCase().includes("irene");
   const isETP = cleanCargo.toLowerCase().includes("etp") || cleanCargo.toLowerCase().includes("técnico") || cleanName.toLowerCase().includes("diego") || cleanName.toLowerCase().includes("bruno") || cleanName.toLowerCase().includes("paula") || cleanName.toLowerCase().includes("noelia") || cleanName.toLowerCase().includes("carla");
@@ -203,21 +184,21 @@ export function drawSignatureBlock(doc, name, cargo, yStart) {
   if (cleanName.toLowerCase().includes("elena") && cleanName.toLowerCase().includes("campos")) {
     line1 = "ELENA CAMPOS REY";
     line2 = "Especialista EBA de Educación Básica Alternativa y Técnico Productiva";
-    line3 = "UGEL San Aurelio — AGEBATP — EBA";
+    line3 = "UGEL 03 — AGEBATP — EBA";
   } else if (cleanName.toLowerCase().includes("irene") && cleanName.toLowerCase().includes("vega")) {
     line1 = "IRENE LUCÍA VEGA MOLINA";
     line2 = "Asistente de Monitoreo y Evaluación Pedagógica de EBA";
-    line3 = "UGEL San Aurelio — AGEBATP — EBA";
+    line3 = "UGEL 03 — AGEBATP — EBA";
   } else if (cleanName.toLowerCase().includes("noelia") && cleanName.toLowerCase().includes("noelia")) {
     line1 = "NOELIA RUTH FERRER GIL";
     line2 = "Asistente de Monitoreo y Evaluación Pedagógica de ETP";
-    line3 = "UGEL San Aurelio — AGEBATP — ETP";
+    line3 = "UGEL 03 — AGEBATP — ETP";
   } else if (/jefa/i.test(cleanCargo)) {
-    line3 = "UGEL San Aurelio — AGEBATP";
+    line3 = "UGEL 03 — AGEBATP";
   } else if (isEBA) {
-    line3 = "UGEL San Aurelio — AGEBATP — EBA";
+    line3 = "UGEL 03 — AGEBATP — EBA";
   } else if (isETP) {
-    line3 = "UGEL San Aurelio — AGEBATP — ETP";
+    line3 = "UGEL 03 — AGEBATP — ETP";
   }
   
   doc.setFont("Arial", "bold");

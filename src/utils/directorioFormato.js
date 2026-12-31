@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    DIRECTORIO FORMATO — UTILIDADES DE RENDERIZADO Y METRICAS
-   AGEBATP UGEL San Aurelio
+   AGEBATP UGEL 03
    ═══════════════════════════════════════════════════════════ */
 
 /** Determina si existe un dato valido (no nulo, no indefinido, no vacio). El numero 0 si es dato. */
@@ -31,14 +31,14 @@ export function numeroFormulario(v) {
 
 /** Retorna la metadata visual del tipo de gestion institucional (3 estados + sin dato). */
 export function gestionMeta(tipoGestion) {
-    if (!tipoGestion) return { etiqueta: "SIN DATO", bg: "#F1F5F9", color: "#64748B", borde: "#E2E8F0" };
+    if (!tipoGestion) return { etiqueta: "SIN DATO", bg: "#F2F2F2", color: "#6B6B6B", borde: "#E4E4E4" };
     const t = String(tipoGestion)
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^A-Z0-9]/gi, "")
         .toUpperCase();
 
     if (t.includes("PARROQUIAL")) {
-        return { etiqueta: "PARROQUIAL", bg: "#EEF2FF", color: "#4338CA", borde: "#C7D2FE" };
+        return { etiqueta: "PARROQUIAL", bg: "#F2F2F2", color: "#585858", borde: "#D0D0D0" };
     }
     if (t.includes("CONVENIO")) {
         return { etiqueta: "CONVENIO", bg: "#FFFBEB", color: "#B45309", borde: "#FDE68A" };
@@ -46,7 +46,7 @@ export function gestionMeta(tipoGestion) {
     if (t.includes("ESTATAL")) {
         return { etiqueta: "ESTATAL", bg: "#F0FDF4", color: "#15803D", borde: "#BBF7D0" };
     }
-    return { etiqueta: "SIN DATO", bg: "#F1F5F9", color: "#64748B", borde: "#E2E8F0" };
+    return { etiqueta: "SIN DATO", bg: "#F2F2F2", color: "#6B6B6B", borde: "#E4E4E4" };
 }
 
 /** Obtiene el nombre formateado del director a partir del objeto institucional. */
@@ -80,11 +80,11 @@ export function situacionBadgeStyle(situacion) {
 
     if (s.includes("NOMBRADO")) return { bg: "#F0FDF4", color: "#15803D", borde: "#BBF7D0" };
     if (s.includes("CONTRATADO")) return { bg: "#FFFBEB", color: "#B45309", borde: "#FDE68A" };
-    if (s.includes("DESIGNADO")) return { bg: "#EEF2FF", color: "#4338CA", borde: "#C7D2FE" };
-    if (s.includes("ENCARGADO")) return { bg: "#F0FDFA", color: "#0F766E", borde: "#99F6E4" };
+    if (s.includes("DESIGNADO")) return { bg: "#F2F2F2", color: "#585858", borde: "#D0D0D0" };
+    if (s.includes("ENCARGADO")) return { bg: "#F5F5F5", color: "#717171", borde: "#D0D0D0" };
     if (s.includes("VACANTE")) return { bg: "#FEF2F2", color: "#B91C1C", borde: "#FECACA" };
-    if (s.includes("DESTACADO")) return { bg: "#FAF5FF", color: "#7C3AED", borde: "#E9D5FF" };
-    return { bg: "#F1F5F9", color: "#64748B", borde: "#E2E8F0" };
+    if (s.includes("DESTACADO")) return { bg: "#FBF2F3", color: "#8C1D2B", borde: "#E8CDD0" };
+    return { bg: "#F2F2F2", color: "#6B6B6B", borde: "#E4E4E4" };
 }
 
 /** Genera texto de cobertura para subtitulos de graficos. */

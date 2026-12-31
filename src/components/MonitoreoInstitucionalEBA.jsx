@@ -13,20 +13,20 @@ import {
   RANKING_ITEMS_CRITICOS_2026
 } from "../data/monitoreoInstitucionalEBAData";
 
-/* Paleta Institucional MINEDU - UGEL San Aurelio */
+/* Paleta Institucional MINEDU - UGEL 03 */
 const C = {
-  navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
-  bg: "#F8FAFC",
+  navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
+  bg: "#FAFAFA",
   red: "#B91C1C", redLight: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberLight: "#FFFBEB", amberBorder: "#FDE68A",
   green: "#15803D", greenLight: "#F0FDF4", greenBorder: "#BBF7D0",
-  blueLight: "#EFF6FF", blueBorder: "#BFDBFE",
+  blueLight: "#F4F4F4", blueBorder: "#D4D4D4",
   white: "#FFFFFF",
-  purple: "#7C3AED", teal: "#0F766E"
+  purple: "#8C1D2B", teal: "#717171"
 };
 
 /* Iconos SVG Estilizados */
@@ -209,13 +209,13 @@ export default function MonitoreoInstitucionalEBA() {
         padding: "24px 28px",
         color: C.white,
         marginBottom: 24,
-        boxShadow: "0 4px 14px rgba(12,25,41,0.12)"
+        boxShadow: "0 4px 14px rgba(43, 43, 43,0.12)"
       }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
           <div>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.12)", padding: "4px 10px", borderRadius: 6, fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10 }}>
               {I.building(14, C.gold2)}
-              <span>UGEL San Aurelio · AGEBATP · II SEMESTRE 2026</span>
+              <span>UGEL 03 · AGEBATP · II SEMESTRE 2026</span>
             </div>
             <h1 style={{ fontSize: "1.6rem", fontWeight: 700, margin: "0 0 6px", fontFamily: "'DM Serif Display', serif", letterSpacing: "-0.01em" }}>
               Monitoreo Institucional — Educación Básica Alternativa
@@ -283,7 +283,7 @@ export default function MonitoreoInstitucionalEBA() {
           <div style={{ background: "rgba(255,255,255,0.08)", padding: "10px 14px", borderRadius: 8 }}>
             <div style={{ fontSize: "0.72rem", color: C.g300, textTransform: "uppercase", fontWeight: 700 }}>CEBAs Evaluados</div>
             <div style={{ fontSize: "1.45rem", fontWeight: 800, color: C.white, marginTop: 2 }}>
-              {METRICAS_CONSOLIDADAS_2026.totalCebas} <span style={{ fontSize: "0.78rem", fontWeight: 500, color: C.gold2 }}>(100% UGEL San Aurelio)</span>
+              {METRICAS_CONSOLIDADAS_2026.totalCebas} <span style={{ fontSize: "0.78rem", fontWeight: 500, color: C.gold2 }}>(100% UGEL 03)</span>
             </div>
           </div>
           <div style={{ background: "rgba(255,255,255,0.08)", padding: "10px 14px", borderRadius: 8 }}>
@@ -603,7 +603,7 @@ export default function MonitoreoInstitucionalEBA() {
                   Alertas Críticas y Aspectos con Mayor Índice de Incumplimiento
                 </h3>
                 <p style={{ margin: "2px 0 0", fontSize: "0.78rem", color: C.g500 }}>
-                  Indicadores que registran menor porcentaje de conformidad en la red de 17 CEBAs de la UGEL San Aurelio
+                  Indicadores que registran menor porcentaje de conformidad en la red de 17 CEBAs de la UGEL 03
                 </p>
               </div>
             </div>

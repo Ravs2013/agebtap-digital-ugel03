@@ -1,5 +1,5 @@
 /* JUEGOS FLORALES: padrón de participantes
-   Datos ficticios: no corresponden a personas, instituciones ni proyectos reales. */
+   Datos de ejemplo. */
 
 export const IIEE_UGEL = [
   {
@@ -114,7 +114,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 1",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ART-F-01",
@@ -125,7 +125,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 2",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ART-F-02",
@@ -136,7 +136,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 3",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ART-F-03",
@@ -147,7 +147,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 4",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ART-F-04",
@@ -158,7 +158,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 5",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ART-H-01",
@@ -169,7 +169,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 6",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ART-H-02",
@@ -180,7 +180,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Arte tradicional",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 7",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BUR-E-01",
@@ -191,7 +191,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Baile urbano",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 8",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BUR-E-02",
@@ -202,7 +202,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Baile urbano",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 9",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BUR-F-01",
@@ -213,7 +213,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Baile urbano",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 10",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BUR-F-02",
@@ -224,7 +224,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Baile urbano",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 11",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BUR-F-03",
@@ -235,7 +235,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Baile urbano",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 12",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BUR-F-04",
@@ -246,7 +246,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Baile urbano",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 13",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BAN-F-01",
@@ -257,7 +257,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Banda escolar de música",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 14",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BAN-F-02",
@@ -268,7 +268,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Banda escolar de música",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 15",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-BAN-F-03",
@@ -279,7 +279,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Banda escolar de música",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 16",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-D-01",
@@ -290,7 +290,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 17",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-D-02",
@@ -301,7 +301,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 18",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-D-03",
@@ -312,7 +312,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 19",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-D-04",
@@ -323,7 +323,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 20",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-E-01",
@@ -334,7 +334,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 21",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-E-02",
@@ -345,7 +345,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 22",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-E-03",
@@ -356,7 +356,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 23",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-E-04",
@@ -367,7 +367,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 24",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-F-01",
@@ -378,7 +378,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 25",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-F-02",
@@ -389,7 +389,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 26",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-F-03",
@@ -400,7 +400,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 27",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-CSO-F-04",
@@ -411,7 +411,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Canto solista",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 28",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-COR-F-01",
@@ -422,7 +422,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Corto audiovisual",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 29",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-COR-F-02",
@@ -433,7 +433,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Corto audiovisual",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 30",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-D-01",
@@ -444,7 +444,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 31",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-D-02",
@@ -455,7 +455,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 32",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-D-03",
@@ -466,7 +466,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 33",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-E-01",
@@ -477,7 +477,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 34",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-E-02",
@@ -488,7 +488,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 35",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-E-03",
@@ -499,7 +499,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 36",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-E-04",
@@ -510,7 +510,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 37",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-F-01",
@@ -521,7 +521,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 38",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-F-02",
@@ -532,7 +532,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 39",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-F-03",
@@ -543,7 +543,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 40",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-F-04",
@@ -554,7 +554,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 41",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-H-01",
@@ -565,7 +565,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 42",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-DAN-H-02",
@@ -576,7 +576,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Danza tradicional",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 43",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-D-01",
@@ -587,7 +587,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 44",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-D-02",
@@ -598,7 +598,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 45",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-E-01",
@@ -609,7 +609,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 46",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-E-02",
@@ -620,7 +620,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 47",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-E-03",
@@ -631,7 +631,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 48",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-E-04",
@@ -642,7 +642,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 49",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-F-01",
@@ -653,7 +653,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 50",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-F-02",
@@ -664,7 +664,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 51",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-F-03",
@@ -675,7 +675,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 52",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ENS-F-04",
@@ -686,7 +686,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Ensamble instrumental",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 53",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ESC-E-01",
@@ -697,7 +697,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Escultura",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 54",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ESC-F-01",
@@ -708,7 +708,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Escultura",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 55",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ESC-F-02",
@@ -719,7 +719,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Escultura",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 56",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ESC-F-03",
@@ -730,7 +730,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Escultura",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 57",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-ESC-F-04",
@@ -741,7 +741,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Escultura",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 58",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-E-01",
@@ -752,7 +752,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 59",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-E-02",
@@ -763,7 +763,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 60",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-E-03",
@@ -774,7 +774,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 61",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-E-04",
@@ -785,7 +785,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 62",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-F-01",
@@ -796,7 +796,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 63",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-F-02",
@@ -807,7 +807,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 64",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-F-03",
@@ -818,7 +818,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 65",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-FOT-F-04",
@@ -829,7 +829,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Fotografía",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 66",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-D-01",
@@ -840,7 +840,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 67",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-D-02",
@@ -851,7 +851,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 68",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-D-03",
@@ -862,7 +862,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 69",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-D-04",
@@ -873,7 +873,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 70",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-E-01",
@@ -884,7 +884,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 71",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-E-02",
@@ -895,7 +895,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 72",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-F-01",
@@ -906,7 +906,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 73",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-F-02",
@@ -917,7 +917,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 74",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-HIS-F-03",
@@ -928,7 +928,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Historietas interactivas",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 75",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-D-01",
@@ -939,7 +939,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 76",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-D-02",
@@ -950,7 +950,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 77",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-D-03",
@@ -961,7 +961,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 78",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-D-04",
@@ -972,7 +972,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 79",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-E-01",
@@ -983,7 +983,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 80",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-E-02",
@@ -994,7 +994,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 81",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-E-03",
@@ -1005,7 +1005,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 82",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-E-04",
@@ -1016,7 +1016,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 83",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-F-01",
@@ -1027,7 +1027,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 84",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-F-02",
@@ -1038,7 +1038,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 85",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-F-03",
@@ -1049,7 +1049,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 86",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-F-04",
@@ -1060,7 +1060,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 87",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-H-01",
@@ -1071,7 +1071,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 88",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-H-02",
@@ -1082,7 +1082,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 89",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-PIN-H-03",
@@ -1093,7 +1093,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Pintura",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 90",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-D-01",
@@ -1104,7 +1104,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 91",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-D-02",
@@ -1115,7 +1115,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 92",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-D-03",
@@ -1126,7 +1126,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 93",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-D-04",
@@ -1137,7 +1137,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 94",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-E-01",
@@ -1148,7 +1148,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 95",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-E-02",
@@ -1159,7 +1159,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 96",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-E-03",
@@ -1170,7 +1170,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 97",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-E-04",
@@ -1181,7 +1181,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 98",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-F-01",
@@ -1192,7 +1192,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 99",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-F-02",
@@ -1203,7 +1203,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Luz de invierno",
     "seudonimo": "Seudónimo 100",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-F-03",
@@ -1214,7 +1214,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Voces del patio",
     "seudonimo": "Seudónimo 101",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-POE-F-04",
@@ -1225,7 +1225,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Poesía",
     "titulo": "Danza del amanecer",
     "seudonimo": "Seudónimo 102",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-D-01",
@@ -1236,7 +1236,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "Colores de mi barrio",
     "seudonimo": "Seudónimo 103",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-D-02",
@@ -1247,7 +1247,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "Raíces",
     "seudonimo": "Seudónimo 104",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-D-03",
@@ -1258,7 +1258,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "El viaje de la semilla",
     "seudonimo": "Seudónimo 105",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-E-01",
@@ -1269,7 +1269,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "Canto a la lluvia",
     "seudonimo": "Seudónimo 106",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-E-02",
@@ -1280,7 +1280,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "Ritmo de esquina",
     "seudonimo": "Seudónimo 107",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-F-01",
@@ -1291,7 +1291,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "La casa de papel",
     "seudonimo": "Seudónimo 108",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   },
   {
     "codigo": "JF26-TEA-F-02",
@@ -1302,7 +1302,7 @@ export const PARTICIPANTES_SICE = [
     "disciplina": "Teatro",
     "titulo": "Memoria de barro",
     "seudonimo": "Seudónimo 109",
-    "enlace": "https://ugel-sanaurelio.example/obra"
+    "enlace": "https://ugel03.example/obra"
   }
 ];
 

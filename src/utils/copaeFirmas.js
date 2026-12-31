@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRECONGRESO COPAE UGEL San Aurelio — PANEL DE FIRMAS OFICIAL (2 JURADOS)
+   PRECONGRESO COPAE UGEL 03 — PANEL DE FIRMAS OFICIAL (2 JURADOS)
    Gobernanza centralizada de firmas diferidas.
    Las firmas y datos de los 2 jurados se registran una sola vez y se
    aplican automáticamente a todas las fichas de evaluación y al consolidado.
@@ -21,9 +21,9 @@ export function panelVacioCOPAE() {
         numeroJurado: slot,
         slot,
         nombreCompleto: jOficial?.nombreCompleto || `Jurado Evaluador N.° ${slot}`,
-        cargo: jOficial?.cargo || `Jurado Evaluador ${slot} — Precongreso COPAE UGEL San Aurelio`,
+        cargo: jOficial?.cargo || `Jurado Evaluador ${slot} — Precongreso COPAE UGEL 03`,
         dni: '',
-        correo: jOficial?.correo || `jurado${slot}copae@ugel-sanaurelio.example`,
+        correo: jOficial?.correo || `jurado${slot}copae@ugel03.example`,
         firmaDataUrl: null,
         actualizadoEn: null
       };

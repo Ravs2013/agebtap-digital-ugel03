@@ -81,7 +81,7 @@ export default function CYESelectorProyecto({
           placeholder="Buscar I. E., proyecto o N.°"
           style={{ ...S.input, paddingRight: 36, background: C.g50 }}
         />
-        <span style={{ position: 'absolute', right: 26, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8', display: 'flex' }}>
+        <span style={{ position: 'absolute', right: 26, top: '50%', transform: 'translateY(-50%)', color: '#8F8F8F', display: 'flex' }}>
           <Icon name="search" size={15} />
         </span>
       </div>
@@ -110,7 +110,7 @@ export default function CYESelectorProyecto({
               style={{
                 background: C.white, border: `1px solid ${nsp ? '#FCA5A5' : (registrada ? '#BBF7D0' : C.border)}`,
                 borderLeft: `5px solid ${colorBorde}`, borderRadius: 8, padding: 14, cursor: 'pointer',
-                display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 1px 4px rgba(15,23,42,0.04)'
+                display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 1px 4px rgba(26, 26, 26,0.04)'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
@@ -129,7 +129,7 @@ export default function CYESelectorProyecto({
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
                   {nsp && <span style={S.chip('#FEE2E2', C.red, '#FCA5A5')}>INCOMPARECENCIA (NSP)</span>}
                   {!nsp && registrada && <span style={S.chip('#F0FDF4', C.green, '#BBF7D0')}>EVALUADA / CERRADA ({puntos} pts)</span>}
-                  {!nsp && borrador && <span style={S.chip('#EFF6FF', C.navy3, '#BFDBFE')}>EN BORRADOR ({puntos} pts)</span>}
+                  {!nsp && borrador && <span style={S.chip('#F4F4F4', C.navy3, '#D4D4D4')}>EN BORRADOR ({puntos} pts)</span>}
                   {!nsp && mia?.puntajes?.D12?.nsp && <span style={S.chip('#FEF3C7', '#B45309', '#FCD34D')}>D12: NSP (0 pts)</span>}
                   {!nsp && !mia && <span style={S.chip(C.g50, C.g500, C.g200)}>PENDIENTE</span>}
                   {esStaff && p.estadoAdmision === 'observado' && <span style={S.chip('#FFFBEB', C.amber, '#FDE68A')}>OBSERVADO</span>}
@@ -166,9 +166,9 @@ export default function CYESelectorProyecto({
                       <span style={{ fontSize: 11, fontWeight: 700, color: C.g500 }}>Su estado:</span>
                       <span style={{
                         fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4,
-                        background: registrada ? '#F0FDF4' : (borrador ? '#EFF6FF' : C.g100),
+                        background: registrada ? '#F0FDF4' : (borrador ? '#F4F4F4' : C.g100),
                         color: registrada ? C.green : (borrador ? C.navy3 : C.g500),
-                        border: `1px solid ${registrada ? '#BBF7D0' : (borrador ? '#BFDBFE' : C.g200)}`
+                        border: `1px solid ${registrada ? '#BBF7D0' : (borrador ? '#D4D4D4' : C.g200)}`
                       }}>
                         {registrada ? 'Calificación registrada' : (borrador ? 'Borrador en curso' : 'Pendiente de calificar')}
                       </span>
@@ -182,7 +182,7 @@ export default function CYESelectorProyecto({
                       onClick={e => e.stopPropagation()}
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: C.sky,
-                        textDecoration: 'none', background: '#F0F9FF', border: '1px solid #BAE6FD', padding: '3px 8px', borderRadius: 4, marginLeft: 4
+                        textDecoration: 'none', background: '#F6F6F6', border: '1px solid #D4D4D4', padding: '3px 8px', borderRadius: 4, marginLeft: 4
                       }}
                     >
                       <Icon name="externalLink" size={11} color={C.sky} /> Portafolio
@@ -232,7 +232,7 @@ export default function CYESelectorProyecto({
                     style={{
                       background: nsp ? C.red : (registrada ? C.green : C.navy3), color: C.white, border: 'none', borderRadius: 6,
                       padding: '7px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
-                      boxShadow: nsp ? '0 2px 6px rgba(220,38,38,0.25)' : (registrada ? '0 2px 6px rgba(22,163,74,0.25)' : '0 2px 6px rgba(12,25,41,0.25)')
+                      boxShadow: nsp ? '0 2px 6px rgba(220,38,38,0.25)' : (registrada ? '0 2px 6px rgba(22,163,74,0.25)' : '0 2px 6px rgba(43, 43, 43,0.25)')
                     }}
                   >
                     {nsp ? 'Ver Ficha NSP →' : (registrada ? 'Ver Ficha →' : 'Evaluar Ficha →')}

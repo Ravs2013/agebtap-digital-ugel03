@@ -18,14 +18,14 @@ import { ANTECEDENTES_2026 } from '../data/antecedentes2026';
 import { hoyISO } from '../utils/fechas';
 
 const C = {
-  navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
+  navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF", blueBorder: "#DBEAFE",
+  blue: "#717171", blueBg: "#F4F4F4", blueBorder: "#E6E6E6",
   white: "#FFFFFF",
 };
 
@@ -73,7 +73,7 @@ async function extraerFichaDiaLogroConIA(images, programa, onProgress) {
   if (onProgress) onProgress("Iniciando extracción con Gemini 2.5 Pro...", 55);
 
   const prompt = programa === 'ETP'
-    ? `Eres un extractor de datos de fichas oficiales de monitoreo de la Feria de Emprendimiento (CETPRO / UGEL San Aurelio, Perú).
+    ? `Eres un extractor de datos de fichas oficiales de monitoreo de la Feria de Emprendimiento (CETPRO / UGEL 03, Perú).
 Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código \`\`\`json).
 Esquema de salida JSON:
 {
@@ -105,7 +105,7 @@ Esquema de salida JSON:
   "aspectosPorMejorar": string,
   "compromisoMejora": string
 }`
-    : `Eres un extractor de datos de fichas oficiales de monitoreo del Primer Día del Logro (CEBA / UGEL San Aurelio, Perú).
+    : `Eres un extractor de datos de fichas oficiales de monitoreo del Primer Día del Logro (CEBA / UGEL 03, Perú).
 Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown, sin bloques de código \`\`\`json).
 Esquema de salida JSON:
 {
@@ -157,7 +157,7 @@ Esquema de salida JSON:
 
 async function generarInformeDiaLogroIA(payload, onProgress) {
   const model = await getChatModel();
-  const prompt = `Eres un especialista pedagógico del AGEBATP de la UGEL San Aurelio (Perú).
+  const prompt = `Eres un especialista pedagógico del AGEBATP de la UGEL 03 (Perú).
 Genera un informe detallado sobre el ${payload.programa === 'ETP' ? 'Día del Emprendimiento (Feria de Emprendimiento CETPRO)' : 'Primer Día del Logro (CEBA)'}.
 Especialista: ${payload.especialista.nombre} (${payload.especialista.cargo})
 Programa: ${payload.programa}
@@ -400,7 +400,7 @@ export default function WizardDiaLogro({ onClose, onSaved, initialData = null })
   };
 
   const S = {
-    overlay: { position: "fixed", inset: 0, background: "rgba(12,25,41,0.7)", backdropFilter: "blur(4px)", zIndex: 200, display: "flex", justifyContent: "center", alignItems: "center", padding: 20 },
+    overlay: { position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.7)", backdropFilter: "blur(4px)", zIndex: 200, display: "flex", justifyContent: "center", alignItems: "center", padding: 20 },
     modal: { background: C.white, width: "100%", maxWidth: 1000, height: "90vh", borderRadius: 14, display: "flex", flexDirection: "column", overflow: "hidden", boxShadow: "0 20px 50px rgba(0,0,0,0.3)" },
     header: { padding: "16px 24px", background: C.navy1, color: C.white, display: "flex", justifyContent: "space-between", alignItems: "center" },
     body: { flex: 1, padding: 24, overflowY: "auto", background: C.g50 },

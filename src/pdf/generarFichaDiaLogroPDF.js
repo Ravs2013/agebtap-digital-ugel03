@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial } from './membrete';
 import { FONT_CURSIVA } from './fuentesLibres';
@@ -69,7 +69,7 @@ export function generarFichaDiaLogroPDF(fichaData, bannerDataURL) {
   // Título Principal
   doc.setFont("Arial", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(12, 25, 41); // navy1
+  doc.setTextColor(43, 43, 43); // navy1
   doc.text("FICHA DE MONITOREO DEL PRIMER DÍA DEL LOGRO 2026", myM.pageW / 2, yCursor, { align: 'center' });
   yCursor += 6;
 
@@ -85,7 +85,7 @@ export function generarFichaDiaLogroPDF(fichaData, bannerDataURL) {
     margin: { left: myM.left, right: myM.right },
     tableWidth: myCONTENT_W,
     styles: { font: "Arial", fontSize: 8, cellPadding: 2, lineColor: [180, 180, 180], lineWidth: 0.2, textColor: [0, 0, 0] },
-    headStyles: { fillColor: [242, 242, 242], textColor: [12, 25, 41], fontStyle: 'bold', halign: 'center' },
+    headStyles: { fillColor: [242, 242, 242], textColor: [43, 43, 43], fontStyle: 'bold', halign: 'center' },
     body: [
       [
         { content: "DATOS GENERALES", colSpan: 6, styles: { fillColor: [240, 244, 248], fontStyle: 'bold', halign: 'left', fontSize: 8.5 } }
@@ -96,7 +96,7 @@ export function generarFichaDiaLogroPDF(fichaData, bannerDataURL) {
       ],
       [
         { content: `Nombre del CEBA: ${dg.nombreCEBA || ''}`, colSpan: 3 },
-        { content: `UGEL: ${dg.ugel || 'San Aurelio'}    Red: ${dg.red || ''}`, colSpan: 3 }
+        { content: `UGEL: ${dg.ugel || '03'}    Red: ${dg.red || ''}`, colSpan: 3 }
       ],
       [
         { content: `CICLO: ${dg.cicloAvanzado ? '[X] AVANZADO' : '[  ] AVANZADO'}   ${dg.cicloInicialIntermedio ? '[X] INICIAL-INTERMEDIO' : '[  ] INICIAL-INTERMEDIO'}`, colSpan: 3 },
@@ -187,7 +187,7 @@ export function generarFichaDiaLogroPDF(fichaData, bannerDataURL) {
     margin: { left: myM.left, right: myM.right },
     tableWidth: myCONTENT_W,
     styles: { font: "Arial", fontSize: 7.5, cellPadding: 2, lineColor: [180, 180, 180], lineWidth: 0.2, textColor: [0, 0, 0] },
-    headStyles: { fillColor: [18, 34, 64], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center', fontSize: 8 },
+    headStyles: { fillColor: [60, 60, 60], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center', fontSize: 8 },
     head: [
       ["CRITERIOS DE EVALUACIÓN", "Inicio (C)", "Proceso (B)", "Logrado (A)", "Eval."]
     ],
@@ -203,7 +203,7 @@ export function generarFichaDiaLogroPDF(fichaData, bannerDataURL) {
     margin: { left: myM.left, right: myM.right },
     tableWidth: myCONTENT_W,
     styles: { font: "Arial", fontSize: 8, cellPadding: 2.5, lineColor: [180, 180, 180], lineWidth: 0.2, textColor: [0, 0, 0] },
-    headStyles: { fillColor: [240, 244, 248], textColor: [12, 25, 41], fontStyle: 'bold', halign: 'left', fontSize: 8.5 },
+    headStyles: { fillColor: [240, 244, 248], textColor: [43, 43, 43], fontStyle: 'bold', halign: 'left', fontSize: 8.5 },
     head: [["COMPROMISO DEL DIRECTOR(A)"]],
     body: [
       [{ content: compromisoText || 'Sin compromisos registrados.', styles: { minCellHeight: 18 } }]

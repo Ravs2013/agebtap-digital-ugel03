@@ -75,7 +75,7 @@ export default function CYEAnexoPlegable({
         border: `1px solid ${esNsp ? '#FCD34D' : (completo ? '#BBF7D0' : C.border)}`,
         borderLeft: `5px solid ${esNsp ? '#D97706' : (completo ? C.green : (abierto ? C.gold : C.navy3))}`,
         borderRadius: 8,
-        boxShadow: abierto ? '0 4px 14px rgba(27,58,92,0.10)' : '0 1px 4px rgba(15,23,42,0.04)',
+        boxShadow: abierto ? '0 4px 14px rgba(74, 74, 74,0.10)' : '0 1px 4px rgba(26, 26, 26,0.04)',
         overflow: 'hidden',
         scrollMarginTop: 90
       }}
@@ -122,8 +122,8 @@ export default function CYEAnexoPlegable({
 
           {rubrica.anexo === 'D12' && (
             <div style={{
-              background: esNsp ? '#FFFBEB' : '#F8FAFC',
-              border: `1px solid ${esNsp ? '#FCD34D' : '#E2E8F0'}`,
+              background: esNsp ? '#FFFBEB' : '#FAFAFA',
+              border: `1px solid ${esNsp ? '#FCD34D' : '#E4E4E4'}`,
               borderRadius: 8,
               padding: '12px 14px',
               marginBottom: 16,
@@ -223,7 +223,7 @@ export default function CYEAnexoPlegable({
                         </div>
                       )}
                       {acuerdos[`${rubrica.anexo}_${criterio.numero}`] && (
-                        <div style={{ marginTop: 6, fontSize: 11.5, color: C.navy3, background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 4, padding: '5px 8px', lineHeight: 1.45 }}>
+                        <div style={{ marginTop: 6, fontSize: 11.5, color: C.navy3, background: '#F4F4F4', border: '1px solid #D4D4D4', borderRadius: 4, padding: '5px 8px', lineHeight: 1.45 }}>
                           <strong>Acuerdo de calibración:</strong> {acuerdos[`${rubrica.anexo}_${criterio.numero}`]}
                         </div>
                       )}
@@ -238,7 +238,7 @@ export default function CYEAnexoPlegable({
                     </div>
                     <div style={{
                       flexShrink: 0, minWidth: 74, textAlign: 'center', border: `1px solid ${elegido ? C.navy3 : C.border}`,
-                      borderRadius: 6, padding: '4px 8px', background: elegido ? '#EFF6FF' : C.g50
+                      borderRadius: 6, padding: '4px 8px', background: elegido ? '#F4F4F4' : C.g50
                     }}>
                       <div style={{ fontSize: 9.5, fontWeight: 800, color: C.g500, lineHeight: 1.2 }}>
                         {esEscala ? 'VALORACIÓN' : 'PUNTAJE OBTENIDO'}
@@ -263,10 +263,10 @@ export default function CYEAnexoPlegable({
                           style={{
                             position: 'relative', textAlign: 'left', padding: esEscala ? '10px 12px' : '10px 12px 12px',
                             borderRadius: 8, border: `${activo ? 2 : 1}px solid ${activo ? C.navy3 : C.border}`,
-                            background: activo ? '#EFF6FF' : C.white, color: C.g800,
+                            background: activo ? '#F4F4F4' : C.white, color: C.g800,
                             cursor: (soloLectura || esNsp) ? 'default' : 'pointer', fontFamily: FUENTES.sans,
                             opacity: esNsp ? 0.55 : 1,
-                            boxShadow: activo ? '0 2px 8px rgba(27,58,92,0.15)' : 'none', minHeight: esEscala ? 56 : 0
+                            boxShadow: activo ? '0 2px 8px rgba(74, 74, 74,0.15)' : 'none', minHeight: esEscala ? 56 : 0
                           }}
                         >
                           {activo && (

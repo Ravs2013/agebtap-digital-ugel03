@@ -429,7 +429,7 @@ export default function EKPadronTab({
                     <span>Reporte Oficial SICE 2026</span>
                   </div>
                   <div style={{ fontSize: 13.5, color: C.gris700, marginTop: 4, maxWidth: 720, lineHeight: 1.5 }}>
-                    Cargue el archivo Excel <strong>RptJurados.xls</strong> para importar automáticamente todos los proyectos de la UGEL San Aurelio con sus títulos, instituciones educativas, enlaces a carpetas de Google Drive y pseudónimos.
+                    Cargue el archivo Excel <strong>RptJurados.xls</strong> para importar automáticamente todos los proyectos de la UGEL 03 con sus títulos, instituciones educativas, enlaces a carpetas de Google Drive y pseudónimos.
                   </div>
                 </div>
 
@@ -529,10 +529,10 @@ export default function EKPadronTab({
                       </td>
                       <td style={{ ...S.td, fontSize: 13.5, fontWeight: 700, color: C.navy2 }}>
                         {p.institucion?.nombre || p.institucionNombre}
-                        {p.lenguaOriginaria && <span style={{ ...S.chip('#EFF6FF', '#1E40AF', '#BFDBFE'), marginLeft: 6 }}>Lengua originaria</span>}
-                        {p.participanteConDiscapacidad && <span style={{ ...S.chip('#F5F3FF', '#6D28D9', '#DDD6FE'), marginLeft: 6 }}>Ajustes razonables</span>}
+                        {p.lenguaOriginaria && <span style={{ ...S.chip('#F4F4F4', '#4A4A4A', '#D4D4D4'), marginLeft: 6 }}>Lengua originaria</span>}
+                        {p.participanteConDiscapacidad && <span style={{ ...S.chip('#FBF2F3', '#8C1D2B', '#E8CDD0'), marginLeft: 6 }}>Ajustes razonables</span>}
                       </td>
-                      <td style={{ ...S.td, fontSize: 13, color: '#334155' }}>
+                      <td style={{ ...S.td, fontSize: 13, color: '#404040' }}>
                         {p.tituloProyecto || '—'}
                       </td>
                       <td style={{ ...S.td, fontSize: 12, color: C.gris700 }}>
@@ -551,8 +551,8 @@ export default function EKPadronTab({
                         )}
                         {p.urlTrabajo && (
                           <div>
-                            <a href={p.urlTrabajo} target="_blank" rel="noreferrer" style={{ color: '#0284C7', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                              <Icon name="externalLink" size={12} color="#0284C7" /> Ver en Drive ↗
+                            <a href={p.urlTrabajo} target="_blank" rel="noreferrer" style={{ color: '#585858', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                              <Icon name="externalLink" size={12} color="#585858" /> Ver en Drive ↗
                             </a>
                           </div>
                         )}

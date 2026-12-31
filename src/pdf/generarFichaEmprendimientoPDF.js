@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial } from './membrete';
 import { FONT_CURSIVA } from './fuentesLibres';
@@ -69,7 +69,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
   // Título Principal
   doc.setFont("Arial", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(12, 25, 41); // navy1
+  doc.setTextColor(43, 43, 43); // navy1
   doc.text("MONITOREO FERIA DE EMPRENDIMIENTO - CETPRO 2026", myM.pageW / 2, yCursor, { align: 'center' });
   yCursor += 6;
 
@@ -95,7 +95,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
       ],
       [
         { content: `Nombre del CETPRO: ${dg.nombreCETPRO || ''}`, colSpan: 3 },
-        { content: `UGEL: ${dg.ugel || 'San Aurelio'}    Red: ${dg.red || ''}`, colSpan: 3 }
+        { content: `UGEL: ${dg.ugel || '03'}    Red: ${dg.red || ''}`, colSpan: 3 }
       ],
       [
         { content: `CICLO: ${dg.cicloBasicoAuxiliar ? '[X] Básico/Auxiliar' : '[  ] Básico/Auxiliar'}   ${dg.cicloMedioTecnico ? '[X] Medio/Técnico' : '[  ] Medio/Técnico'}`, colSpan: 3 },
@@ -178,7 +178,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
     return [
       { content: def.criterio, styles: { fontStyle: 'bold', fontSize: 7.5, cellWidth: 32 } },
       { content: `${lvl === 4 ? '[ X ]\n' : ''}${def.n4}`, styles: { fontSize: 7, fillColor: lvl === 4 ? [240, 253, 244] : [255, 255, 255] } },
-      { content: `${lvl === 3 ? '[ X ]\n' : ''}${def.n3}`, styles: { fontSize: 7, fillColor: lvl === 3 ? [239, 246, 255] : [255, 255, 255] } },
+      { content: `${lvl === 3 ? '[ X ]\n' : ''}${def.n3}`, styles: { fontSize: 7, fillColor: lvl === 3 ? [244, 244, 244] : [255, 255, 255] } },
       { content: `${lvl === 2 ? '[ X ]\n' : ''}${def.n2}`, styles: { fontSize: 7, fillColor: lvl === 2 ? [255, 251, 235] : [255, 255, 255] } },
       { content: `${lvl === 1 ? '[ X ]\n' : ''}${def.n1}`, styles: { fontSize: 7, fillColor: lvl === 1 ? [254, 242, 242] : [255, 255, 255] } },
       { content: lvl > 0 ? String(lvl) : '—', styles: { fontStyle: 'bold', halign: 'center', fontSize: 8.5, fillColor: [245, 245, 245] } }
@@ -188,7 +188,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
   // Fila Total
   bodyRows.push([
     { content: "TOTAL PUNTOS", colSpan: 5, styles: { fontStyle: 'bold', halign: 'right', fontSize: 8.5, fillColor: [240, 244, 248] } },
-    { content: `${totalScore} / 20`, styles: { fontStyle: 'bold', halign: 'center', fontSize: 9, fillColor: [226, 232, 240] } }
+    { content: `${totalScore} / 20`, styles: { fontStyle: 'bold', halign: 'center', fontSize: 9, fillColor: [228, 228, 228] } }
   ]);
 
   autoTable(doc, {
@@ -196,7 +196,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
     margin: { left: myM.left, right: myM.right },
     tableWidth: myCONTENT_W,
     styles: { font: "Arial", fontSize: 7.5, cellPadding: 2, lineColor: [180, 180, 180], lineWidth: 0.2, textColor: [0, 0, 0] },
-    headStyles: { fillColor: [18, 34, 64], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center', fontSize: 8 },
+    headStyles: { fillColor: [60, 60, 60], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center', fontSize: 8 },
     head: [
       ["CRITERIO", "NIVEL 4 (4 pts)", "NIVEL 3 (3 pts)", "NIVEL 2 (2 pts)", "NIVEL 1 (1 pt)", "NIVEL ALCANZADO"]
     ],
@@ -208,7 +208,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
   // Escala de Puntuación Final
   doc.setFont("Arial", "bold");
   doc.setFontSize(8);
-  doc.setTextColor(12, 25, 41);
+  doc.setTextColor(43, 43, 43);
   doc.text("Puntuación Final:", myM.left, yCursor);
   yCursor += 4;
 
@@ -235,7 +235,7 @@ export function generarFichaEmprendimientoPDF(fichaData, bannerDataURL) {
     margin: { left: myM.left, right: myM.right },
     tableWidth: myCONTENT_W,
     styles: { font: "Arial", fontSize: 8, cellPadding: 2.5, lineColor: [180, 180, 180], lineWidth: 0.2, textColor: [0, 0, 0] },
-    headStyles: { fillColor: [240, 244, 248], textColor: [12, 25, 41], fontStyle: 'bold', halign: 'center', fontSize: 8.5 },
+    headStyles: { fillColor: [240, 244, 248], textColor: [43, 43, 43], fontStyle: 'bold', halign: 'center', fontSize: 8.5 },
     head: [["ASPECTOS POR MEJORAR", "COMPROMISO DE MEJORA"]],
     body: [
       [

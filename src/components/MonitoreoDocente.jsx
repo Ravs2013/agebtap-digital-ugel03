@@ -18,18 +18,18 @@ import {
 import { hoyISO } from '../utils/fechas';
 
 const C = {
-  navy1: "#0C1929", navy2: "#122240", navy3: "#1B3A5C", navy4: "#1E4D7B", navy5: "#2563A0",
-  gold1: "#A16207", gold2: "#CA8A04", gold3: "#FEF9C3",
-  g900: "#0F172A", g800: "#1E293B", g700: "#334155", g600: "#475569",
-  g500: "#64748B", g400: "#94A3B8", g300: "#CBD5E1", g200: "#E2E8F0",
-  g100: "#F1F5F9", g50: "#F8FAFC",
-  bg: "#F5F6FA",
+  navy1: "#2B2B2B", navy2: "#3C3C3C", navy3: "#4A4A4A", navy4: "#585858", navy5: "#717171",
+  gold1: "#B00310", gold2: "#DC0413", gold3: "#FDECEE",
+  g900: "#1A1A1A", g800: "#2B2B2B", g700: "#404040", g600: "#525252",
+  g500: "#6B6B6B", g400: "#8F8F8F", g300: "#CFCFCF", g200: "#E4E4E4",
+  g100: "#F2F2F2", g50: "#FAFAFA",
+  bg: "#F5F5F5",
   red: "#B91C1C", redBg: "#FEF2F2", redBorder: "#FECACA",
   amber: "#B45309", amberBg: "#FFFBEB", amberBorder: "#FDE68A",
   green: "#15803D", greenBg: "#F0FDF4", greenBorder: "#BBF7D0",
-  blue: "#2563A0", blueBg: "#EFF6FF", blueBorder: "#DBEAFE",
+  blue: "#717171", blueBg: "#F4F4F4", blueBorder: "#E6E6E6",
   white: "#FFFFFF",
-  realNavy: "#1E4D7B"
+  realNavy: "#585858"
 };
 
 const LEVEL_COLORS = {
@@ -645,7 +645,7 @@ export default function MonitoreoDocente() {
     label: { fontSize: 11, fontWeight: 700, color: C.g500, marginBottom: 4, display: "block", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'DM Sans'" },
     btn: (bg, color, border) => ({ padding: "8px 16px", borderRadius: 6, border: `1px solid ${border || bg}`, background: bg, color, cursor: "pointer", fontFamily: "'DM Sans'", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 7, transition: "all 0.15s" }),
     progressBar: (pct) => ({ height: 6, background: C.g100, borderRadius: 3, overflow: "hidden", children: { height: "100%", borderRadius: 3, width: `${pct}%`, background: pct < 30 ? C.red : pct < 70 ? C.amber : C.green, transition: "width 0.3s" } }),
-    statCard: (border) => ({ background: C.white, borderRadius: 10, padding: "18px 20px", borderLeft: `4px solid ${border}`, boxShadow: "0 1px 3px rgba(15,23,42,0.06)", borderTop: `1px solid ${C.g100}`, borderRight: `1px solid ${C.g100}`, borderBottom: `1px solid ${C.g100}` })
+    statCard: (border) => ({ background: C.white, borderRadius: 10, padding: "18px 20px", borderLeft: `4px solid ${border}`, boxShadow: "0 1px 3px rgba(26, 26, 26,0.06)", borderTop: `1px solid ${C.g100}`, borderRight: `1px solid ${C.g100}`, borderBottom: `1px solid ${C.g100}` })
   };
 
   return (
@@ -1164,7 +1164,7 @@ export default function MonitoreoDocente() {
 
       {/* DETAIL MODAL (includes Edit & Delete capabilities) */}
       {selectedFicha && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(12,25,41,0.65)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, backdropFilter: "blur(4px)" }} onClick={() => setSelectedFicha(null)}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(43, 43, 43,0.65)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, backdropFilter: "blur(4px)" }} onClick={() => setSelectedFicha(null)}>
           <div style={{ background: C.white, borderRadius: 12, padding: 28, width: "95%", maxWidth: 900, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 12px 40px rgba(0,0,0,0.2)", animation: "fadeIn 0.2s ease" }} onClick={e => e.stopPropagation()}>
             
             {/* Modal Header */}

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   FIRESTORE DB CAPA — EUREKA 2026 (Etapa UGEL — UGEL San Aurelio)
+   FIRESTORE DB CAPA — EUREKA 2026 (Etapa UGEL — UGEL 03)
 
    Colecciones:
      eurekaParticipantes       {id}

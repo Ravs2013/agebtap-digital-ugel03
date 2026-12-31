@@ -2,7 +2,7 @@
    GENERADOR PDF — D2 ANEXO A10 CONSOLIDADO JUEGOS FLORALES JFEN 2026
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { aplicarFuentesArial } from './membrete';
 
@@ -20,7 +20,7 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
   if (bannerDataURL) {
     try {
       const format = typeof bannerDataURL === 'string' && bannerDataURL.startsWith('data:image/png') ? 'PNG' : 'JPEG';
-      doc.addImage(bannerDataURL, format, marginLeft, 8, contentW, contentW / 12);
+      doc.addImage(bannerDataURL, format, marginLeft, 8, contentW, contentW * 182 / 2928);
       y = 34;
     } catch (e) {
       console.warn("Error agregando banner a A10 PDF:", e);
@@ -31,7 +31,7 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
   // Título oficial
   doc.setFont('Arial', 'bold');
   doc.setFontSize(12);
-  doc.setTextColor(18, 34, 64);
+  doc.setTextColor(60, 60, 60);
   doc.text('ANEXO A10 — FORMATO CONSOLIDADO DE EVALUACIÓN', pageW / 2, y, { align: 'center' });
   y += 5;
 
@@ -42,7 +42,7 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
   // Bloque de metadatos del encabezado
   doc.setFont('Arial', 'normal');
   doc.setFontSize(8.5);
-  doc.setTextColor(30, 41, 59);
+  doc.setTextColor(43, 43, 43);
 
   const lugarStr = `${consolidado.region || 'Lima'}/${consolidado.provincia || 'Lima'}/${consolidado.distrito || 'Distrito Central'}`;
   const discStr = `${consolidado.disciplinaLabel || consolidado.disciplinaId || ''}`;
@@ -69,7 +69,7 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
     if (incluirOpcionales) {
       return [
         f.codigoParticipante || f.codigo || '—',
-        f.dreUgel || 'DRE SAN AURELIO / UGEL San Aurelio',
+        f.dreUgel || 'DRE LIMA METROPOLITANA / UGEL 03',
         f.institucion || '—',
         f.tituloObra || '—',
         f.seudonimo || '—',
@@ -82,7 +82,7 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
       ];
     } else {
       return [
-        f.dreUgel || 'DRE SAN AURELIO / UGEL San Aurelio',
+        f.dreUgel || 'DRE LIMA METROPOLITANA / UGEL 03',
         f.institucion || '—',
         f.jurado1 != null ? String(f.jurado1) : '—',
         f.jurado2 != null ? String(f.jurado2) : '—',
@@ -121,14 +121,14 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
     tableWidth: contentW,
     theme: 'grid',
     head: tableHead,
-    headStyles: { fillColor: [27, 58, 92], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' },
+    headStyles: { fillColor: [74, 74, 74], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' },
     styles: { font: 'Arial', fontSize: 7.5, cellPadding: 2, overflow: 'linebreak' },
     columnStyles,
     body: tableBody,
     didParseCell: function(data) {
       const puestoIdx = incluirOpcionales ? 10 : 6;
       if (data.section === 'body' && data.row.raw[puestoIdx] && (data.row.raw[puestoIdx] === '1.°' || data.row.raw[puestoIdx] === '2.°' || data.row.raw[puestoIdx] === '3.°')) {
-        data.cell.styles.fillColor = [241, 245, 249];
+        data.cell.styles.fillColor = [242, 242, 242];
       }
     }
   });
@@ -153,7 +153,7 @@ function dibujarUnicoConsolidadoA10(doc, consolidado, bannerDataURL) {
   // Bloque de 3 Firmas (Jurado 1 y 2 arriba lado a lado, Jurado 3 abajo)
   doc.setFont('Arial', 'bold');
   doc.setFontSize(8.5);
-  doc.setTextColor(18, 34, 64);
+  doc.setTextColor(60, 60, 60);
   doc.text('FIRMAS DEL JURADO CALIFICADOR', marginLeft, y);
   y += 6;
 
@@ -207,7 +207,7 @@ function aplicarPiePaginaA10(doc) {
     doc.setFontSize(7);
     doc.setTextColor(100, 100, 100);
     doc.text(
-      `Bases Específicas JFEN 2026 — RVM N.° 106-2026-MINEDU — Etapa UGEL, Comunicado 01 — UGEL San Aurelio`,
+      `Bases Específicas JFEN 2026 — RVM N.° 106-2026-MINEDU — Etapa UGEL, Comunicado 01 — UGEL 03`,
       pageW / 2,
       202,
       { align: 'center' }

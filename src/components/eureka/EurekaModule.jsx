@@ -62,7 +62,7 @@ function desalineada(ev, participante) {
 }
 
 /**
- * XXXVI FERIA ESCOLAR NACIONAL DE CIENCIA Y TECNOLOGÍA EUREKA 2026 — Etapa UGEL San Aurelio.
+ * XXXVI FERIA ESCOLAR NACIONAL DE CIENCIA Y TECNOLOGÍA EUREKA 2026 — Etapa UGEL 03.
  * Mismo encabezado, subpestañas y bandeja que Crea y Emprende; el logo solo vive en el banner de bienvenida.
  */
 export default function EurekaModule() {
@@ -345,20 +345,20 @@ export default function EurekaModule() {
             <h1 style={{ fontFamily: FUENTES.serif, fontSize: 22, margin: 0, letterSpacing: 0.3, fontWeight: 400 }}>
               XXXVI Feria Escolar Nacional de Ciencia y Tecnología Eureka
             </h1>
-            <div style={{ fontSize: 11, color: C.gold, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 2 }}>
-              Etapa UGEL San Aurelio · DRE San Aurelio · Bases Específicas 2026, Anexo E
+            <div style={{ fontSize: 11, color: '#E4E4E4', fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 2 }}>
+              Etapa UGEL 03 · DRELM · Bases Específicas 2026, Anexo E
             </div>
           </div>
           <button
             type="button"
             onClick={() => setMostrarBases(v => !v)}
-            style={{ background: 'transparent', border: `1px solid ${C.gold}`, color: C.gold, borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: FUENTES.sans, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.45)', color: '#FFFFFF', borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: FUENTES.sans, display: 'inline-flex', alignItems: 'center', gap: 6 }}
           >
-            Disposiciones de las bases <Icon name={mostrarBases ? 'chevronUp' : 'chevronDown'} size={14} color={C.gold} />
+            Disposiciones de las bases <Icon name={mostrarBases ? 'chevronUp' : 'chevronDown'} size={14} color="#FFFFFF" />
           </button>
         </div>
         {mostrarBases && (
-          <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: 14, marginTop: 14, fontSize: 12, color: '#E2E8F0', lineHeight: 1.6 }}>
+          <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: 14, marginTop: 14, fontSize: 12, color: '#E4E4E4', lineHeight: 1.6 }}>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {DISPOSICIONES_BASES_EK.map((d, i) => <li key={i} style={{ marginBottom: 4 }}>{d}</li>)}
             </ul>
@@ -401,7 +401,7 @@ export default function EurekaModule() {
 
         {/* ───── FICHAS: BANDEJA ───── */}
         {subTab === 'fichas' && !seleccionado && (
-          <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 'clamp(12px, 3vw, 24px)', boxShadow: '0 2px 8px rgba(15,23,42,0.06)' }}>
+          <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 8, padding: 'clamp(12px, 3vw, 24px)', boxShadow: '0 2px 8px rgba(26, 26, 26,0.06)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14, background: C.g50, border: `1px solid ${C.border}`, borderRadius: 8, padding: 16, marginBottom: 16 }}>
               <div>
                 <label style={S.etiqueta}>Categoría habilitada</label>

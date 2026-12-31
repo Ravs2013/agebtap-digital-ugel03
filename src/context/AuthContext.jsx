@@ -21,7 +21,7 @@ const AuthContext = createContext(null);
 function enrichUserWithJuradoInfo(baseUser) {
     if (!baseUser || !baseUser.email) return baseUser;
 
-    // Jurados de COPAE: jurado1copae@ugel-sanaurelio.example o jurado2copae@ugel-sanaurelio.example o modulo copae
+    // Jurados de COPAE: jurado1copae@ugel03.example o jurado2copae@ugel03.example o modulo copae
     const credencialCOPAE = descomponerCredencialCOPAE(baseUser.email);
     if (credencialCOPAE || baseUser.modulo === 'copae') {
         const num = Number(baseUser.numeroJurado || credencialCOPAE?.numeroJurado) || 1;
@@ -34,13 +34,13 @@ function enrichUserWithJuradoInfo(baseUser) {
             nombre,
             nombreCompleto: nombre,
             dni: credencialCOPAE?.dni || baseUser.dni || '',
-            cargo: baseUser.cargo || `Jurado evaluador ${num} — Precongreso COPAE UGEL San Aurelio`,
+            cargo: baseUser.cargo || `Jurado evaluador ${num} — Precongreso COPAE UGEL 03`,
             permisos: ['copae'],
             debeCambiarPassword: false
         };
     }
 
-    // Jurados de Eureka: credencial eurekagrado{1y2|3y4|5y6}jurado{1..4}@ugel-sanaurelio.example o modulo eureka
+    // Jurados de Eureka: credencial eurekagrado{1y2|3y4|5y6}jurado{1..4}@ugel03.example o modulo eureka
     const credencialEureka = descomponerCredencialEureka(baseUser.email);
     if (credencialEureka || baseUser.modulo === 'eureka') {
         const nombre = credencialEureka?.nombreCompleto || baseUser.nombreCompleto || baseUser.nombre || '';
@@ -73,7 +73,7 @@ function enrichUserWithJuradoInfo(baseUser) {
         };
     }
 
-    // Jurados de Crea y Emprende: credencial cyecat{a|b|c}.g{1|2}.j{1..3}@ugel-sanaurelio.example o modulo creayemprende
+    // Jurados de Crea y Emprende: credencial cyecat{a|b|c}.g{1|2}.j{1..3}@ugel03.example o modulo creayemprende
     const credencialCYE = descomponerCredencialCYE(baseUser.email);
     if (credencialCYE || baseUser.modulo === 'creayemprende') {
         const padron = getJuradoCYEPorCorreo(baseUser.email);
@@ -193,7 +193,7 @@ export function AuthProvider({ children }) {
         try {
             let normalizedEmail = email.trim().toLowerCase();
             if (!normalizedEmail.includes('@')) {
-                normalizedEmail = `${normalizedEmail}@ugel-sanaurelio.example`;
+                normalizedEmail = `${normalizedEmail}@ugel03.example`;
             }
             const cleanPassword = password.trim();
 
@@ -205,12 +205,12 @@ export function AuthProvider({ children }) {
                     cleanPassword
                 );
             } catch (firstError) {
-                // Si falla, probar con la variante de contraseña (con o sin @ugel-sanaurelio.example)
+                // Si falla, probar con la variante de contraseña (con o sin @ugel03.example)
                 let altPw = null;
-                if (cleanPassword.includes('@ugel-sanaurelio.example')) {
-                    altPw = cleanPassword.replace('@ugel-sanaurelio.example', '').trim();
+                if (cleanPassword.includes('@ugel03.example')) {
+                    altPw = cleanPassword.replace('@ugel03.example', '').trim();
                 } else {
-                    altPw = `${cleanPassword}@ugel-sanaurelio.example`;
+                    altPw = `${cleanPassword}@ugel03.example`;
                 }
                 try {
                     userCredential = await signInWithEmailAndPassword(

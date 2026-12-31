@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import { M, CONTENT_W, BODY_BOTTOM, aplicarFuentesArial, drawChrome } from './membrete';
 
@@ -101,14 +101,14 @@ export function generarFichaPDF(fichaData, bannerDataURL) {
   doc.setFontSize(10);
   doc.text("I. DATOS GENERALES", M.left, y);
 
-  // Recuadro "UGEL San Aurelio" on top right
+  // Recuadro "UGEL 03" on top right
   doc.setDrawColor(0);
   doc.setLineWidth(0.3);
   doc.rect(M.pageW - M.right - 22, y - 5.5, 22, 7.5);
   doc.setFont("Arial", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(0);
-  doc.text("UGEL San Aurelio", M.pageW - M.right - 11, y - 0.2, { align: "center" });
+  doc.text("UGEL 03", M.pageW - M.right - 11, y - 0.2, { align: "center" });
 
   y += 4.5;
 
@@ -225,7 +225,7 @@ export function generarFichaPDF(fichaData, bannerDataURL) {
 
   doc.setFont("Arial", "normal");
   doc.setFontSize(8.5);
-  const textConsideraciones = 'Consideraciones generales, el cuadernillo del monitoreo pedagógico considera dos instrumentos, (1) "RÚBRICAS DE OBSERVACIÓN DE AULA" para la Evaluación del Desempeño Docente (MINEDU) y (2) "FICHA DE MONITOREO A LA PLANIFICACIÓN CURRICULAR DOCENTE" (DRE San Aurelio). Ambos son independientes con ítems, rúbricas e insumos para el registro de la información y compromisos de mejora que parten de un dialogo reflexivo para la retroalimentación (revisar protocolo). La retroalimentación, lleva a cabo en un solo momento: al finalizar el registro de los dos instrumentos.';
+  const textConsideraciones = 'Consideraciones generales, el cuadernillo del monitoreo pedagógico considera dos instrumentos, (1) "RÚBRICAS DE OBSERVACIÓN DE AULA" para la Evaluación del Desempeño Docente (MINEDU) y (2) "FICHA DE MONITOREO A LA PLANIFICACIÓN CURRICULAR DOCENTE" (DRELM). Ambos son independientes con ítems, rúbricas e insumos para el registro de la información y compromisos de mejora que parten de un dialogo reflexivo para la retroalimentación (revisar protocolo). La retroalimentación, lleva a cabo en un solo momento: al finalizar el registro de los dos instrumentos.';
   const splitConsideraciones = doc.splitTextToSize(textConsideraciones, CONTENT_W);
   doc.text(textConsideraciones, M.left, y, { align: "justify", maxWidth: CONTENT_W });
   y += (splitConsideraciones.length * 3.8) + 6.5;

@@ -10,7 +10,7 @@ const FORMULARIO_VACIO = { asiento: GRUPOS_BASE_CYE[0].id, apellidos: '', nombre
 
 /**
  * Alta de un jurado que llega el mismo día. Queda disponible al instante en el Panel de
- * Firmas y, si se marca, recibe su credencial cyecat{a|b|c}.g{G}.j{N}@ugel-sanaurelio.example
+ * Firmas y, si se marca, recibe su credencial cyecat{a|b|c}.g{G}.j{N}@ugel03.example
  * con una contraseña aleatoria que se muestra una sola vez.
  */
 export default function CYEAgregarJuradoModal({ abierto, onCerrar, onCreado, juradosFirestore = [], usuario, onToast }) {

@@ -4,7 +4,7 @@
    generan desde SLOTS_JURADO y el bloque de firmas nunca queda solo en una hoja.
    ═══════════════════════════════════════════════════════════════ */
 
-import jsPDF from 'jspdf';
+import jsPDF from './documento';
 import autoTable from 'jspdf-autotable';
 import {
   A4_APAISADO, anchoContenido, drawChromeEureka, medirChromeEureka, aplicarPiePaginasEureka, aplicarFuentesArial, cederHilo

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRECONGRESO DE COPAE – UGEL San Aurelio — CAPA DE DATOS FIRESTORE
+   PRECONGRESO DE COPAE – UGEL 03 — CAPA DE DATOS FIRESTORE
    Colecciones:
      copaeParticipantes   {id} (19 CEBAs)
      copaeEvaluaciones    {cebaId}__J{numeroJurado}

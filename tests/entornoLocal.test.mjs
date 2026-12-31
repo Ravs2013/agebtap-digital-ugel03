@@ -20,7 +20,7 @@ test('todos los correos son del dominio reservado .example y los DNI empiezan en
   const texto = JSON.stringify(datosIniciales());
   const correos = texto.match(/[\w.+-]+@[\w.-]+/g);
   assert.ok(correos.length > 0);
-  correos.forEach((c) => assert.match(c, /@ugel-sanaurelio\.example$/));
+  correos.forEach((c) => assert.match(c, /@ugel03\.example$/));
   const documentos = [...texto.matchAll(/"dni":"(\d+)"/g)].map((m) => m[1]);
   assert.ok(documentos.length > 0);
   documentos.forEach((d) => assert.match(d, /^99\d{6}$/));

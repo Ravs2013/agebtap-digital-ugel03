@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   Archivos de actividades — AGEBATP UGEL San Aurelio
+   Archivos de actividades — AGEBATP UGEL 03
    ════════════════════════════════════════════════════════════════ */
 
 import { storage, app } from "./config";

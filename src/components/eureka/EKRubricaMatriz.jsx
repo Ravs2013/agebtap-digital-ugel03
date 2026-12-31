@@ -19,9 +19,9 @@ function getEtiquetaNivel(nivel) {
 
 function getColorNivel(nivel) {
   if (nivel >= 4) return { texto: '#166534', fondo: '#DCFCE7', borde: '#86EFAC' };
-  if (nivel === 3) return { texto: '#1E40AF', fondo: '#DBEAFE', borde: '#93C5FD' };
+  if (nivel === 3) return { texto: '#4A4A4A', fondo: '#E6E6E6', borde: '#BDBDBD' };
   if (nivel === 2) return { texto: '#92400E', fondo: '#FEF3C7', borde: '#FCD34D' };
-  return { texto: '#475569', fondo: '#F1F5F9', borde: '#CBD5E1' };
+  return { texto: '#525252', fondo: '#F2F2F2', borde: '#CFCFCF' };
 }
 
 /**
@@ -64,10 +64,10 @@ export default function EKRubricaMatriz({
         background: C.blanco,
         borderRadius: 8,
         border: `1px solid ${C.border}`,
-        boxShadow: '0 1px 3px rgba(15,23,42,0.04)'
+        boxShadow: '0 1px 3px rgba(26, 26, 26,0.04)'
       }}>
-        <div style={{ fontSize: 13, color: '#1E293B', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Icon name="fileText" size={16} color="#1B3A5C" />
+        <div style={{ fontSize: 13, color: '#2B2B2B', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Icon name="fileText" size={16} color="#4A4A4A" />
           <span>Instrumento de evaluación oficial:</span>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -81,16 +81,16 @@ export default function EKRubricaMatriz({
               fontWeight: 700,
               fontFamily: 'inherit',
               cursor: 'pointer',
-              border: `1.5px solid ${modoVista === 'formulario' ? '#1B3A5C' : '#CBD5E1'}`,
-              background: modoVista === 'formulario' ? '#1B3A5C' : C.blanco,
-              color: modoVista === 'formulario' ? C.blanco : '#475569',
+              border: `1.5px solid ${modoVista === 'formulario' ? '#4A4A4A' : '#CFCFCF'}`,
+              background: modoVista === 'formulario' ? '#4A4A4A' : C.blanco,
+              color: modoVista === 'formulario' ? C.blanco : '#525252',
               display: 'flex',
               alignItems: 'center',
               gap: 6,
               transition: 'all 0.15s ease'
             }}
           >
-            <Icon name="list" size={14} color={modoVista === 'formulario' ? C.blanco : '#475569'} />
+            <Icon name="list" size={14} color={modoVista === 'formulario' ? C.blanco : '#525252'} />
             Formulario Oficial (Bases MINEDU)
           </button>
           <button
@@ -103,16 +103,16 @@ export default function EKRubricaMatriz({
               fontWeight: 700,
               fontFamily: 'inherit',
               cursor: 'pointer',
-              border: `1.5px solid ${modoVista === 'tarjetas' ? '#1B3A5C' : '#CBD5E1'}`,
-              background: modoVista === 'tarjetas' ? '#1B3A5C' : C.blanco,
-              color: modoVista === 'tarjetas' ? C.blanco : '#475569',
+              border: `1.5px solid ${modoVista === 'tarjetas' ? '#4A4A4A' : '#CFCFCF'}`,
+              background: modoVista === 'tarjetas' ? '#4A4A4A' : C.blanco,
+              color: modoVista === 'tarjetas' ? C.blanco : '#525252',
               display: 'flex',
               alignItems: 'center',
               gap: 6,
               transition: 'all 0.15s ease'
             }}
           >
-            <Icon name="grid" size={14} color={modoVista === 'tarjetas' ? C.blanco : '#475569'} />
+            <Icon name="grid" size={14} color={modoVista === 'tarjetas' ? C.blanco : '#525252'} />
             Tarjetas Amplias
           </button>
         </div>
@@ -167,24 +167,24 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
   };
 
   return (
-    <div style={{ ...S.seccion, padding: 0, overflow: 'hidden', border: '1px solid #D6DCE8', boxShadow: '0 1px 4px rgba(15,23,42,0.06)' }}>
+    <div style={{ ...S.seccion, padding: 0, overflow: 'hidden', border: '1px solid #DADADA', boxShadow: '0 1px 4px rgba(26, 26, 26,0.06)' }}>
       {/* Cabecera descriptiva de la rúbrica */}
       <div style={{
         padding: '16px 22px',
-        borderBottom: '1px solid #D6DCE8',
-        background: 'linear-gradient(135deg, #0C1929 0%, #1B3A5C 100%)',
+        borderBottom: '1px solid #DADADA',
+        background: 'linear-gradient(135deg, #2B2B2B 0%, #4A4A4A 100%)',
         color: '#FFFFFF'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <div style={{ display: 'inline-block', background: 'rgba(202, 138, 4, 0.25)', border: '1px solid #CA8A04', color: '#FDE047', padding: '2px 8px', borderRadius: 4, fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
+            <div style={{ display: 'inline-block', background: 'rgba(220, 4, 19, 0.25)', border: '1px solid #DC0413', color: '#FFFFFF', padding: '2px 8px', borderRadius: 4, fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
               ANEXO {rubrica.id}
             </div>
             <div style={{ fontSize: 17, fontWeight: 900, color: '#FFFFFF' }}>
               {rubrica.titulo}
             </div>
             {rubrica.competencia && (
-              <div style={{ fontSize: 13, color: '#93C5FD', marginTop: 3, fontWeight: 600 }}>
+              <div style={{ fontSize: 13, color: '#BDBDBD', marginTop: 3, fontWeight: 600 }}>
                 Competencia evaluada: {rubrica.competencia}
               </div>
             )}
@@ -198,16 +198,16 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
               display: 'inline-block',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: 10.5, color: '#94A3B8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>PUNTAJE BRUTO</div>
+              <div style={{ fontSize: 10.5, color: '#8F8F8F', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>PUNTAJE BRUTO</div>
               <div style={{ fontSize: 22, fontWeight: 900, color: '#FFFFFF', fontFamily: "'JetBrains Mono', monospace" }}>
-                {totalObtenido} <span style={{ fontSize: 14, color: '#94A3B8', fontWeight: 600 }}>/ {rubrica.puntajeMaximo} pts</span>
+                {totalObtenido} <span style={{ fontSize: 14, color: '#8F8F8F', fontWeight: 600 }}>/ {rubrica.puntajeMaximo} pts</span>
               </div>
             </div>
           </div>
         </div>
 
         {rubrica.notaMetodologica && (
-          <div style={{ fontSize: 12, color: '#CBD5E1', marginTop: 8, fontStyle: 'italic', background: 'rgba(255,255,255,0.06)', padding: '6px 12px', borderRadius: 6, borderLeft: '3px solid #CA8A04' }}>
+          <div style={{ fontSize: 12, color: '#CFCFCF', marginTop: 8, fontStyle: 'italic', background: 'rgba(255,255,255,0.06)', padding: '6px 12px', borderRadius: 6, borderLeft: '3px solid #DC0413' }}>
             Nota metodológica: {rubrica.notaMetodologica}
           </div>
         )}
@@ -289,7 +289,7 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
 
                 {/* Nota o aclaración al criterio si existe */}
                 {criterio.nota && (
-                  <div style={{ padding: '10px 18px', background: '#F8FAFC', borderBottom: `1px solid ${C.gris200}`, fontSize: 12.5, color: C.gris700, fontStyle: 'italic', lineHeight: 1.45 }}>
+                  <div style={{ padding: '10px 18px', background: '#FAFAFA', borderBottom: `1px solid ${C.gris200}`, fontSize: 12.5, color: C.gris700, fontStyle: 'italic', lineHeight: 1.45 }}>
                     <strong>Aclaración oficial:</strong> {criterio.nota}
                   </div>
                 )}
@@ -403,23 +403,23 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
       {modoVista === 'formulario' && (
         <div style={{ overflowX: 'auto', padding: '16px 20px' }}>
           {/* Leyenda de escala superior */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: 12, color: '#64748B' }}>
-            <span>Escala: <strong style={{ color: '#0F172A' }}>4 Logro destacado</strong> · <strong style={{ color: '#0F172A' }}>3 Logro esperado</strong> · <strong style={{ color: '#0F172A' }}>2 En proceso</strong> · <strong style={{ color: '#0F172A' }}>1 En inicio</strong></span>
-            <span style={{ fontWeight: 700, color: '#1B3A5C' }}>{calificadosCount} de {(rubrica.criterios || []).length} criterios calificados</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: 12, color: '#6B6B6B' }}>
+            <span>Escala: <strong style={{ color: '#1A1A1A' }}>4 Logro destacado</strong> · <strong style={{ color: '#1A1A1A' }}>3 Logro esperado</strong> · <strong style={{ color: '#1A1A1A' }}>2 En proceso</strong> · <strong style={{ color: '#1A1A1A' }}>1 En inicio</strong></span>
+            <span style={{ fontWeight: 700, color: '#4A4A4A' }}>{calificadosCount} de {(rubrica.criterios || []).length} criterios calificados</span>
           </div>
 
-          <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', border: '1px solid #D6DCE8' }}>
+          <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', border: '1px solid #DADADA' }}>
             <thead>
-              <tr style={{ background: '#1B3A5C', color: '#FFFFFF' }}>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: '24%', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <tr style={{ background: '#4A4A4A', color: '#FFFFFF' }}>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: '24%', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   CRITERIO DE EVALUACIÓN
                 </th>
                 {escala.map(n => (
-                  <th key={n} style={{ padding: '10px 8px', border: '1px solid #D6DCE8', textAlign: 'center', width: `${Math.floor(66 / escala.length)}%`, color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <th key={n} style={{ padding: '10px 8px', border: '1px solid #DADADA', textAlign: 'center', width: `${Math.floor(66 / escala.length)}%`, color: '#FFFFFF', fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     {n} PTS — {getEtiquetaNivel(n, escala)}
                   </th>
                 ))}
-                <th style={{ padding: '10px 10px', border: '1px solid #D6DCE8', width: '10%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <th style={{ padding: '10px 10px', border: '1px solid #DADADA', width: '10%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   PUNTAJE
                 </th>
               </tr>
@@ -429,10 +429,10 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
                 const elegido = Number(puntajes[criterio.id]);
                 return (
                   <tr key={criterio.id}>
-                    <td style={{ ...S.td, background: '#F8FAFC', fontWeight: 700, fontSize: 13, border: '1px solid #D6DCE8' }}>
-                      <div style={{ color: '#0F172A' }}>{criterio.nombre}</div>
+                    <td style={{ ...S.td, background: '#FAFAFA', fontWeight: 700, fontSize: 13, border: '1px solid #DADADA' }}>
+                      <div style={{ color: '#1A1A1A' }}>{criterio.nombre}</div>
                       {criterio.nota && (
-                        <div style={{ fontWeight: 400, fontSize: 11, color: '#64748B', marginTop: 5, fontStyle: 'italic' }}>
+                        <div style={{ fontWeight: 400, fontSize: 11, color: '#6B6B6B', marginTop: 5, fontStyle: 'italic' }}>
                           {criterio.nota}
                         </div>
                       )}
@@ -450,8 +450,8 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
                             lineHeight: 1.45,
                             cursor: soloLectura ? 'default' : 'pointer',
                             background: activo ? '#DCFCE7' : C.blanco,
-                            border: activo ? '2px solid #16A34A' : '1px solid #D6DCE8',
-                            color: activo ? '#166534' : '#1E293B',
+                            border: activo ? '2px solid #16A34A' : '1px solid #DADADA',
+                            color: activo ? '#166534' : '#2B2B2B',
                             fontWeight: activo ? 600 : 400,
                             transition: 'all 0.15s ease'
                           }}
@@ -459,7 +459,7 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
                           <div style={{
                             fontWeight: 800,
                             fontSize: 12,
-                            color: activo ? '#166534' : '#64748B',
+                            color: activo ? '#166534' : '#6B6B6B',
                             marginBottom: 4,
                             display: 'flex',
                             alignItems: 'center',
@@ -480,8 +480,8 @@ function MotorSimple({ rubrica, puntajes, onChange, soloLectura, modoVista }) {
                       fontWeight: 900,
                       fontSize: 18,
                       fontFamily: "'JetBrains Mono', monospace",
-                      border: '1px solid #D6DCE8',
-                      color: elegido ? '#166534' : '#94A3B8',
+                      border: '1px solid #DADADA',
+                      color: elegido ? '#166534' : '#8F8F8F',
                       background: elegido ? '#F0FDF4' : C.blanco
                     }}>
                       {elegido || '—'}
@@ -537,28 +537,28 @@ function MotorPonderado({
   };
 
   return (
-    <div style={{ ...S.seccion, padding: 0, overflow: 'hidden', border: '1px solid #D6DCE8', boxShadow: '0 1px 4px rgba(15,23,42,0.06)' }}>
+    <div style={{ ...S.seccion, padding: 0, overflow: 'hidden', border: '1px solid #DADADA', boxShadow: '0 1px 4px rgba(26, 26, 26,0.06)' }}>
       {/* ── Cabecera Oficial del Formulario de Evaluación (Anexos E15 a E18) ── */}
       <div style={{
         padding: '18px 22px',
-        borderBottom: '1px solid #D6DCE8',
-        background: 'linear-gradient(135deg, #0C1929 0%, #1B3A5C 100%)',
+        borderBottom: '1px solid #DADADA',
+        background: 'linear-gradient(135deg, #2B2B2B 0%, #4A4A4A 100%)',
         color: '#FFFFFF'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ flex: 1, minWidth: 280 }}>
-            <div style={{ display: 'inline-block', background: 'rgba(202, 138, 4, 0.25)', border: '1px solid #CA8A04', color: '#FDE047', padding: '2px 8px', borderRadius: 4, fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
+            <div style={{ display: 'inline-block', background: 'rgba(220, 4, 19, 0.25)', border: '1px solid #DC0413', color: '#FFFFFF', padding: '2px 8px', borderRadius: 4, fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
               ANEXO {rubrica.id} · FORMULARIO OFICIAL DE EVALUACIÓN (BASES MINEDU)
             </div>
             <div style={{ fontSize: 18, fontWeight: 900, color: '#FFFFFF', marginTop: 2 }}>
               {rubrica.titulo}
             </div>
-            <div style={{ fontSize: 13, color: '#94A3B8', marginTop: 4, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+            <div style={{ fontSize: 13, color: '#8F8F8F', marginTop: 4, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
               <span>Categoría(s): <strong style={{ color: '#FFFFFF' }}>{rubrica.categorias.join(', ')}</strong></span>
               <span>•</span>
               <span>Suma de ponderaciones: <strong style={{ color: '#FFFFFF' }}>{rubrica.sumaPonderaciones}</strong></span>
               <span>•</span>
-              <span>Puntaje máximo: <strong style={{ color: '#FDE047' }}>{rubrica.puntajeMaximo} puntos</strong></span>
+              <span>Puntaje máximo: <strong style={{ color: '#FFFFFF' }}>{rubrica.puntajeMaximo} puntos</strong></span>
             </div>
           </div>
 
@@ -571,9 +571,9 @@ function MotorPonderado({
               display: 'inline-block',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: 10.5, color: '#94A3B8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>PUNTAJE ASIGNADO</div>
+              <div style={{ fontSize: 10.5, color: '#8F8F8F', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>PUNTAJE ASIGNADO</div>
               <div style={{ fontSize: 24, fontWeight: 900, color: '#FFFFFF', fontFamily: "'JetBrains Mono', monospace" }}>
-                {totalPonderado} <span style={{ fontSize: 14, color: '#94A3B8', fontWeight: 600 }}>/ {rubrica.puntajeMaximo} pts</span>
+                {totalPonderado} <span style={{ fontSize: 14, color: '#8F8F8F', fontWeight: 600 }}>/ {rubrica.puntajeMaximo} pts</span>
               </div>
             </div>
           </div>
@@ -590,7 +590,7 @@ function MotorPonderado({
             flexWrap: 'wrap',
             alignItems: 'center'
           }}>
-            <span style={{ fontSize: 12.5, fontWeight: 800, color: '#FDE047', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 12.5, fontWeight: 800, color: '#FFFFFF', textTransform: 'uppercase' }}>
               Tipo de indagación científica:
             </span>
             {Object.entries(rubrica.variantes).map(([clave, nombre]) => {
@@ -609,7 +609,7 @@ function MotorPonderado({
                     cursor: soloLectura ? 'default' : 'pointer',
                     fontFamily: 'inherit',
                     background: activo ? '#FFFFFF' : 'rgba(255,255,255,0.08)',
-                    color: activo ? '#0C1929' : '#FFFFFF',
+                    color: activo ? '#2B2B2B' : '#FFFFFF',
                     border: `1.5px solid ${activo ? '#FFFFFF' : 'rgba(255,255,255,0.25)'}`,
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -617,7 +617,7 @@ function MotorPonderado({
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  <Icon name={activo ? 'check' : 'circle'} size={14} color={activo ? '#0C1929' : '#94A3B8'} />
+                  <Icon name={activo ? 'check' : 'circle'} size={14} color={activo ? '#2B2B2B' : '#8F8F8F'} />
                   <span>{clave}. {nombre}</span>
                 </button>
               );
@@ -631,9 +631,9 @@ function MotorPonderado({
             type="button"
             onClick={() => setMostrarGuiaRubrica(v => !v)}
             style={{
-              background: mostrarGuiaRubrica ? '#E0F2FE' : 'rgba(255,255,255,0.08)',
-              color: mostrarGuiaRubrica ? '#0369A1' : '#E2E8F0',
-              border: `1.5px solid ${mostrarGuiaRubrica ? '#0284C7' : 'rgba(255,255,255,0.2)'}`,
+              background: mostrarGuiaRubrica ? '#ECECEC' : 'rgba(255,255,255,0.08)',
+              color: mostrarGuiaRubrica ? '#4A4A4A' : '#E4E4E4',
+              border: `1.5px solid ${mostrarGuiaRubrica ? '#585858' : 'rgba(255,255,255,0.2)'}`,
               borderRadius: 6,
               padding: '7px 14px',
               fontSize: 12.5,
@@ -646,9 +646,9 @@ function MotorPonderado({
               transition: 'all 0.15s ease'
             }}
           >
-            <Icon name="helpCircle" size={15} color={mostrarGuiaRubrica ? '#0284C7' : '#38BDF8'} />
+            <Icon name="helpCircle" size={15} color={mostrarGuiaRubrica ? '#585858' : '#D0D0D0'} />
             <span>{mostrarGuiaRubrica ? 'Ocultar Rúbrica de Consulta' : 'Consultar Rúbrica y Criterios de Evaluación (Guía Oficial MINEDU)'}</span>
-            <Icon name={mostrarGuiaRubrica ? 'chevronUp' : 'chevronDown'} size={14} color={mostrarGuiaRubrica ? '#0284C7' : '#38BDF8'} />
+            <Icon name={mostrarGuiaRubrica ? 'chevronUp' : 'chevronDown'} size={14} color={mostrarGuiaRubrica ? '#585858' : '#D0D0D0'} />
           </button>
         </div>
 
@@ -657,12 +657,12 @@ function MotorPonderado({
           <div style={{
             marginTop: 12,
             background: C.blanco,
-            border: '2px solid #BAE6FD',
+            border: '2px solid #D4D4D4',
             borderRadius: 8,
             padding: '16px 20px',
-            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.08)'
+            boxShadow: '0 4px 12px rgba(88, 88, 88, 0.08)'
           }}>
-            <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0369A1', marginBottom: 4 }}>
+            <div style={{ fontSize: 13.5, fontWeight: 800, color: '#4A4A4A', marginBottom: 4 }}>
               Rúbrica de Calificación Oficial (Bases Específicas MINEDU — Anexo E)
             </div>
             <div style={{ fontSize: 12.5, color: C.gris700, marginBottom: 12, lineHeight: 1.5 }}>
@@ -684,12 +684,12 @@ function MotorPonderado({
                 </div>
               </div>
 
-              <div style={{ background: '#EFF6FF', border: '1.5px solid #93C5FD', borderRadius: 8, padding: '10px 14px' }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: '#1E40AF', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ background: '#1E40AF', color: '#FFF', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>3</span>
+              <div style={{ background: '#F4F4F4', border: '1.5px solid #BDBDBD', borderRadius: 8, padding: '10px 14px' }}>
+                <div style={{ fontSize: 13, fontWeight: 800, color: '#4A4A4A', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ background: '#4A4A4A', color: '#FFF', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>3</span>
                   <span>Nivel Esperado (Satisfactorio)</span>
                 </div>
-                <div style={{ fontSize: 12, color: '#1E40AF', marginTop: 4, lineHeight: 1.45 }}>
+                <div style={{ fontSize: 12, color: '#4A4A4A', marginTop: 4, lineHeight: 1.45 }}>
                   {rubrica.leyendaCalificacion?.[3] || 'Evidencia el nivel esperado, es decir cumple de manera satisfactoria con todo lo establecido en el criterio.'}
                 </div>
               </div>
@@ -704,12 +704,12 @@ function MotorPonderado({
                 </div>
               </div>
 
-              <div style={{ background: '#F8FAFC', border: '1.5px solid #CBD5E1', borderRadius: 8, padding: '10px 14px' }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: '#475569', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ background: '#475569', color: '#FFF', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>1</span>
+              <div style={{ background: '#FAFAFA', border: '1.5px solid #CFCFCF', borderRadius: 8, padding: '10px 14px' }}>
+                <div style={{ fontSize: 13, fontWeight: 800, color: '#525252', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ background: '#525252', color: '#FFF', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>1</span>
                   <span>Nivel Mínimo (En Inicio)</span>
                 </div>
-                <div style={{ fontSize: 12, color: '#475569', marginTop: 4, lineHeight: 1.45 }}>
+                <div style={{ fontSize: 12, color: '#525252', marginTop: 4, lineHeight: 1.45 }}>
                   {rubrica.leyendaCalificacion?.[1] || 'Muestra un nivel mínimo respecto de lo establecido en el criterio de evaluación.'}
                 </div>
               </div>
@@ -722,24 +722,24 @@ function MotorPonderado({
       {modoVista === 'formulario' && (
         <div style={{ overflowX: 'auto', padding: '16px 20px' }}>
           {/* Leyenda de escala superior */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: 12, color: '#64748B' }}>
-            <span>Escala: <strong style={{ color: '#0F172A' }}>4 Logro destacado</strong> · <strong style={{ color: '#0F172A' }}>3 Logro esperado</strong> · <strong style={{ color: '#0F172A' }}>2 En proceso</strong> · <strong style={{ color: '#0F172A' }}>1 En inicio</strong></span>
-            <span style={{ fontWeight: 700, color: '#1B3A5C' }}>{calificadosCount} de {items.length} aspectos calificados</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: 12, color: '#6B6B6B' }}>
+            <span>Escala: <strong style={{ color: '#1A1A1A' }}>4 Logro destacado</strong> · <strong style={{ color: '#1A1A1A' }}>3 Logro esperado</strong> · <strong style={{ color: '#1A1A1A' }}>2 En proceso</strong> · <strong style={{ color: '#1A1A1A' }}>1 En inicio</strong></span>
+            <span style={{ fontWeight: 700, color: '#4A4A4A' }}>{calificadosCount} de {items.length} aspectos calificados</span>
           </div>
 
-          <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', border: '1px solid #D6DCE8' }}>
+          <table style={{ ...S.tabla, borderCollapse: 'collapse', width: '100%', border: '1px solid #DADADA' }}>
             <thead>
-              <tr style={{ background: '#1B3A5C', color: '#FFFFFF' }}>
-                <th style={{ padding: '10px 14px', border: '1px solid #D6DCE8', width: '56%', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <tr style={{ background: '#4A4A4A', color: '#FFFFFF' }}>
+                <th style={{ padding: '10px 14px', border: '1px solid #DADADA', width: '56%', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   ASPECTOS PARA EVALUAR
                 </th>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: '20%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', minWidth: 170 }}>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: '20%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', minWidth: 170 }}>
                   CALIFICACIÓN (1 A 4)
                 </th>
-                <th style={{ padding: '10px 10px', border: '1px solid #D6DCE8', width: '10%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <th style={{ padding: '10px 10px', border: '1px solid #DADADA', width: '10%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   PONDERACIÓN
                 </th>
-                <th style={{ padding: '10px 12px', border: '1px solid #D6DCE8', width: '14%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <th style={{ padding: '10px 12px', border: '1px solid #DADADA', width: '14%', textAlign: 'center', color: '#FFFFFF', fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   PUNTOS ASIGNADOS
                 </th>
               </tr>
@@ -751,13 +751,13 @@ function MotorPonderado({
                 const filaPar = idx % 2 === 0;
 
                 return (
-                  <tr key={aspecto.id} style={{ background: filaPar ? C.blanco : '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-                    <td style={{ ...S.td, verticalAlign: 'top', padding: '14px 16px', border: '1px solid #D6DCE8' }}>
+                  <tr key={aspecto.id} style={{ background: filaPar ? C.blanco : '#FAFAFA', borderBottom: '1px solid #E4E4E4' }}>
+                    <td style={{ ...S.td, verticalAlign: 'top', padding: '14px 16px', border: '1px solid #DADADA' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                         <span style={{
-                          background: calif ? '#DCFCE7' : '#F1F5F9',
-                          color: calif ? '#166534' : '#475569',
-                          border: `1px solid ${calif ? '#86EFAC' : '#CBD5E1'}`,
+                          background: calif ? '#DCFCE7' : '#F2F2F2',
+                          color: calif ? '#166534' : '#525252',
+                          border: `1px solid ${calif ? '#86EFAC' : '#CFCFCF'}`,
                           fontSize: 11,
                           fontWeight: 800,
                           padding: '2px 8px',
@@ -765,25 +765,25 @@ function MotorPonderado({
                         }}>
                           {idx + 1}
                         </span>
-                        <span style={{ fontSize: 14, fontWeight: 800, color: '#0F172A' }}>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: '#1A1A1A' }}>
                           {aspecto.nombre}
                         </span>
                       </div>
 
                       {aspecto.preambulo && (
-                        <div style={{ fontSize: 12.5, color: '#64748B', marginBottom: 6, fontStyle: 'italic' }}>
+                        <div style={{ fontSize: 12.5, color: '#6B6B6B', marginBottom: 6, fontStyle: 'italic' }}>
                           {aspecto.preambulo}
                         </div>
                       )}
 
-                      <ul style={{ margin: 0, paddingLeft: 18, color: '#334155', fontSize: 12.5, lineHeight: 1.55 }}>
+                      <ul style={{ margin: 0, paddingLeft: 18, color: '#404040', fontSize: 12.5, lineHeight: 1.55 }}>
                         {(aspecto.descripcion || []).map((d, i) => (
                           <li key={i} style={{ marginBottom: 4 }}>{d}</li>
                         ))}
                       </ul>
                     </td>
 
-                    <td style={{ ...S.td, textAlign: 'center', verticalAlign: 'middle', padding: '10px 8px', border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, textAlign: 'center', verticalAlign: 'middle', padding: '10px 8px', border: '1px solid #DADADA' }}>
                       <div style={{ display: 'flex', gap: 6, justifyContent: 'center', alignItems: 'center' }}>
                         {[1, 2, 3, 4].map(n => {
                           const activo = calif === n;
@@ -805,10 +805,10 @@ function MotorPonderado({
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                background: activo ? '#1B3A5C' : '#FFFFFF',
-                                color: activo ? '#FFFFFF' : '#64748B',
-                                border: `1px solid ${activo ? '#1B3A5C' : '#CBD5E1'}`,
-                                boxShadow: activo ? '0 2px 5px rgba(27, 58, 92, 0.25)' : 'none',
+                                background: activo ? '#4A4A4A' : '#FFFFFF',
+                                color: activo ? '#FFFFFF' : '#6B6B6B',
+                                border: `1px solid ${activo ? '#4A4A4A' : '#CFCFCF'}`,
+                                boxShadow: activo ? '0 2px 5px rgba(74, 74, 74, 0.25)' : 'none',
                                 transition: 'all 0.15s ease'
                               }}
                             >
@@ -822,21 +822,21 @@ function MotorPonderado({
                           Nivel {calif} asignado
                         </div>
                       ) : (
-                        <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 5, fontStyle: 'italic' }}>
+                        <div style={{ fontSize: 11, color: '#8F8F8F', marginTop: 5, fontStyle: 'italic' }}>
                           Sin calificar
                         </div>
                       )}
                     </td>
 
-                    <td style={{ ...S.td, textAlign: 'center', verticalAlign: 'middle', padding: '10px 8px', border: '1px solid #D6DCE8' }}>
+                    <td style={{ ...S.td, textAlign: 'center', verticalAlign: 'middle', padding: '10px 8px', border: '1px solid #DADADA' }}>
                       <span style={{
-                        background: '#F1F5F9',
-                        border: '1px solid #CBD5E1',
+                        background: '#F2F2F2',
+                        border: '1px solid #CFCFCF',
                         padding: '4px 10px',
                         borderRadius: 6,
                         fontSize: 13,
                         fontWeight: 800,
-                        color: '#0F172A',
+                        color: '#1A1A1A',
                         fontFamily: "'JetBrains Mono', monospace"
                       }}>
                         × {aspecto.ponderacion}
@@ -848,18 +848,18 @@ function MotorPonderado({
                       textAlign: 'center',
                       verticalAlign: 'middle',
                       padding: '10px 10px',
-                      border: '1px solid #D6DCE8',
+                      border: '1px solid #DADADA',
                       background: asignados != null ? '#F0FDF4' : 'transparent'
                     }}>
                       <span style={{
                         fontSize: 16,
                         fontWeight: 900,
                         fontFamily: "'JetBrains Mono', monospace",
-                        color: asignados != null ? '#15803D' : '#94A3B8'
+                        color: asignados != null ? '#15803D' : '#8F8F8F'
                       }}>
                         {asignados != null ? `${asignados}` : '—'}
                       </span>
-                      <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>
+                      <span style={{ fontSize: 12, color: '#6B6B6B', fontWeight: 600 }}>
                         {' '}/ {aspecto.puntosMaximos}
                       </span>
                     </td>
@@ -868,14 +868,14 @@ function MotorPonderado({
               })}
 
               {/* Fila oficial de Total */}
-              <tr style={{ background: '#F1F5F9', borderTop: '2px solid #1B3A5C' }}>
-                <td style={{ ...S.td, textAlign: 'right', fontWeight: 900, fontSize: 13.5, color: '#0F172A', padding: '14px 16px', border: '1px solid #D6DCE8', textTransform: 'uppercase' }}>
+              <tr style={{ background: '#F2F2F2', borderTop: '2px solid #4A4A4A' }}>
+                <td style={{ ...S.td, textAlign: 'right', fontWeight: 900, fontSize: 13.5, color: '#1A1A1A', padding: '14px 16px', border: '1px solid #DADADA', textTransform: 'uppercase' }}>
                   PUNTAJE TOTAL DEL FORMULARIO DE EVALUACIÓN
                 </td>
-                <td style={{ ...S.td, textAlign: 'center', fontSize: 12, color: '#64748B', fontWeight: 600, border: '1px solid #D6DCE8' }}>
+                <td style={{ ...S.td, textAlign: 'center', fontSize: 12, color: '#6B6B6B', fontWeight: 600, border: '1px solid #DADADA' }}>
                   ({calificadosCount} de {items.length} calificados)
                 </td>
-                <td style={{ ...S.td, textAlign: 'center', fontWeight: 900, fontSize: 15, color: '#0F172A', border: '1px solid #D6DCE8', fontFamily: "'JetBrains Mono', monospace" }}>
+                <td style={{ ...S.td, textAlign: 'center', fontWeight: 900, fontSize: 15, color: '#1A1A1A', border: '1px solid #DADADA', fontFamily: "'JetBrains Mono', monospace" }}>
                   {rubrica.sumaPonderaciones}
                 </td>
                 <td style={{
@@ -883,8 +883,8 @@ function MotorPonderado({
                   textAlign: 'center',
                   fontWeight: 900,
                   fontSize: 18,
-                  border: '1px solid #D6DCE8',
-                  background: '#1B3A5C',
+                  border: '1px solid #DADADA',
+                  background: '#4A4A4A',
                   color: '#FFFFFF',
                   padding: '14px 10px',
                   fontFamily: "'JetBrains Mono', monospace"
